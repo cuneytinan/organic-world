@@ -1,0 +1,267 @@
+{
+ "retrieved": "2026-12-26T16:09:40Z",
+ "source": "RCSB Protein Data Bank (rcsb.org) — Data API ve dosya servisi; veri CC0",
+ "entries": {
+  "3AFA": {
+   "title": "The human nucleosome structure",
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "resolution_angstrom": 2.5,
+   "deposit_date": "2010-02-24T00:00:00.000+00:00",
+   "molecular_weight_kda": 202.81,
+   "polymer_entity_count": 5,
+   "citation": {
+    "title": "Structural basis of instability of the nucleosome containing a testis-specific histone variant, human H3T",
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2010,
+    "authors": [
+     "Tachiwana, H.",
+     "Kagawa, W.",
+     "Osakabe, A.",
+     "Kawaguchi, K.",
+     "Shiga, T.",
+     "Hayashi-Takanaka, Y.",
+     "Kimura, H.",
+     "Kurumizaka, H."
+    ],
+    "pubmed_id": 20498094,
+    "doi": "10.1073/pnas.1003064107"
+   },
+   "entity_1": {
+    "description": "Histone H3.1",
+    "source_organisms": [
+     "Homo sapiens"
+    ]
+   },
+   "file": {
+    "name": "pdb/3AFA.cif.gz",
+    "format": "mmCIF",
+    "sha256": "7bde2b78f773ce9567716517245f80a4d2c775a567e357b492216da5d18115bc"
+   }
+  },
+  "6Y0G": {
+   "title": "Structure of human ribosome in classical-PRE state",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 3.2,
+   "deposit_date": "2020-02-07T00:00:00.000+00:00",
+   "molecular_weight_kda": 3839.71,
+   "polymer_entity_count": 82,
+   "citation": {
+    "title": "Dynamics of uS19 C-Terminal Tail during the Translation Elongation Cycle in Human Ribosomes.",
+    "journal": "Cell Rep",
+    "year": 2020,
+    "authors": [
+     "Bhaskar, V.",
+     "Graff-Meyer, A.",
+     "Schenk, A.D.",
+     "Cavadini, S.",
+     "von Loeffelholz, O.",
+     "Natchiar, S.K.",
+     "Artus-Revel, C.G.",
+     "Hotz, H.R.",
+     "Bretones, G.",
+     "Klaholz, B.P.",
+     "Chao, J.A."
+    ],
+    "pubmed_id": 32268098,
+    "doi": "10.1016/j.celrep.2020.03.037"
+   },
+   "entity_1": {
+    "description": "mRNA",
+    "source_organisms": [
+     "Homo sapiens"
+    ]
+   },
+   "file": {
+    "name": "pdb/6Y0G.cif.gz",
+    "format": "mmCIF",
+    "sha256": "891b66b8b6a9774a3dedf0b0fb87bb170dcc331c5604c19c6b3cb981e0ab45b2"
+   }
+  },
+  "5GJR": {
+   "title": "An atomic structure of the human 26S proteasome",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 3.5,
+   "deposit_date": "2016-07-01T00:00:00.000+00:00",
+   "molecular_weight_kda": 2567.66,
+   "polymer_entity_count": 32,
+   "citation": {
+    "title": "An atomic structure of the human 26S proteasome.",
+    "journal": "Nat Struct Mol Biol",
+    "year": 2016,
+    "authors": [
+     "Huang, X.",
+     "Luan, B.",
+     "Wu, J.",
+     "Shi, Y."
+    ],
+    "pubmed_id": 27428775,
+    "doi": "10.1038/nsmb.3273"
+   },
+   "entity_1": {
+    "description": "26S protease regulatory subunit 4",
+    "source_organisms": [
+     "Homo sapiens"
+    ]
+   },
+   "file": {
+    "name": "pdb/5GJR.cif.gz",
+    "format": "mmCIF",
+    "sha256": "446eb9308c98f9476e86203085c32cf1daa09540aa0ffc7eaa4bcb24eda8ae12"
+   }
+  },
+  "5YZG": {
+   "title": "The Cryo-EM Structure of Human Catalytic Step I Spliceosome (C complex) at 4.1 angstrom resolution",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 4.1,
+   "deposit_date": "2017-12-14T00:00:00.000+00:00",
+   "molecular_weight_kda": 3193.82,
+   "polymer_entity_count": 45,
+   "citation": {
+    "title": "Structure of a human catalytic step I spliceosome",
+    "journal": "Science",
+    "year": 2018,
+    "authors": [
+     "Zhan, X.",
+     "Yan, C.",
+     "Zhang, X.",
+     "Lei, J.",
+     "Shi, Y."
+    ],
+    "pubmed_id": 29301961,
+    "doi": "10.1126/science.aar6401"
+   },
+   "entity_1": {
+    "description": "Pre-mRNA-processing-splicing factor 8",
+    "source_organisms": [
+     "Homo sapiens"
+    ]
+   },
+   "file": {
+    "name": "pdb/5YZG.cif.gz",
+    "format": "mmCIF",
+    "sha256": "e0f47edffb93680223954d49331a35d56fa67d0c9632c94a9579446c20d3720a"
+   }
+  },
+  "5FLM": {
+   "title": "Structure of transcribing mammalian RNA polymerase II",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 3.4,
+   "deposit_date": "2015-10-26T00:00:00.000+00:00",
+   "molecular_weight_kda": 548.25,
+   "polymer_entity_count": 15,
+   "citation": {
+    "title": "Structure of Transcribing Mammalian RNA Polymerase II",
+    "journal": "Nature",
+    "year": 2016,
+    "authors": [
+     "Bernecky, C.",
+     "Herzog, F.",
+     "Baumeister, W.",
+     "Plitzko, J.M.",
+     "Cramer, P."
+    ],
+    "pubmed_id": 26789250,
+    "doi": "10.1038/NATURE16482"
+   },
+   "entity_1": {
+    "description": "DNA-DIRECTED RNA POLYMERASE",
+    "source_organisms": [
+     "BOS TAURUS"
+    ]
+   },
+   "file": {
+    "name": "pdb/5FLM.cif.gz",
+    "format": "mmCIF",
+    "sha256": "46273fac4c84726fe9c79a1c4c81a2cdd552bdb331422fb1ef6909dd4ea027bb"
+   }
+  },
+  "7PFO": {
+   "title": "Core human replisome",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 3.2,
+   "deposit_date": "2021-08-11T00:00:00.000+00:00",
+   "molecular_weight_kda": 1797.09,
+   "polymer_entity_count": 19,
+   "citation": {
+    "title": "Structure of a human replisome shows the organisation and interactions of a DNA replication machine.",
+    "journal": "EMBO J",
+    "year": 2021,
+    "authors": [
+     "Jones, M.L.",
+     "Baris, Y.",
+     "Taylor, M.R.G.",
+     "Yeeles, J.T.P."
+    ],
+    "pubmed_id": 34694004,
+    "doi": "10.15252/embj.2021108819"
+   }
+  },
+  "7LBM": {
+   "title": "Structure of the human Mediator-bound transcription pre-initiation complex",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 4.8,
+   "deposit_date": "2021-01-08T00:00:00.000+00:00",
+   "molecular_weight_kda": 2509.24,
+   "polymer_entity_count": 56,
+   "citation": {
+    "title": "Structure of the human Mediator-bound transcription preinitiation complex.",
+    "journal": "Science",
+    "year": 2021,
+    "authors": [
+     "Abdella, R.",
+     "Talyzina, A.",
+     "Chen, S.",
+     "Inouye, C.J.",
+     "Tjian, R.",
+     "He, Y."
+    ],
+    "pubmed_id": 33707221,
+    "doi": "10.1126/science.abg3074"
+   }
+  },
+  "6LTJ": {
+   "title": "Structure of nucleosome-bound human BAF complex",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 3.7,
+   "deposit_date": "2020-01-22T00:00:00.000+00:00",
+   "molecular_weight_kda": 1038.93,
+   "polymer_entity_count": 15,
+   "citation": {
+    "title": "Structure of nucleosome-bound human BAF complex.",
+    "journal": "Science",
+    "year": 2020,
+    "authors": [
+     "He, S.",
+     "Wu, Z.",
+     "Tian, Y.",
+     "Yu, Z.",
+     "Yu, J.",
+     "Wang, X.",
+     "Li, J.",
+     "Liu, B.",
+     "Xu, Y."
+    ],
+    "pubmed_id": 32001526,
+    "doi": "10.1126/science.aaz9761"
+   }
+  }
+ },
+ "retrieved_2": "2026-12-27T00:35:29Z",
+ "note": "27 Aralık 2026: liste çekirdekteki makinelere çevrildi."
+}

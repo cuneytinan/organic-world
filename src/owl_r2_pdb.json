@@ -1,0 +1,279 @@
+{
+ "retrieved": "2026-12-26T12:15:27Z",
+ "source": "RCSB Protein Data Bank (rcsb.org) — Data API ve dosya servisi; veri CC0",
+ "entries": {
+  "3HBT": {
+   "title": "The structure of native G-actin",
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "resolution_angstrom": 2.7,
+   "deposit_date": "2009-05-05T00:00:00.000+00:00",
+   "citation": {
+    "title": "The structure of native G-actin",
+    "journal": "Cytoskeleton (Hoboken)",
+    "year": 2010,
+    "authors": [
+     "Wang, H.",
+     "Robinson, R.C.",
+     "Burtnick, L.D."
+    ],
+    "pubmed_id": 20540085,
+    "doi": "10.1002/cm.20458"
+   },
+   "entities": [
+    {
+     "entity_id": "1",
+     "description": "Actin",
+     "polymer_type": "Protein",
+     "sequence_length": 375,
+     "auth_asym_ids": [
+      "A"
+     ],
+     "uniprot_ids": [
+      "P68135"
+     ],
+     "mutation_count": 0,
+     "source_organisms": [
+      {
+       "scientific_name": "Oryctolagus cuniculus",
+       "ncbi_taxonomy_id": 9986
+      }
+     ]
+    }
+   ],
+   "ligands": [
+    {
+     "comp_id": "SO4",
+     "name": "SULFATE ION",
+     "copies": 1,
+     "chains": [
+      "A"
+     ]
+    },
+    {
+     "comp_id": "CA",
+     "name": "CALCIUM ION",
+     "copies": 1,
+     "chains": [
+      "A"
+     ]
+    },
+    {
+     "comp_id": "ATP",
+     "name": "ADENOSINE-5'-TRIPHOSPHATE",
+     "copies": 1,
+     "chains": [
+      "A"
+     ]
+    }
+   ]
+  },
+  "1BNA": {
+   "title": "STRUCTURE OF A B-DNA DODECAMER. CONFORMATION AND DYNAMICS",
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "resolution_angstrom": 1.9,
+   "deposit_date": "1981-01-26T00:00:00.000+00:00",
+   "citation": {
+    "title": "Structure of a B-DNA dodecamer: conformation and dynamics.",
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 1981,
+    "authors": [
+     "Drew, H.R.",
+     "Wing, R.M.",
+     "Takano, T.",
+     "Broka, C.",
+     "Tanaka, S.",
+     "Itakura, K.",
+     "Dickerson, R.E."
+    ],
+    "pubmed_id": 6941276,
+    "doi": "10.1073/pnas.78.4.2179"
+   },
+   "entities": [
+    {
+     "entity_id": "1",
+     "description": "DNA (5'-D(*CP*GP*CP*GP*AP*AP*TP*TP*CP*GP*CP*G)-3')",
+     "polymer_type": "DNA",
+     "sequence_length": 12,
+     "auth_asym_ids": [
+      "A",
+      "B"
+     ],
+     "uniprot_ids": [],
+     "mutation_count": 0,
+     "source_organisms": []
+    }
+   ],
+   "ligands": []
+  },
+  "3AFA": {
+   "title": "The human nucleosome structure",
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "resolution_angstrom": 2.5,
+   "deposit_date": "2010-02-24T00:00:00.000+00:00",
+   "molecular_weight_kda": 202.81,
+   "polymer_entity_count": 5,
+   "citation": {
+    "title": "Structural basis of instability of the nucleosome containing a testis-specific histone variant, human H3T",
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2010,
+    "authors": [
+     "Tachiwana, H.",
+     "Kagawa, W.",
+     "Osakabe, A.",
+     "Kawaguchi, K.",
+     "Shiga, T.",
+     "Hayashi-Takanaka, Y.",
+     "Kimura, H.",
+     "Kurumizaka, H."
+    ],
+    "pubmed_id": 20498094,
+    "doi": "10.1073/pnas.1003064107"
+   }
+  },
+  "1UBQ": {
+   "title": "STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION",
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "resolution_angstrom": 1.8,
+   "deposit_date": "1987-01-02T00:00:00.000+00:00",
+   "molecular_weight_kda": 8.58,
+   "polymer_entity_count": 1,
+   "citation": {
+    "title": "Structure of ubiquitin refined at 1.8 A resolution.",
+    "journal": "J Mol Biol",
+    "year": 1987,
+    "authors": [
+     "Vijay-Kumar, S.",
+     "Bugg, C.E.",
+     "Cook, W.J."
+    ],
+    "pubmed_id": 3041007,
+    "doi": "10.1016/0022-2836(87)90679-6"
+   }
+  },
+  "1FOS": {
+   "title": "TWO HUMAN C-FOS:C-JUN:DNA COMPLEXES",
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "resolution_angstrom": 3.05,
+   "deposit_date": "1995-03-07T00:00:00.000+00:00",
+   "molecular_weight_kda": 53.93,
+   "polymer_entity_count": 4,
+   "citation": {
+    "title": "Crystal structure of the heterodimeric bZIP transcription factor c-Fos-c-Jun bound to DNA.",
+    "journal": "Nature",
+    "year": 1995,
+    "authors": [
+     "Glover, J.N.",
+     "Harrison, S.C."
+    ],
+    "pubmed_id": 7816143,
+    "doi": "10.1038/373257a0"
+   }
+  },
+  "1CDW": {
+   "title": "HUMAN TBP CORE DOMAIN COMPLEXED WITH DNA",
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "resolution_angstrom": 1.9,
+   "deposit_date": "1996-04-11T00:00:00.000+00:00",
+   "molecular_weight_kda": 30.02,
+   "polymer_entity_count": 3,
+   "citation": {
+    "title": "Crystal structure of a human TATA box-binding protein/TATA element complex.",
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 1996,
+    "authors": [
+     "Nikolov, D.B.",
+     "Chen, H.",
+     "Halay, E.D.",
+     "Hoffman, A.",
+     "Roeder, R.G.",
+     "Burley, S.K."
+    ],
+    "pubmed_id": 8643494,
+    "doi": "10.1073/pnas.93.10.4862"
+   }
+  },
+  "1AXC": {
+   "title": "HUMAN PCNA",
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "resolution_angstrom": 2.6,
+   "deposit_date": "1997-10-14T00:00:00.000+00:00",
+   "molecular_weight_kda": 94.72,
+   "polymer_entity_count": 2,
+   "citation": {
+    "title": "Structure of the C-terminal region of p21(WAF1/CIP1) complexed with human PCNA.",
+    "journal": "Cell",
+    "year": 1996,
+    "authors": [
+     "Gulbis, J.M.",
+     "Kelman, Z.",
+     "Hurwitz, J.",
+     "O'Donnell, M.",
+     "Kuriyan, J."
+    ],
+    "pubmed_id": 8861913,
+    "doi": "10.1016/S0092-8674(00)81347-1"
+   }
+  },
+  "1EHZ": {
+   "title": "The crystal structure of yeast phenylalanine tRNA at 1.93 A resolution",
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "resolution_angstrom": 1.93,
+   "deposit_date": "2000-02-23T00:00:00.000+00:00",
+   "molecular_weight_kda": 25.2,
+   "polymer_entity_count": 1,
+   "citation": {
+    "title": "The crystal structure of yeast phenylalanine tRNA at 1.93 A resolution: a classic structure revisited",
+    "journal": "RNA",
+    "year": 2000,
+    "authors": [
+     "Shi, H.",
+     "Moore, P.B."
+    ],
+    "pubmed_id": 10943889,
+    "doi": "10.1017/S1355838200000364"
+   }
+  },
+  "1IBR": {
+   "title": "COMPLEX OF RAN WITH IMPORTIN BETA",
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "resolution_angstrom": 2.3,
+   "deposit_date": "1999-05-14T00:00:00.000+00:00",
+   "molecular_weight_kda": 152.95,
+   "polymer_entity_count": 2,
+   "citation": {
+    "title": "Structural view of the Ran-Importin beta interaction at 2.3 A resolution",
+    "journal": "Cell",
+    "year": 1999,
+    "authors": [
+     "Vetter, I.R.",
+     "Arndt, A.",
+     "Kutay, U.",
+     "Gorlich, D.",
+     "Wittinghofer, A."
+    ],
+    "pubmed_id": 10367892,
+    "doi": "10.1016/S0092-8674(00)80774-6"
+   }
+  }
+ },
+ "retrieved_2": "2026-12-27T00:22:40Z",
+ "note": "27 Aralık 2026: liste çekirdekteki yapılara çevrildi."
+}

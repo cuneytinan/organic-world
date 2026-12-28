@@ -1,0 +1,366 @@
+# -*- coding: utf-8 -*-
+"""
+owl_threads.py — halkalar arası iplikler: çizim  (yollar ve dikişin yeri owl_seam.py'de)
+
+Poster bir sarmal gibi okunur: aynı DNA ipliği R1'deki nükleotitten çıkar, R2'de çift sarmal, R3'te kromatin lifi
+olur ve R4'te zarın altındaki kromatine karışır. Bu dosya halkaların arasındaki geçiş parçalarını çizer; her parça
+iki komşu halkanın kendi çizim diliyle kurulur ve yol boyunca büyütme sürekli değişir.
+
+    S1  R1 → R2   küçülen nükleotitler (R1'in elektron bulutu diliyle): 8.3 px/Å'dan turun ölçeğine (1.83 px/Å).
+                  Her nükleotit zincirdeki gibi durur: 3' oksijeni bir öncekinin fosfatına, fosfatı tura doğru bakar;
+                  bazlar sarmalın eksenine dönüktür. R1'deki nükleotide ince bir nokta izi bağlar.
+    S2  R2 → R3   incelen çift sarmal (R2'nin diliyle): 1.83 → 0.36 px/Å; baz çifti adımı ve dönüşü aynı kalır
+    S3  R3 → R4   küçülen nükleozomlar (R3'ün lif diliyle; en küçükleri R4'ün nükleozom işaretiyle): 0.36 → 0.053 px/Å
+    RNA R3 → R4   RNA polimeraz II'nin ipliği R3'te küçük bir spliceosomun içinden geçip sınıra gelir (R3 çizer); burada
+                  R4'te kromatin alanlarının arasından bir pora gider, pordan geçer ve sitoplazmada üzerine ribozomlar
+                  dizilir (polizom); ucu sönerek biter
+
+Katman sırası: halkaların üstünde, yazıların altında (owl_build.assemble). Gradyanlar halkaların kendi kayıtlarına
+yazılır; bu yüzden prepare() halkaların defs() çağrılarından önce çalışır.
+
+Yalnız standart kütüphane gerekir.
+"""
+
+import math
+import random
+
+import owl_core as oc
+import owl_r1 as r1
+import owl_r2 as r2
+import owl_r3 as r3
+import owl_r4 as r4
+import owl_seam as seam
+import owl_style as ostyle
+
+SEED = r1.SEED + 900
+S1_TRAIL_STEP = 3.8                 # S1: R1'e giden izde noktalar arası (px)
+S1_TRAIL_DOT = (1.05, 1.65)         # izin nokta yarıçapı: zincirin yanında → R1'deki nükleotidin yanında (px)
+S1_TRAIL_OP = 0.90                  # iz R1'in suyunun içinden geçer: açık renkli ve altı ışıklı çizilir ki seçilsin
+S1_TRAIL_GLOW = (5.5, 8.5, 0.30)    # izin altındaki ışık: yarıçap (zincirin yanında → R1'in yanında), opaklık
+S2_BB_POW = 0.5                     # S2: zincir izinin yoğunluğu (px başına nokta) ölçekle (s / s_tur)^S2_BB_POW azalır
+S3_GLYPH_PX = 9.0                   # S3: diski bundan küçük nükleozom R4'ün işaretiyle çizilir
+S3_LINK_STEP = 1.25                 # S3: bağlayıcı DNA noktaları arası (px)
+RNA_DOT = (0.95, 0.88)              # RNA ipliği: nokta yarıçapı R3'ün sınırında → R4'ün içinde (px); R4'e girerken incelir
+RNA_THIN_PX = 60.0                  # incelmenin sürdüğü yol (px)
+RNA_GLOW = (4.5, 0.18)              # ipliğin altındaki ışık: yarıçap (px), opaklık
+
+_BUILT = {}
+
+
+def reset():
+    _BUILT.clear()
+
+
+def _sub(a, b):
+    return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
+
+def _dot(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _unit(a):
+    h = math.sqrt(_dot(a, a)) or 1.0
+    return (a[0] / h, a[1] / h, a[2] / h)
+
+
+# ------------------------------------------------------------------ S1: R1 → R2 (küçülen nükleotitler)
+def nucleotide_frame(mol, i_p, i_o3):
+    """Nükleotidin zincir çerçevesi (öz dönme): x ekseni O3' → P; baz, zincirin −y yanında ve görünüm düzleminde;
+    z izleyiciye. Döner: (R, O3'–P orta noktası, O3'–P uzaklığı Å)."""
+    at = mol["atoms"]
+    P, O = at[i_p]["p"], at[i_o3]["p"]
+    mid = tuple(0.5 * (P[i] + O[i]) for i in range(3))
+    ex = _unit(_sub(P, O))
+    ns = [a["p"] for a in at if a["el"] == "N"]
+    c = tuple(sum(p[i] for p in ns) / len(ns) for i in range(3))
+    w = _sub(c, mid)
+    h = _dot(w, ex)
+    ey = _unit((-(w[0] - h * ex[0]), -(w[1] - h * ex[1]), -(w[2] - h * ex[2])))
+    return (ex, ey, _cross(ex, ey)), mid, math.dist(P, O)
+
+
+def _s1(cv, rng):
+    S1 = seam.s1()
+    A = S1["anchor"]
+    n = {"dot": 0, "units": 0, "trail": 0, "anchored": bool(A["P"])}
+    mol = A["mol"] or r1.molecules().get("DAMP")
+    if mol is None:                                         # nükleotidin geometrisi yoksa zincir çizilmez
+        return n
+    if A["mol"]:
+        i_p, i_o3 = A["iP"], A["iO3"]
+    else:                                                   # R1'in başka sürümü: atomları molekülden bul
+        at = mol["atoms"]
+        i_p = next(i for i, a in enumerate(at) if a["el"] == "P")
+        i_o3 = next(i for i, a in enumerate(at) if a["el"] == "O" and math.dist(a["p"], at[i_p]["p"]) > 1.9
+                    and sum(1 for b in at if b["el"] == "H" and math.dist(a["p"], b["p"]) < 1.2) == 1)
+    R, mid, d_op = nucleotide_frame(mol, i_p, i_o3)
+    mR = r1._mul(R, mid)
+    atoms = [dict(a, p=r1._mul(R, a["p"])) for a in mol["atoms"]]
+    span = mol["span_A"]
+    for u in S1["units"]:
+        s = u["s"]
+        et = u["f"]                                         # x: akış yönü (fosfat tura bakar)
+        er = (et[1], -et[0])                                # y: iç yan; baz −y'de, yani sarmalın eksenine (dışa) dönük
+        ox = u["x"] - s * (mR[0] * et[0] + mR[1] * er[0])
+        oy = u["y"] - s * (mR[0] * et[1] + mR[1] * er[1])
+        r_item = 0.5 * span * s
+        cv.glow.extend(r1.atom_glows(atoms, ox, oy, et, er, s, r_item, 1.0))
+        dots = r1.molecule_dots(mol, r1._k(s, "main"), rng, R, glint=True)
+        n["dot"] += r1.draw_dots(cv.st, dots, ox, oy, et, er, s, r_item, 1.0, r1.DOT["main"], r1.OPAC["main"])
+        n["units"] += 1
+    # iz: zincirin R1 yanındaki ucundan kapıya, oradan R1'deki nükleotidin fosfatına (yoksa sınırın içinde söner)
+    tr = S1["trail"]
+    m = max(2, int(tr["len"] / S1_TRAIL_STEP))
+    for i in range(1, m):
+        u = i / m
+        x, y, _fx, _fy = tr["at"](u * tr["len"])
+        fade = 1.0 if A["P"] else max(0.0, 1.0 - u) ** 1.2
+        if fade <= 0.03:
+            continue
+        rad = S1_TRAIL_DOT[0] + (S1_TRAIL_DOT[1] - S1_TRAIL_DOT[0]) * u
+        cv.st.add(x + rng.gauss(0.0, 0.2), y + rng.gauss(0.0, 0.2), rad * (0.92 + 0.16 * rng.random()),
+                  r1.shade("P", 0.82 + 0.16 * rng.random(), 1.06), S1_TRAIL_OP * fade)
+        cv.glow.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{S1_TRAIL_GLOW[0] + (S1_TRAIL_GLOW[1] - S1_TRAIL_GLOW[0]) * u:.1f}" '
+                       f'fill="url(#r1g-P)" opacity="{S1_TRAIL_GLOW[2] * fade:.3f}"/>')
+        n["trail"] += 1
+    n["d_o3_p_A"] = d_op
+    return n
+
+
+# ------------------------------------------------------------------ S2: R2 → R3 (incelen çift sarmal)
+def _s2(cv, rng):
+    LP, FD = r2.lap(), r2.folds()
+    n = {"dot": 0, "blob": 0, "bp": 0}
+    for j, seg in enumerate(seam.s2_folds()):
+        key = f"SEAM-S2-{j}"
+        s = seg["s"]
+        k = s / LP["s"]
+        FD[key] = seg["fold"]
+        r2.STYLE[key] = dict(r2.LAP_STYLE, blob_r=r2.STYLE_DEF["blob_r"] * s, k_cloud=r2.LAP_K_CLOUD * k * k,
+                             sig_c=r2.LAP_SIG_C * s, k_bb=r2.LAP_K_BB * k ** S2_BB_POW,
+                             sig_b=r2.STYLE_DEF["sig_b"] * s, glow_r=8.0 * s)
+        r2.BODY[key], r2.PART[key] = r2.BODY["LAP"], r2.PART["LAP"]
+        c = r2.draw_fold(cv, key, LP["item"], rng, "main")
+        n["dot"] += c["cloud"] + c["bb"]
+        n["blob"] += c["blob"]
+        n["bp"] += seg["n_bp"]
+    return n
+
+
+# ------------------------------------------------------------------ S3: R3 → R4 (küçülen nükleozomlar)
+def _dna_line(cv, pts, s0, s1, rng):
+    """Bağlayıcı DNA: eksen boyunca iki zincirin fosfatları gibi dizilen noktalar (lifteki bağlayıcıların küçüğü).
+    pts: tuval noktaları (eşit aralıklı); s0, s1: yolun başında ve sonunda ölçek (px/Å)."""
+    n, m, ph = len(pts), 0, rng.random() * 6.283
+    for i, (x, y) in enumerate(pts):
+        u = i / max(1, n - 1)
+        s = s0 + (s1 - s0) * u
+        k = s / r3.FIBER_SCALE
+        j0, j1 = max(0, i - 1), min(n - 1, i + 1)
+        tx, ty = seam.unit2(pts[j1][0] - pts[j0][0], pts[j1][1] - pts[j0][1])
+        ph += 2.0 * math.pi * S3_LINK_STEP / (r3.BP_TURN * r3.RISE * s)
+        for sg in (0.0, math.pi):
+            if k < 0.45 and sg:                             # çok incelince tek sıra nokta yeter
+                continue
+            off = 9.5 * s * math.sin(ph + sg)
+            depth = 0.5 + 0.5 * math.cos(ph + sg)
+            cv.st.add(x - ty * off + rng.gauss(0.0, 0.12), y + tx * off + rng.gauss(0.0, 0.12),
+                      max(0.60, 0.94 * k ** 0.5) * (0.80 + 0.30 * depth),
+                      r2.shade(r3.DNA_COL, 0.44 + 0.40 * depth, 0.95), min(0.96, 0.50 + 0.45 * depth))
+            m += 1
+        if i % 4 == 0:
+            cv.glow.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{max(3.0, 27.0 * k):.1f}" '
+                           f'fill="url(#{r3._glow_fill(r3.DNA_COL)})" opacity="0.085"/>')
+    return m
+
+
+def _unit_geometry(FB, slot, centre, rho, alpha, about=None):
+    """Lifteki bir nükleozomun (slot) küçültülmüş ve döndürülmüş kopyası. Koordinatlar lifinki gibi (px; tuval merkezine
+    göre, y yukarı). centre: yeni merkez (None → about noktası sabit kalır); rho: küçültme; alpha: düzlemde dönme (rad)."""
+    S = FB["slots"][slot]
+    c0 = S["c"]
+    ca, sa = math.cos(alpha), math.sin(alpha)
+    if centre is None:                                      # 'about' noktası yerinde kalır, nükleozom ona doğru küçülür
+        centre = tuple(about[i] + rho * (c0[i] - about[i]) for i in range(3))
+
+    def T(p):
+        dx, dy, dz = p[0] - c0[0], p[1] - c0[1], p[2] - c0[2]
+        return (centre[0] + rho * (ca * dx - sa * dy), centre[1] + rho * (sa * dx + ca * dy), centre[2] + rho * dz)
+
+    def Tv(v):
+        return (ca * v[0] - sa * v[1], sa * v[0] + ca * v[1], v[2])
+
+    return {"c": T(c0), "bpc": [T(p) for p in S["bpc"]], "p1": [T(p) if p else None for p in S["p1"]],
+            "p2": [T(p) if p else None for p in S["p2"]],
+            "hist": [T(b[:3]) + (b[3] * rho, b[4], Tv(b[5]), b[6]) for b in S["hist"]],
+            "soft": [T(b[:3]) + (b[3] * rho, b[4], Tv(b[5]), b[6]) for b in S["soft"]]}
+
+
+def _draw_nucleosome(cv, FB, G, s, rng):
+    """Lifin diliyle bir nükleozom: histon öğeleri, DNA'nın fosfatları (px başına lifteki sayıda) ve yumuşak gövde."""
+    cols = r3.COL["NUC"]
+    k = s / FB["s"]
+    r_p = r3.P_BEAD * s
+    h_step = max(1, int(round((r3.DOT_PX / (12.3 * s)) ** 2)))          # histon öğeleri ekranda ~DOT_PX aralıklı kalsın
+    P = [b[:3] + (b[3] * math.sqrt(h_step),) + b[4:] for b in G["hist"][::h_step]]
+    p_step = max(2, int(round(2.0 / k)))                    # lifte her iki fosfattan biri çizilir; küçüldükçe seyrelir
+    for strand, par in ((G["p1"], 0), (G["p2"], 1)):
+        idx = 0
+        for j, p in enumerate(strand):
+            if p is None:
+                continue
+            idx += 1
+            if idx % p_step == par % p_step:
+                P.append(p + (r_p, "d", _unit(_sub(p, G["bpc"][j])), 1.0))
+    r_step = max(1, int(round(r3.ROPE_EVERY / k)))
+    rope = [q + (r3.ROPE_R * s, "d", (-0.30, 0.45, 0.84), 1.0) for q in G["bpc"][::r_step]]
+    soft = G["soft"][::max(1, int(round(1.0 / k)))]
+    nb = r3.soft(cv, soft + rope, FB["item"], "main", cols, r3.BODY["NUC"])
+    return r3.paint(cv, P, FB["item"], rng, "main", cols, 12.3 * s * math.sqrt(h_step)), nb
+
+
+def _s3(cv, rng):
+    FB = r3.fiber()
+    S3 = seam.s3()
+    sm = FB["seam"]
+    nuc = FB["nuc"]
+    i_first, i_last = nuc.index(sm["first"]), nuc.index(sm["last"])
+    n = {"dot": 0, "blob": 0, "units": len(S3["units"]), "drawn_as_fibre": 0}
+    ends = []                                               # birim başına (giriş ucu, çıkış ucu, ölçek): tuval, y aşağı
+    for j, u in enumerate(S3["units"]):
+        s = u["s"]
+        rho = s / FB["s"]
+        fx, fy = u["f"]
+        if u["disc"] < S3_GLYPH_PX:                         # R4'ün nükleozom işareti (çekirdek + çevresinde DNA noktaları)
+            n["dot"] += r4.nuc_dots(cv.st, u["x"], u["y"], s * 10.0, "e", rng, 1.0)
+            out = (u["x"] - 0.46 * u["disc"] * fy, u["y"] + 0.46 * u["disc"] * fx)          # dış yan (dış normal: (−fy, fx))
+            ends.append((out, out, s))
+            continue
+        i = max(i_first, i_last - j)                        # lifin çizilmeyen nükleozomları sırayla kalıp olur
+        slot = nuc[i]
+        if j == 0:                                          # ilki yerinde kalır: R3'ün çizdiği bağlayıcının ucuna doğru küçülür
+            G = _unit_geometry(FB, slot, None, rho, 0.0, about=FB["slots"][slot]["bpc"][-1])
+        else:
+            ka, kb = FB["slots"][nuc[i - 1]]["c"], FB["slots"][nuc[i + 1]]["c"]
+            a_fib = math.atan2(ka[1] - kb[1], ka[0] - kb[0])            # lifin oradaki akış yönü (saat yönünün tersine; y yukarı)
+            G = _unit_geometry(FB, slot, (u["x"] - oc.CX, oc.CY - u["y"], 0.0), rho, math.atan2(-fy, fx) - a_fib)
+        dots, blobs = _draw_nucleosome(cv, FB, G, s, rng)
+        n["dot"] += dots
+        n["blob"] += blobs
+        n["drawn_as_fibre"] += 1
+        ends.append(((oc.CX + G["bpc"][0][0], oc.CY - G["bpc"][0][1]), (oc.CX + G["bpc"][-1][0], oc.CY - G["bpc"][-1][1]), s))
+    # bağlayıcılar: sonraki (daha küçük) birimin çıkış ucundan bu birimin giriş ucuna, lifteki sırayla; dışa doğru hafif kavisli
+    for a, b in zip(ends, ends[1:]):
+        p0, p1 = b[1], a[0]
+        if math.dist(p0, p1) < 1.5:
+            continue
+        mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+        rr = math.hypot(mx - oc.CX, my - oc.CY)
+        ox, oy = (mx - oc.CX) / rr, (my - oc.CY) / rr       # dışa
+        t = seam.unit2(p1[0] - p0[0], p1[1] - p0[1])
+        d0 = seam.unit2(t[0] + 0.7 * ox, t[1] + 0.7 * oy)
+        d1 = seam.unit2(t[0] - 0.7 * ox, t[1] - 0.7 * oy)
+        C = seam.curve(p0, d0, p1, d1, 0.8, 0.8, n=40)
+        m = max(2, int(C["len"] / S3_LINK_STEP))
+        n["dot"] += _dna_line(cv, [C["at"](C["len"] * i / m)[:2] for i in range(m + 1)], b[2], a[2], rng)
+    return n
+
+
+# ------------------------------------------------------------------ RNA ipliği: R4'te pora, pordan sitoplazmaya
+def _rna(cv, rng):
+    R = seam.rna4()
+    n = {"dot": 0, "ribosomes": 0, "where": []}
+    if not R:
+        return n
+    col = r3.RNA_COL
+    gid = r3._glow_fill(col)
+    T = ostyle.thread()                                     # B ve C'de iplik belirginleşir (owl_style.THREAD; A'da çarpanlar 1)
+    glow_r, glow_op = RNA_GLOW[0] * T["rna_glow_r"], RNA_GLOW[1] * T["rna_glow"]
+    pts = R["nuc"] + R["pore"][1:]
+    for i, (x, y) in enumerate(pts):                        # R3'teki ipliğin devamı: aynı nokta dili, R4'e girerken incelir
+        u = min(1.0, i * 2.0 / RNA_THIN_PX)
+        rad = (RNA_DOT[0] + (RNA_DOT[1] - RNA_DOT[0]) * u) * T["rna_dot"] * (0.85 + 0.30 * rng.random())
+        cv.st.add(x + rng.gauss(0.0, 0.30), y + rng.gauss(0.0, 0.30), rad, r2.shade(col, 0.62 + 0.30 * rng.random(), 0.95), 0.86)
+        n["dot"] += 1
+        if i % 3 == 0:
+            cv.glow.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{glow_r:.1f}" fill="url(#{gid})" opacity="{glow_op:.3f}"/>')
+    u_last = max((r[3] for r in R["ribo"]), default=0.0)
+    m = len(R["cyto"])
+    for i, (x, y) in enumerate(R["cyto"][1:], start=1):     # sitoplazma: son ribozomdan sonra seyrelip söner
+        u = i / max(1, m - 1)
+        f = 1.0 if u <= u_last else max(0.0, 1.0 - (u - u_last) / max(1e-6, 1.0 - u_last)) ** 1.3
+        if f <= 0.04 or rng.random() > 0.30 + 0.70 * f:
+            continue
+        cv.st.add(x + rng.gauss(0.0, 0.30), y + rng.gauss(0.0, 0.30), RNA_DOT[1] * T["rna_dot"] * (0.60 + 0.40 * f) * (0.85 + 0.30 * rng.random()),
+                  r2.shade(col, (0.62 + 0.30 * rng.random()) * (0.65 + 0.35 * f), 0.95), 0.86 * (0.30 + 0.70 * f))
+        n["dot"] += 1
+        if i % 3 == 0:
+            cv.glow.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{glow_r:.1f}" fill="url(#{gid})" opacity="{glow_op * f:.3f}"/>')
+    for (x, y, s, _u) in R["ribo"]:                         # polizom: R4'ün ribozom işaretiyle
+        n["dot"] += r4.draw_part(cv, "RIBO", x, y, r1.UP[0], r1.UP[1], 0.1 * s, rng, tone=1.0, dot_px=2.3, lit=0.26,
+                                 rot=r1.rot_random(rng), lift=0.5, kdot=1.45)
+        n["ribosomes"] += 1
+    # yer denetimi için kayıt (owl_check): iplik çekirdekte, por parçası zarda, ribozomlar ve sitoplazma parçası dışarıda
+    n["where"] = [{"key": "RNA", "place": "nuc", "pts": R["nuc"][8::10]},
+                  {"key": "RNA", "place": "env", "pts": R["pore"][::6]},
+                  {"key": "RNA", "place": "cyt", "pts": R["cyto"][8::6]},
+                  {"key": "RIBO", "place": "cyt", "pts": [(x, y) for (x, y, _s, _u) in R["ribo"]]}]
+    return n
+
+
+# ------------------------------------------------------------------ kurulum
+PARTS = (("S1", _s1), ("S2", _s2), ("S3", _s3), ("RNA", _rna))
+
+
+def prepare():
+    """İplikleri bir kez çiz. Halkaların defs() çağrılarından önce çalışmalı (gradyanlar onların kayıtlarına yazılır)."""
+    if _BUILT:
+        return _BUILT
+    groups, stats = [], {}
+    for k, (name, fn) in enumerate(PARTS):
+        cv = r2.Canvas()
+        stats[name] = fn(cv, random.Random(SEED + k))
+        groups.append("\n".join([f'<g id="THREAD-{name}">', *cv.glow, *cv.blob, cv.st.svg(), *cv.lig, "</g>"]))
+    _BUILT.update(groups=groups, stats=stats)
+    return _BUILT
+
+
+def defs():
+    prepare()
+    return ""
+
+
+def layout():
+    return {"items": []}                                    # owl_check.detail_sheet için: görüş noktaları view_point'ten gelir
+
+
+def view_point(key):
+    """Yakın plan için görüş noktaları (tuval birimi): S1, S2, S3, RNA3 (R3'teki iplik ve spliceosom), RNA4 (R4'teki yol), PORE."""
+    if key == "S1":
+        S = seam.s1()
+        return S["units"][len(S["units"]) // 2]["x"], S["units"][len(S["units"]) // 2]["y"]
+    if key == "S2":
+        S = seam.s2()
+        return S["curve"]["at"](0.45 * S["len"])[:2]
+    if key == "S3":
+        S = seam.s3()
+        return S["curve"]["at"](0.5 * S["len"])[:2]
+    R = seam.rna4()
+    if key == "RNA3" or not R:
+        FB = r3.fiber()
+        return (FB["spl"]["ox"], FB["spl"]["oy"]) if FB["spl"] else (FB["pol"]["ox"], FB["pol"]["oy"])
+    if key == "PORE":
+        return R["tgt"]["x"], R["tgt"]["y"]
+    return R["nuc"][len(R["nuc"]) // 2]
+
+
+def build(info=None, text=True):
+    B = prepare()
+    if info is not None:
+        info.update(stats=B["stats"], dots=sum(v.get("dot", 0) + v.get("blob", 0) + v.get("trail", 0) for v in B["stats"].values()))
+    return "\n".join(['<g id="THREADS">', *B["groups"], "</g>"])

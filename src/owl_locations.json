@@ -1,0 +1,1494 @@
+{
+ "note": "Çekirdek tutarlılığı için yer tablosu. Karar: UniProt'un hücre içi yer kaydı esas; GO (deneysel, QuickGO) ve Human Protein Atlas destek.",
+ "read": "2026-12-27",
+ "sources": {
+  "uniprot": "UniProtKB, cc_subcellular_location (CC BY 4.0)",
+  "go": "GO ek açıklamaları, QuickGO; yalnız deneysel kanıtlı hücresel bileşen terimleri, takson 9606 (CC BY 4.0)",
+  "hpa": "Human Protein Atlas, sürüm 25 ya da sonrası, hücre içi yer (IF) ve güvenilirlik (CC BY 4.0)"
+ },
+ "allowed_inside_envelope": [
+  "çekirdekte",
+  "ikisinde"
+ ],
+ "proteins": {
+  "ACTB": {
+   "uniprot": "P60709",
+   "uniprot_location": "Cytoplasm, cytoskeleton . Nucleus",
+   "go_cc_experimental": {
+    "postsynaptic actin cytoskeleton": "IDA/IMP",
+    "glutamatergic synapse": "EXP/IDA/IMP",
+    "chromatin": "HDA",
+    "extracellular region": "HDA",
+    "nucleus": "EXP/IDA",
+    "cytoplasm": "IDA",
+    "cytoskeleton": "IDA",
+    "cell-cell junction": "IMP",
+    "adherens junction": "IDA",
+    "focal adhesion": "HDA",
+    "actin cytoskeleton": "IDA",
+    "membrane": "HDA",
+    "lamellipodium": "IDA",
+    "vesicle": "HDA",
+    "cytoplasmic ribonucleoprotein granule": "IDA",
+    "apical junction complex": "IDA",
+    "extracellular exosome": "HDA",
+    "tight junction": "IDA",
+    "blood microparticle": "HDA",
+    "nucleosome": "IDA",
+    "protein-containing complex": "HDA/IDA",
+    "NuA4 histone acetyltransferase complex": "IDA",
+    "ribonucleoprotein complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000075624",
+   "hpa_main": null,
+   "hpa_additional": null,
+   "hpa_reliability": null
+  },
+  "ATP5F1A": {
+   "uniprot": "P25705",
+   "uniprot_location": "Mitochondrion . Mitochondrion inner membrane ; Peripheral membrane protein ; Matrix side . Cell membrane ; Peripheral membrane protein ; Extracellular side",
+   "go_cc_experimental": {
+    "mitochondrion": "EXP/HDA/IDA",
+    "mitochondrial inner membrane": "IDA",
+    "plasma membrane": "IDA",
+    "membrane": "HDA/IDA",
+    "extracellular exosome": "HDA",
+    "proton-transporting ATP synthase complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000152234",
+   "hpa_main": [
+    "Mitochondria"
+   ],
+   "hpa_additional": [
+    "End piece"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "CALM1": {
+   "uniprot": "P0DP23",
+   "uniprot_location": "Cytoplasm, cytoskeleton, spindle . Cytoplasm, cytoskeleton, spindle pole . Cytoplasm, cytoskeleton, microtubule organizing center, centrosome . Cell projection, cilium, flagellum",
+   "go_cc_experimental": {
+    "spindle pole": "IDA",
+    "nucleus": "HDA",
+    "cytoplasm": "IDA",
+    "centrosome": "IDA",
+    "cytosol": "IDA",
+    "spindle microtubule": "IDA",
+    "sarcomere": "IDA",
+    "vesicle": "HDA",
+    "protein-containing complex": "IDA",
+    "calcium channel complex": "IDA",
+    "catalytic complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000198668",
+   "hpa_main": [
+    "Cytosol"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported",
+   "go_nucleus_reference": "PMID:21630459 (HDA: yüksek verimli deney)"
+  },
+  "CCT2": {
+   "uniprot": "P78371",
+   "uniprot_location": "Cytoplasm",
+   "go_cc_experimental": {
+    "cytoplasm": "EXP",
+    "cytosol": "IDA",
+    "microtubule": "IDA",
+    "extracellular exosome": "HDA",
+    "chaperonin-containing T-complex": "IDA/IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000166226",
+   "hpa_main": [
+    "Cytosol"
+   ],
+   "hpa_additional": [
+    "Connecting piece",
+    "Mid piece",
+    "Principal piece"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "CKAP4": {
+   "uniprot": "Q07065",
+   "uniprot_location": "Endoplasmic reticulum membrane ; Single-pass type II membrane protein. Cell membrane ; Single-pass type II membrane protein. Cytoplasm, cytoskeleton. Cytoplasm, perinuclear region",
+   "go_cc_experimental": {
+    "endoplasmic reticulum": "IDA",
+    "endoplasmic reticulum membrane": "EXP",
+    "rough endoplasmic reticulum": "IDA",
+    "lipid droplet": "IDA",
+    "plasma membrane": "EXP",
+    "extracellular exosome": "HDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000136026",
+   "hpa_main": [
+    "Endoplasmic reticulum"
+   ],
+   "hpa_additional": [
+    "Nuclear speckles",
+    "Mitochondria"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "CLTC": {
+   "uniprot": "Q00610",
+   "uniprot_location": "Cytoplasmic vesicle membrane ; Peripheral membrane protein ; Cytoplasmic side . Membrane, coated pit ; Peripheral membrane protein ; Cytoplasmic side . Melanosome . Cytoplasm, cytoskeleton, spindle",
+   "go_cc_experimental": {
+    "lysosome": "IDA",
+    "endosome": "IDA",
+    "spindle": "IDA",
+    "focal adhesion": "HDA",
+    "membrane": "HDA",
+    "clathrin-coated vesicle": "IDA",
+    "extracellular exosome": "HDA",
+    "mitotic spindle": "IDA",
+    "extracellular vesicle": "HDA",
+    "mitotic spindle microtubule": "IDA",
+    "clathrin coat": "IMP",
+    "protein-containing complex": "IDA",
+    "clathrin complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000141367",
+   "hpa_main": [
+    "Endosomes",
+    "Lysosomes"
+   ],
+   "hpa_additional": [
+    "Mitotic spindle",
+    "Centriolar satellite",
+    "Cytosol",
+    "Mid piece"
+   ],
+   "hpa_reliability": "Enhanced"
+  },
+  "COL1A1": {
+   "uniprot": "P02452",
+   "uniprot_location": "Secreted, extracellular space, extracellular matrix",
+   "go_cc_experimental": {
+    "extracellular matrix": "HDA",
+    "extracellular region": "HDA/IMP",
+    "collagen type I trimer": "IDA/IMP/IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000108821",
+   "hpa_main": [
+    "Endoplasmic reticulum"
+   ],
+   "hpa_additional": [
+    "Vesicles"
+   ],
+   "hpa_reliability": "Approved"
+  },
+  "FBL": {
+   "uniprot": "P22087",
+   "uniprot_location": "Nucleus, nucleolus . Nucleus, nucleoplasm",
+   "go_cc_experimental": {
+    "fibrillar center": "IDA",
+    "nucleus": "IDA",
+    "nucleolus": "IDA/IPI",
+    "Cajal body": "IDA",
+    "membrane": "HDA",
+    "extracellular exosome": "HDA",
+    "box C/D methylation guide snoRNP complex": "IPI",
+    "small-subunit processome": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000105202",
+   "hpa_main": [
+    "Nucleoli fibrillar center"
+   ],
+   "hpa_additional": [
+    "Nucleoplasm"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "FOS": {
+   "uniprot": "P01100",
+   "uniprot_location": "Nucleus. Endoplasmic reticulum. Cytoplasm, cytosol",
+   "go_cc_experimental": {
+    "nucleus": "IDA",
+    "nucleoplasm": "IDA",
+    "protein-DNA complex": "IMP",
+    "transcription factor AP-1 complex": "IDA/IMP/IPI",
+    "RNA polymerase II transcription regulator complex": "IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000170345",
+   "hpa_main": [
+    "Nucleoplasm"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "H3C1": {
+   "uniprot": "P68431",
+   "uniprot_location": "Nucleus. Chromosome",
+   "go_cc_experimental": {
+    "chromatin": "IDA",
+    "nucleus": "HDA/IDA",
+    "nucleoplasm": "IDA",
+    "membrane": "HDA",
+    "extracellular exosome": "HDA/IPI",
+    "nucleosome": "IDA/IPI",
+    "protein-containing complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000275714",
+   "hpa_main": [
+    "Nucleoplasm"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "H4C1": {
+   "uniprot": "P62805",
+   "uniprot_location": "Nucleus . Chromosome. Note=Localized to the nucleus when acetylated in step 11 spermatids",
+   "go_cc_experimental": {
+    "chromosome, telomeric region": "HDA",
+    "nucleus": "HDA/IDA",
+    "nucleoplasm": "IDA",
+    "membrane": "HDA",
+    "extracellular exosome": "HDA/IPI",
+    "nucleosome": "IDA/IPI",
+    "protein-containing complex": "IDA",
+    "CENP-A containing nucleosome": "IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000278637",
+   "hpa_main": null,
+   "hpa_additional": null,
+   "hpa_reliability": null
+  },
+  "IMMT": {
+   "uniprot": "Q16891",
+   "uniprot_location": "Mitochondrion inner membrane ; Single-pass membrane protein . Mitochondrion",
+   "go_cc_experimental": {
+    "mitochondrion": "HDA/IDA",
+    "mitochondrial inner membrane": "EXP/IDA",
+    "membrane": "HDA",
+    "SAM complex": "HDA",
+    "MICOS complex": "HDA/IDA/IMP",
+    "MIB complex": "HDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000132305",
+   "hpa_main": [
+    "Mitochondria"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Enhanced"
+  },
+  "ITPR1": {
+   "uniprot": "Q14643",
+   "uniprot_location": "Endoplasmic reticulum membrane ; Multi-pass membrane protein . Cytoplasmic vesicle, secretory vesicle membrane ; Multi-pass membrane protein . Cytoplasm, perinuclear region",
+   "go_cc_experimental": {
+    "endoplasmic reticulum": "IDA",
+    "endoplasmic reticulum membrane": "IDA",
+    "membrane": "HDA",
+    "platelet dense granule membrane": "IDA",
+    "platelet dense tubular network": "IDA",
+    "TCR signalosome": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000150995",
+   "hpa_main": [
+    "Vesicles"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Uncertain"
+  },
+  "JUN": {
+   "uniprot": "P05412",
+   "uniprot_location": "Nucleus",
+   "go_cc_experimental": {
+    "chromatin": "IDA",
+    "euchromatin": "IDA",
+    "nucleus": "IDA",
+    "nucleoplasm": "IDA",
+    "transcription factor AP-1 complex": "IDA/IMP/IPI",
+    "RNA polymerase II transcription regulator complex": "IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000177606",
+   "hpa_main": [
+    "Nucleoplasm"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Enhanced"
+  },
+  "KPNB1": {
+   "uniprot": "Q14974",
+   "uniprot_location": "Cytoplasm . Nucleus envelope",
+   "go_cc_experimental": {
+    "cytoplasm": "IDA",
+    "nuclear envelope": "EXP/IDA",
+    "nucleoplasm": "IDA",
+    "cytosol": "IDA",
+    "membrane": "HDA",
+    "nuclear membrane": "IDA",
+    "extracellular exosome": "HDA",
+    "endoplasmic reticulum tubular network": "IDA",
+    "NLS-dependent protein nuclear import complex": "IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000108424",
+   "hpa_main": [
+    "Nuclear membrane"
+   ],
+   "hpa_additional": [
+    "Nucleoplasm",
+    "Cytosol"
+   ],
+   "hpa_reliability": "Enhanced"
+  },
+  "LMNA": {
+   "uniprot": "P02545",
+   "uniprot_location": "Nucleus lamina . Nucleus envelope . Nucleus, nucleoplasm . Nucleus matrix . [Isoform C]: Nucleus speckle",
+   "go_cc_experimental": {
+    "nuclear envelope": "EXP/IDA/IMP",
+    "nuclear lamina": "IDA",
+    "nucleus": "HDA/IDA",
+    "nucleoplasm": "IDA",
+    "nuclear matrix": "IDA",
+    "nuclear speck": "IDA",
+    "nuclear membrane": "HDA/IDA",
+    "site of double-strand break": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000160789",
+   "hpa_main": [
+    "Nuclear speckles"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "LMNB1": {
+   "uniprot": "P20700",
+   "uniprot_location": "Nucleus lamina",
+   "go_cc_experimental": {
+    "nuclear envelope": "IDA",
+    "nucleus": "IDA",
+    "nuclear lamina": "EXP/IMP",
+    "membrane": "HDA",
+    "nuclear membrane": "HDA/IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000113368",
+   "hpa_main": [
+    "Nuclear membrane"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "MB": {
+   "uniprot": "P02144",
+   "uniprot_location": "Cytoplasm, sarcoplasm",
+   "go_cc_experimental": {
+    "sarcoplasm": "IDA",
+    "extracellular exosome": "HDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000198125",
+   "hpa_main": null,
+   "hpa_additional": null,
+   "hpa_reliability": null
+  },
+  "MCM2": {
+   "uniprot": "P49736",
+   "uniprot_location": "Nucleus . Chromosome",
+   "go_cc_experimental": {
+    "chromosome, telomeric region": "HDA",
+    "chromatin": "IDA",
+    "nucleus": "IDA",
+    "nucleoplasm": "IDA",
+    "cytoplasm": "IDA",
+    "MCM complex": "IDA/IPI",
+    "CMG complex": "IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000073111",
+   "hpa_main": [
+    "Nucleoplasm"
+   ],
+   "hpa_additional": [
+    "Vesicles",
+    "Primary cilium",
+    "Cytosol"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "MED1": {
+   "uniprot": "Q15648",
+   "uniprot_location": "Nucleus",
+   "go_cc_experimental": {
+    "nucleus": "IDA",
+    "nucleoplasm": "IDA",
+    "nucleolus": "IDA",
+    "membrane": "HDA",
+    "mediator complex": "IDA/IMP",
+    "core mediator complex": "IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000125686",
+   "hpa_main": [
+    "Nucleoplasm"
+   ],
+   "hpa_additional": [
+    "Vesicles"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "MYH7": {
+   "uniprot": "P12883",
+   "uniprot_location": "Cytoplasm, myofibril . Cytoplasm, myofibril, sarcomere",
+   "go_cc_experimental": {
+    "myosin filament": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000092054",
+   "hpa_main": [
+    "Focal adhesion sites"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Uncertain"
+  },
+  "NPM1": {
+   "uniprot": "P06748",
+   "uniprot_location": "Nucleus, nucleolus . Nucleus, nucleoplasm . Cytoplasm, cytoskeleton, microtubule organizing center, centrosome",
+   "go_cc_experimental": {
+    "nucleus": "HDA/IDA",
+    "nucleoplasm": "IDA",
+    "nucleolus": "IDA",
+    "cytoplasm": "IDA",
+    "centrosome": "IDA",
+    "focal adhesion": "HDA",
+    "membrane": "HDA",
+    "spindle pole centrosome": "IDA",
+    "protein-containing complex": "IDA",
+    "protein-DNA complex": "IDA",
+    "ribonucleoprotein complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000181163",
+   "hpa_main": [
+    "Nucleoli rim"
+   ],
+   "hpa_additional": [
+    "Nucleoplasm"
+   ],
+   "hpa_reliability": "Enhanced"
+  },
+  "NUP107": {
+   "uniprot": "P57740",
+   "uniprot_location": "Nucleus membrane . Nucleus, nuclear pore complex . Chromosome, centromere, kinetochore",
+   "go_cc_experimental": {
+    "kinetochore": "IDA",
+    "nuclear envelope": "IDA",
+    "membrane": "HDA",
+    "nuclear membrane": "EXP/IDA",
+    "nuclear periphery": "IDA",
+    "nuclear pore": "IDA",
+    "nuclear pore outer ring": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000111581",
+   "hpa_main": [
+    "Nucleoplasm"
+   ],
+   "hpa_additional": [
+    "Nuclear membrane",
+    "Centrosome"
+   ],
+   "hpa_reliability": "Uncertain"
+  },
+  "NUP210": {
+   "uniprot": "Q8TEM1",
+   "uniprot_location": "Nucleus, nuclear pore complex . Nucleus membrane ; Single-pass type I membrane protein . Endoplasmic reticulum membrane ; Single-pass type I membrane protein",
+   "go_cc_experimental": {
+    "nuclear envelope": "IDA",
+    "membrane": "HDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000132182",
+   "hpa_main": null,
+   "hpa_additional": null,
+   "hpa_reliability": null
+  },
+  "NUP62": {
+   "uniprot": "P37198",
+   "uniprot_location": "Nucleus, nuclear pore complex . Cytoplasm, cytoskeleton, spindle pole . Nucleus envelope . Cytoplasm, cytoskeleton, microtubule organizing center, centrosome",
+   "go_cc_experimental": {
+    "spindle pole": "IDA",
+    "nuclear envelope": "IDA",
+    "nucleoplasm": "IDA",
+    "cytoplasm": "IDA",
+    "centrosome": "IDA",
+    "nuclear membrane": "IDA",
+    "mitotic spindle": "IDA",
+    "Flemming body": "IDA",
+    "nuclear pore": "IDA",
+    "ribonucleoprotein complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000213024",
+   "hpa_main": [
+    "Nuclear membrane"
+   ],
+   "hpa_additional": [
+    "Nucleoplasm"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "NUP93": {
+   "uniprot": "Q8N1F7",
+   "uniprot_location": "Nucleus membrane ; Peripheral membrane protein . Nucleus, nuclear pore complex . Nucleus envelope",
+   "go_cc_experimental": {
+    "nuclear envelope": "EXP/IDA",
+    "membrane": "HDA",
+    "nuclear membrane": "IDA",
+    "nuclear periphery": "IDA",
+    "nuclear pore": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000102900",
+   "hpa_main": null,
+   "hpa_additional": null,
+   "hpa_reliability": null
+  },
+  "PCNA": {
+   "uniprot": "P12004",
+   "uniprot_location": "Nucleus",
+   "go_cc_experimental": {
+    "chromosome, telomeric region": "HDA",
+    "chromatin": "IDA",
+    "nucleus": "EXP/IDA",
+    "nucleoplasm": "IDA",
+    "replication fork": "IDA",
+    "centrosome": "IDA",
+    "nuclear replication fork": "IDA",
+    "extracellular exosome": "HDA",
+    "PCNA complex": "IDA/IPI",
+    "PCNA-p21 complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000132646",
+   "hpa_main": [
+    "Nucleoplasm"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Enhanced"
+  },
+  "POLR2A": {
+   "uniprot": "P24928",
+   "uniprot_location": "Nucleus . Cytoplasm . Chromosome",
+   "go_cc_experimental": {
+    "Prp19 complex": "IDA",
+    "nucleus": "EXP/IDA",
+    "chromosome": "IDA",
+    "cytoplasm": "EXP",
+    "RNA polymerase II, core complex": "IDA/IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000181222",
+   "hpa_main": [
+    "Nucleoplasm"
+   ],
+   "hpa_additional": [
+    "Cytosol"
+   ],
+   "hpa_reliability": "Enhanced"
+  },
+  "PSMA1": {
+   "uniprot": "P25786",
+   "uniprot_location": "Cytoplasm . Nucleus",
+   "go_cc_experimental": {
+    "nucleus": "EXP/HDA/IDA",
+    "cytoplasm": "EXP/IDA",
+    "nucleoplasm": "IDA",
+    "nuclear body": "IDA",
+    "extracellular exosome": "HDA",
+    "proteasome complex": "IDA/IPI",
+    "proteasome core complex": "IDA/IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000129084",
+   "hpa_main": [
+    "Nucleoplasm"
+   ],
+   "hpa_additional": [
+    "Nuclear bodies",
+    "Centrosome"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "RAN": {
+   "uniprot": "P62826",
+   "uniprot_location": "Nucleus . Nucleus envelope . Cytoplasm, cytosol . Cytoplasm . Melanosome",
+   "go_cc_experimental": {
+    "chromatin": "IDA",
+    "nucleus": "EXP/HDA/IDA",
+    "nuclear envelope": "EXP/IDA",
+    "nucleoplasm": "IDA",
+    "nucleolus": "IDA",
+    "cytoplasm": "EXP/IDA",
+    "centriole": "IDA",
+    "membrane": "HDA",
+    "midbody": "IDA",
+    "melanosome": "EXP",
+    "recycling endosome": "IDA",
+    "extracellular exosome": "HDA",
+    "protein-containing complex": "IDA/IMP",
+    "RNA nuclear export complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000132341",
+   "hpa_main": [
+    "Nucleoplasm"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "RANBP2": {
+   "uniprot": "P49792",
+   "uniprot_location": "Nucleus . Nucleus membrane . Nucleus, nuclear pore complex . Nucleus envelope",
+   "go_cc_experimental": {
+    "nucleus": "EXP/IDA",
+    "nuclear envelope": "IDA",
+    "annulate lamellae": "IDA",
+    "nucleoplasm": "IDA",
+    "membrane": "HDA",
+    "nuclear membrane": "IDA",
+    "nuclear inclusion body": "IDA",
+    "nuclear pore": "IDA",
+    "nuclear pore cytoplasmic filaments": "IDA",
+    "nuclear pore nuclear basket": "IDA",
+    "SUMO ligase complex": "IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000153201",
+   "hpa_main": [
+    "Nuclear membrane"
+   ],
+   "hpa_additional": [
+    "Nucleoplasm",
+    "Vesicles",
+    "Cytosol"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "RPL3": {
+   "uniprot": "P39023",
+   "uniprot_location": "Nucleus, nucleolus . Cytoplasm",
+   "go_cc_experimental": {
+    "cytosolic ribosome": "IDA",
+    "nucleus": "HDA",
+    "nucleolus": "HDA/IDA",
+    "cytoplasm": "EXP/HDA",
+    "cytosol": "IDA",
+    "focal adhesion": "HDA",
+    "extracellular exosome": "HDA",
+    "cytosolic large ribosomal subunit": "HDA/IDA/IPI",
+    "protein-containing complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000100316",
+   "hpa_main": [
+    "Nucleoli",
+    "Cytosol"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "RPN1": {
+   "uniprot": "P04843",
+   "uniprot_location": "Endoplasmic reticulum membrane ; Single-pass type I membrane protein . Melanosome",
+   "go_cc_experimental": {
+    "endoplasmic reticulum": "IDA",
+    "cytosol": "IDA",
+    "membrane": "HDA",
+    "melanosome": "EXP",
+    "oligosaccharyltransferase complex": "IDA/IPI",
+    "oligosaccharyltransferase complex A": "IDA",
+    "oligosaccharyltransferase complex B": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000163902",
+   "hpa_main": [
+    "Endoplasmic reticulum"
+   ],
+   "hpa_additional": [
+    "Cytosol"
+   ],
+   "hpa_reliability": "Enhanced"
+  },
+  "RPS3": {
+   "uniprot": "P23396",
+   "uniprot_location": "Cytoplasm . Nucleus . Nucleus, nucleolus . Mitochondrion inner membrane ; Peripheral membrane protein . Cytoplasm, cytoskeleton, spindle",
+   "go_cc_experimental": {
+    "postsynaptic density": "EXP/IDA",
+    "nucleus": "EXP/IDA/IMP",
+    "nucleolus": "IDA",
+    "cytoplasm": "EXP/IDA/IMP",
+    "mitochondrial inner membrane": "IDA",
+    "mitochondrial matrix": "IDA",
+    "endoplasmic reticulum": "IDA",
+    "cytosol": "IDA",
+    "ribosome": "IDA",
+    "plasma membrane": "IDA",
+    "focal adhesion": "HDA",
+    "membrane": "HDA",
+    "ruffle membrane": "IDA",
+    "extracellular exosome": "HDA",
+    "mitotic spindle": "IDA",
+    "cytosolic ribosome": "IDA",
+    "cytosolic small ribosomal subunit": "HDA/IDA",
+    "NF-kappaB complex": "IDA",
+    "ribonucleoprotein complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000149273",
+   "hpa_main": [
+    "Endoplasmic reticulum",
+    "Cytosol"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "SEC61A1": {
+   "uniprot": "P61619",
+   "uniprot_location": "Endoplasmic reticulum membrane ; Multi-pass membrane protein",
+   "go_cc_experimental": {
+    "endoplasmic reticulum": "IDA",
+    "endoplasmic reticulum membrane": "EXP/IDA",
+    "membrane": "IDA",
+    "Sec61 translocon complex": "IDA/IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000058262",
+   "hpa_main": [
+    "Endoplasmic reticulum"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "SF3B1": {
+   "uniprot": "O75533",
+   "uniprot_location": "Nucleus . Nucleus speckle",
+   "go_cc_experimental": {
+    "nuclear speck": "EXP/IDA",
+    "nucleus": "EXP/IDA",
+    "spliceosomal complex": "IPI",
+    "U2-type spliceosomal complex": "IDA/IPI",
+    "U2 snRNP": "IDA",
+    "U12-type spliceosomal complex": "IDA/IPI",
+    "U11/U12 snRNP": "IDA/IPI",
+    "U2-type precatalytic spliceosome": "IDA",
+    "U2-type catalytic step 1 spliceosome": "IPI",
+    "precatalytic spliceosome": "IPI",
+    "catalytic step 2 spliceosome": "IDA",
+    "U12-type precatalytic spliceosome": "IPI",
+    "U12-type catalytic step 2 spliceosome": "IPI",
+    "B-WICH complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000115524",
+   "hpa_main": [
+    "Nuclear speckles"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Enhanced"
+  },
+  "SMARCA4": {
+   "uniprot": "P51532",
+   "uniprot_location": "Nucleus",
+   "go_cc_experimental": {
+    "chromatin": "HDA/IDA",
+    "fibrillar center": "IDA",
+    "extracellular region": "HDA",
+    "nucleus": "IDA",
+    "nucleoplasm": "IDA",
+    "nucleolus": "IDA",
+    "membrane": "HDA",
+    "SWI/SNF complex": "IDA",
+    "protein-containing complex": "HDA",
+    "npBAF complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000127616",
+   "hpa_main": [
+    "Nucleoplasm",
+    "Nucleoli fibrillar center",
+    "Nucleoli rim"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "TBP": {
+   "uniprot": "P20226",
+   "uniprot_location": "Nucleus",
+   "go_cc_experimental": {
+    "chromatin": "IDA",
+    "euchromatin": "IDA",
+    "nucleus": "EXP/IDA",
+    "nucleoplasm": "IDA",
+    "transcription factor TFIIIB complex": "IPI",
+    "RNA polymerase transcription factor SL1 complex": "IDA/IPI",
+    "transcription factor TFIID complex": "IDA/IPI",
+    "transcription factor TFIIA complex": "IDA",
+    "protein-containing complex": "IMP",
+    "RNA polymerase II transcription regulator complex": "IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000112592",
+   "hpa_main": [
+    "Nucleoplasm"
+   ],
+   "hpa_additional": [
+    "Cytosol"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "TNNC1": {
+   "uniprot": "P63316",
+   "uniprot_location": "(kayıtta hücre içi yer yazılmamış)",
+   "go_cc_experimental": {
+    "troponin complex": "IDA",
+    "cardiac Troponin complex": "IDA/IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000114854",
+   "hpa_main": [
+    "Nucleoplasm",
+    "Actin filaments",
+    "Mitochondria"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Approved"
+  },
+  "TOMM20": {
+   "uniprot": "Q15388",
+   "uniprot_location": "Mitochondrion outer membrane ; Single-pass membrane protein",
+   "go_cc_experimental": {
+    "mitochondrion": "IDA",
+    "mitochondrial outer membrane": "EXP/IDA",
+    "mitochondria-associated endoplasmic reticulum membrane contact site": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000173726",
+   "hpa_main": [
+    "Mitochondria"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Enhanced"
+  },
+  "TPM1": {
+   "uniprot": "P09493",
+   "uniprot_location": "Cytoplasm, cytoskeleton",
+   "go_cc_experimental": {
+    "stress fiber": "IDA",
+    "bleb": "IMP",
+    "ruffle membrane": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000140416",
+   "hpa_main": [
+    "Actin filaments"
+   ],
+   "hpa_additional": [
+    "Cytosol"
+   ],
+   "hpa_reliability": "Approved"
+  },
+  "TPR": {
+   "uniprot": "P12270",
+   "uniprot_location": "Nucleus . Nucleus membrane ; Peripheral membrane protein ; Nucleoplasmic side . Nucleus envelope . Nucleus, nuclear pore complex . Cytoplasm . Cytoplasm, cytoskeleton, spindle . Chromosome, centromere, kinetochore . Nucleus membrane ; Peripheral membrane protein ; Cytoplasmic side",
+   "go_cc_experimental": {
+    "kinetochore": "IDA",
+    "nucleus": "EXP/IDA",
+    "nuclear envelope": "EXP/IDA",
+    "cytoplasm": "IDA",
+    "nuclear membrane": "EXP/IDA",
+    "nuclear periphery": "IDA",
+    "nuclear inclusion body": "IDA",
+    "mitotic spindle": "IDA",
+    "nuclear pore": "IDA",
+    "cytoplasmic dynein complex": "IDA",
+    "nuclear pore nuclear basket": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000047410",
+   "hpa_main": [
+    "Nuclear membrane"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Enhanced"
+  },
+  "TTN": {
+   "uniprot": "Q8WZ42",
+   "uniprot_location": "Cytoplasm . Nucleus",
+   "go_cc_experimental": {
+    "condensed nuclear chromosome": "IDA",
+    "Z disc": "IDA",
+    "I band": "IDA",
+    "extracellular exosome": "HDA",
+    "titin-telethonin complex": "IPI",
+    "striated muscle thin filament": "IDA",
+    "M band": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000155657",
+   "hpa_main": null,
+   "hpa_additional": null,
+   "hpa_reliability": null
+  },
+  "TUBA1B": {
+   "uniprot": "P68363",
+   "uniprot_location": "Cytoplasm, cytoskeleton",
+   "go_cc_experimental": {
+    "microtubule cytoskeleton": "IDA",
+    "microtubule": "IDA",
+    "cilium": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000123416",
+   "hpa_main": [
+    "Microtubules"
+   ],
+   "hpa_additional": [
+    "Primary cilium"
+   ],
+   "hpa_reliability": "Enhanced"
+  },
+  "UBB": {
+   "uniprot": "P0CG47",
+   "uniprot_location": "[Ubiquitin]: Cytoplasm . Nucleus . Mitochondrion outer membrane ; Peripheral membrane protein",
+   "go_cc_experimental": {
+    "extracellular region": "HDA",
+    "nucleus": "HDA",
+    "mitochondrion": "IDA",
+    "mitochondrial outer membrane": "EXP",
+    "vesicle": "HDA",
+    "neuron projection": "IDA",
+    "neuronal cell body": "IDA",
+    "extracellular exosome": "HDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000170315",
+   "hpa_main": [
+    "Cytosol"
+   ],
+   "hpa_additional": [
+    "Acrosome",
+    "Equatorial segment"
+   ],
+   "hpa_reliability": "Uncertain"
+  }
+ },
+ "items": [
+  {
+   "key": "HIS",
+   "ring": "R2",
+   "state": "girer",
+   "proteins": [
+    "H3C1",
+    "H4C1"
+   ],
+   "verdict": "çekirdekte",
+   "note": "histon oktameri (3AFA)"
+  },
+  {
+   "key": "UBQ",
+   "ring": "R2",
+   "state": "girer",
+   "proteins": [
+    "UBB"
+   ],
+   "verdict": "ikisinde",
+   "note": "ubikitin (1UBQ)"
+  },
+  {
+   "key": "FOSJUN",
+   "ring": "R2",
+   "state": "girer",
+   "proteins": [
+    "FOS",
+    "JUN"
+   ],
+   "verdict": "çekirdekte",
+   "note": "Fos–Jun bZIP + DNA (1FOS)"
+  },
+  {
+   "key": "TBP",
+   "ring": "R2",
+   "state": "girer",
+   "proteins": [
+    "TBP"
+   ],
+   "verdict": "çekirdekte",
+   "note": "TATA bağlayan protein + DNA (1CDW)"
+  },
+  {
+   "key": "PCNA",
+   "ring": "R2",
+   "state": "girer",
+   "proteins": [
+    "PCNA"
+   ],
+   "verdict": "çekirdekte",
+   "note": "kayan kıskaç (1AXC)"
+  },
+  {
+   "key": "RAN",
+   "ring": "R2",
+   "state": "girer",
+   "proteins": [
+    "RAN",
+    "KPNB1"
+   ],
+   "verdict": "ikisinde",
+   "note": "Ran·GTP + importin-β (1IBR): çekirdekte oluşan durum"
+  },
+  {
+   "key": "TRNA",
+   "ring": "R2",
+   "state": "girer",
+   "proteins": [],
+   "verdict": "ikisinde",
+   "note": "tRNA (1EHZ): RNA; çekirdekte yazılır ve işlenir, sitoplazmada çalışır — protein kaydı yok"
+  },
+  {
+   "key": "ACTIN",
+   "ring": "R2",
+   "state": "kalır",
+   "proteins": [
+    "ACTB"
+   ],
+   "verdict": "ikisinde",
+   "note": "G-aktin (3HBT)"
+  },
+  {
+   "key": "DNA",
+   "ring": "R2",
+   "state": "kalır",
+   "proteins": [],
+   "verdict": "çekirdekte",
+   "note": "DNA turu — protein kaydı yok (mitokondride de küçük bir genom var)"
+  },
+  {
+   "key": "CAM",
+   "ring": "R2",
+   "state": "girmez",
+   "proteins": [
+    "CALM1"
+   ],
+   "verdict": "çekirdek kaydı yok",
+   "note": "kalmodulin (1CLL): planın koşulu sağlanmadı"
+  },
+  {
+   "key": "MB",
+   "ring": "R2",
+   "state": "çıkar",
+   "proteins": [
+    "MB"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "miyoglobin"
+  },
+  {
+   "key": "TNC",
+   "ring": "R2",
+   "state": "çıkar",
+   "proteins": [
+    "TNNC1"
+   ],
+   "verdict": "kayıtlar çelişkili",
+   "note": "troponin C: kasa özgü"
+  },
+  {
+   "key": "IG",
+   "ring": "R2",
+   "state": "çıkar",
+   "proteins": [
+    "TTN"
+   ],
+   "verdict": "ikisinde",
+   "note": "titin: kasa özgü"
+  },
+  {
+   "key": "TM",
+   "ring": "R2",
+   "state": "çıkar",
+   "proteins": [
+    "TPM1"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "tropomiyozin"
+  },
+  {
+   "key": "MYOSIN",
+   "ring": "R2",
+   "state": "çıkar",
+   "proteins": [
+    "MYH7"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "β-kalp miyozini"
+  },
+  {
+   "key": "COL",
+   "ring": "R2",
+   "state": "çıkar",
+   "proteins": [
+    "COL1A1"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "kolajen: hücre dışı"
+  },
+  {
+   "key": "NUC",
+   "ring": "R3",
+   "state": "kalır",
+   "proteins": [
+    "H3C1",
+    "H4C1"
+   ],
+   "verdict": "çekirdekte",
+   "note": "kromatin lifi (nükleozomlar)"
+  },
+  {
+   "key": "POL2",
+   "ring": "R3",
+   "state": "kalır",
+   "proteins": [
+    "POLR2A"
+   ],
+   "verdict": "çekirdekte",
+   "note": "RNA polimeraz II"
+  },
+  {
+   "key": "SPL",
+   "ring": "R3",
+   "state": "kalır",
+   "proteins": [
+    "SF3B1"
+   ],
+   "verdict": "çekirdekte",
+   "note": "spliceosome"
+  },
+  {
+   "key": "PROT",
+   "ring": "R3",
+   "state": "kalır",
+   "proteins": [
+    "PSMA1"
+   ],
+   "verdict": "ikisinde",
+   "note": "26S proteazom"
+  },
+  {
+   "key": "RIBO",
+   "ring": "R3",
+   "state": "değişir",
+   "proteins": [
+    "RPL3",
+    "RPS3"
+   ],
+   "verdict": "ikisinde",
+   "note": "ribozom: alt birimler çekirdekçikte kurulur, bütün ribozom sitoplazmada çalışır → iki ayrı alt birim"
+  },
+  {
+   "key": "REPL",
+   "ring": "R3",
+   "state": "girer",
+   "proteins": [
+    "MCM2"
+   ],
+   "verdict": "çekirdekte",
+   "note": "replizom (7PFO)"
+  },
+  {
+   "key": "MED",
+   "ring": "R3",
+   "state": "girer",
+   "proteins": [
+    "MED1",
+    "TBP"
+   ],
+   "verdict": "çekirdekte",
+   "note": "Mediator–Pol II başlama kompleksi (7LBM)"
+  },
+  {
+   "key": "BAF",
+   "ring": "R3",
+   "state": "girer",
+   "proteins": [
+    "SMARCA4",
+    "ACTB"
+   ],
+   "verdict": "çekirdekte",
+   "note": "BAF yeniden düzenleyicisi + nükleozom (6LTJ)"
+  },
+  {
+   "key": "MT",
+   "ring": "R3",
+   "state": "çıkar",
+   "proteins": [
+    "TUBA1B"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "mikrotübül → R4'te zarın dışında"
+  },
+  {
+   "key": "ACTF",
+   "ring": "R3",
+   "state": "çıkar",
+   "proteins": [
+    "ACTB"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "aktin lifi: hücre iskeleti (monomer çekirdekte de bulunur)"
+  },
+  {
+   "key": "ATPS",
+   "ring": "R3",
+   "state": "çıkar",
+   "proteins": [
+    "ATP5F1A"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "ATP sentaz: mitokondri iç zarı"
+  },
+  {
+   "key": "CCV",
+   "ring": "R3",
+   "state": "çıkar",
+   "proteins": [
+    "CLTC"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "klatrin kaplı kesecik"
+  },
+  {
+   "key": "TRIC",
+   "ring": "R3",
+   "state": "çıkar",
+   "proteins": [
+    "CCT2"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "TRiC/CCT şaperonini"
+  },
+  {
+   "key": "IP3R",
+   "ring": "R3",
+   "state": "çıkar",
+   "proteins": [
+    "ITPR1"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "IP3 reseptörü: ER zarı"
+  },
+  {
+   "key": "CHROMATIN",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "H3C1",
+    "H4C1"
+   ],
+   "verdict": "çekirdekte",
+   "note": "kromatin alanları (nükleozom yığınları) ve zarın altındaki tabaka"
+  },
+  {
+   "key": "POL2",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "POLR2A"
+   ],
+   "verdict": "çekirdekte",
+   "note": "alanların yüzeyindeki RNA polimeraz ve yeni RNA ipliği; ayrıca küçük makine olarak"
+  },
+  {
+   "key": "RNP",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [],
+   "verdict": "çekirdekte",
+   "note": "boşluklardaki RNA-protein tanecikleri (Miron vd. 2020); belirli bir protein seçilmedi"
+  },
+  {
+   "key": "NUCLEOLUS",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "NPM1",
+    "FBL"
+   ],
+   "verdict": "çekirdekte",
+   "note": "çekirdekçiğin kenarı (tanecikli bileşen)"
+  },
+  {
+   "key": "LAMINA",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "LMNA",
+    "LMNB1"
+   ],
+   "verdict": "çekirdekte",
+   "note": "lamina: iç zarın çekirdeğe bakan yüzünde"
+  },
+  {
+   "key": "ENVELOPE",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [],
+   "verdict": "zarda",
+   "note": "çekirdek zarı: iki lipit çift katmanı ve aradaki lümen"
+  },
+  {
+   "key": "NPC",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "NUP93",
+    "NUP107",
+    "NUP62",
+    "NUP210",
+    "TPR",
+    "RANBP2"
+   ],
+   "verdict": "zarda",
+   "note": "çekirdek poru (iskelet 7R5J; sepet: TPR, sitoplazma lifleri: RANBP2 şematik)"
+  },
+  {
+   "key": "ER",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "SEC61A1",
+    "RPN1",
+    "CKAP4"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "pürüzlü ER; dış zarla süreklidir"
+  },
+  {
+   "key": "RIBO",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "RPL3",
+    "RPS3"
+   ],
+   "verdict": "ikisinde",
+   "note": "80S ribozom sitoplazmada çizilir (serbest, ER'de ve dış zarda)"
+  },
+  {
+   "key": "R60",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "RPL3"
+   ],
+   "verdict": "ikisinde",
+   "note": "büyük alt birim: çekirdekte kurulur; biri porun çekirdek yüzünde"
+  },
+  {
+   "key": "R40",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "RPS3"
+   ],
+   "verdict": "ikisinde",
+   "note": "küçük alt birim: biri porun sitoplazma yüzünde"
+  },
+  {
+   "key": "MITO",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "TOMM20",
+    "IMMT"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "mitokondri ucu (dış zar, iç zar, kristalar)"
+  },
+  {
+   "key": "ATPS",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "ATP5F1A"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "ATP sentaz: kristalarda"
+  },
+  {
+   "key": "MT",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "TUBA1B"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "mikrotübül"
+  },
+  {
+   "key": "ACTF",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "ACTB"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "aktin lifi: hücre iskeleti (monomer çekirdekte de bulunur)"
+  },
+  {
+   "key": "CCV",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "CLTC"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "klatrin kaplı kesecik"
+  },
+  {
+   "key": "TRIC",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "CCT2"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "TRiC/CCT şaperonini"
+  },
+  {
+   "key": "IP3R",
+   "ring": "R4",
+   "state": "girer",
+   "proteins": [
+    "ITPR1"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "IP3 reseptörü: ER zarı"
+  }
+ ],
+ "allowed_on_envelope": [
+  "zarda"
+ ],
+ "allowed_outside_envelope": [
+  "çekirdek dışında",
+  "ikisinde"
+ ],
+ "read_r4": "2026-12-27T02:07:02Z"
+}

@@ -1,0 +1,315 @@
+{
+ "retrieved": "2026-12-27T02:08:17Z",
+ "source": "RCSB Protein Data Bank (rcsb.org) — Data API ve dosya servisi; veri CC0",
+ "entries": {
+  "7R5J": {
+   "title": "Human nuclear pore complex (dilated)",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 50.0,
+   "deposit_date": "2022-02-10T00:00:00.000+00:00",
+   "molecular_weight_kda": 12078.34,
+   "polymer_entity_count": 25,
+   "citation": {
+    "title": "AI-based structure prediction empowers integrative structural analysis of human nuclear pores",
+    "journal": "Science",
+    "year": 2022,
+    "authors": [
+     "Mosalaganti, S.",
+     "Obarska-Kosinska, A.",
+     "Siggel, M.",
+     "Taniguchi, R.",
+     "Turonova, B.",
+     "Zimmerli, C.E.",
+     "Buczak, K.",
+     "Schmidt, F.H.",
+     "Margiotta, E.",
+     "Mackmull, M.T.",
+     "Hagen, W.J.H.",
+     "Hummer, G.",
+     "Kosinski, J.",
+     "Beck, M."
+    ],
+    "pubmed_id": 35679397,
+    "doi": "10.1126/science.abm9506"
+   },
+   "entity_1": {
+    "description": "E3 SUMO-protein ligase RanBP2",
+    "source_organisms": [
+     "Homo sapiens"
+    ]
+   },
+   "file": {
+    "name": "pdb/7R5J.cif.gz",
+    "format": "mmCIF (asimetrik birim: tek kol; sekiz katlı eksen _pdbx_struct_oper_list'ten)",
+    "sha256": "f384519da44dd72d39984316567762193080ade732ff5e5b628c00e84f75df1f"
+   }
+  },
+  "6Y0G": {
+   "title": "Structure of human ribosome in classical-PRE state",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 3.2,
+   "deposit_date": "2020-02-07T00:00:00.000+00:00",
+   "molecular_weight_kda": 3839.71,
+   "polymer_entity_count": 82,
+   "citation": {
+    "title": "Dynamics of uS19 C-Terminal Tail during the Translation Elongation Cycle in Human Ribosomes.",
+    "journal": "Cell Rep",
+    "year": 2020,
+    "authors": [
+     "Bhaskar, V.",
+     "Graff-Meyer, A.",
+     "Schenk, A.D.",
+     "Cavadini, S.",
+     "von Loeffelholz, O.",
+     "Natchiar, S.K.",
+     "Artus-Revel, C.G.",
+     "Hotz, H.R.",
+     "Bretones, G.",
+     "Klaholz, B.P.",
+     "Chao, J.A."
+    ],
+    "pubmed_id": 32268098,
+    "doi": "10.1016/j.celrep.2020.03.037"
+   },
+   "entity_1": {
+    "description": "mRNA",
+    "source_organisms": [
+     "Homo sapiens"
+    ]
+   },
+   "file": {
+    "name": "pdb/6Y0G.cif.gz",
+    "format": "mmCIF",
+    "sha256": "891b66b8b6a9774a3dedf0b0fb87bb170dcc331c5604c19c6b3cb981e0ab45b2"
+   }
+  },
+  "8H9S": {
+   "title": "Human ATP synthase state 1 (combined)",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 2.53,
+   "deposit_date": "2022-10-25T00:00:00.000+00:00",
+   "molecular_weight_kda": 595.0,
+   "polymer_entity_count": 17,
+   "citation": {
+    "title": "Structure of the human ATP synthase.",
+    "journal": "Mol Cell",
+    "year": 2023,
+    "authors": [
+     "Lai, Y.",
+     "Zhang, Y.",
+     "Zhou, S.",
+     "Xu, J.",
+     "Du, Z.",
+     "Feng, Z.",
+     "Yu, L.",
+     "Zhao, Z.",
+     "Wang, W.",
+     "Tang, Y.",
+     "Yang, X.",
+     "Guddat, L.W.",
+     "Liu, F.",
+     "Gao, Y.",
+     "Rao, Z.",
+     "Gong, H."
+    ],
+    "pubmed_id": 37244256,
+    "doi": "10.1016/j.molcel.2023.04.029"
+   },
+   "entity_1": {
+    "description": "ATP synthase F(0) complex subunit B1, mitochondrial",
+    "source_organisms": [
+     "Homo sapiens"
+    ]
+   },
+   "file": {
+    "name": "pdb/8H9S.cif.gz",
+    "format": "mmCIF",
+    "sha256": "3d8729f9c9e68942a66019d2ab76f27f984845e24343daaf95c2a66a74491748"
+   }
+  },
+  "1XI4": {
+   "title": "Clathrin D6 Coat",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 7.9,
+   "deposit_date": "2004-09-21T00:00:00.000+00:00",
+   "molecular_weight_kda": 1761.16,
+   "polymer_entity_count": 2,
+   "citation": {
+    "title": "Molecular model for a complete clathrin lattice from electron cryomicroscopy",
+    "journal": "Nature",
+    "year": 2004,
+    "authors": [
+     "Fotin, A.",
+     "Cheng, Y.",
+     "Sliz, P.",
+     "Grigorieff, N.",
+     "Harrison, S.C.",
+     "Kirchhausen, T.",
+     "Walz, T."
+    ],
+    "pubmed_id": 15502812,
+    "doi": "10.1038/nature03079"
+   },
+   "entity_1": {
+    "description": "Clathrin heavy chain",
+    "source_organisms": [
+     "Bos taurus"
+    ]
+   },
+   "file": {
+    "name": "pdb/1XI4-assembly1.cif.gz",
+    "format": "assembly1 mmCIF (biyolojik birleşim)",
+    "sha256": "262e3ae1cc0bb4796abaa4c9619a722ee5dd60001129f11b456105415b7d8c3b"
+   }
+  },
+  "7LUM": {
+   "title": "Human TRiC in ATP/AlFx closed state",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 4.5,
+   "deposit_date": "2021-02-22T00:00:00.000+00:00",
+   "molecular_weight_kda": 947.17,
+   "polymer_entity_count": 8,
+   "citation": {
+    "title": "Structural and functional dissection of reovirus capsid folding and assembly by the prefoldin-TRiC/CCT chaperone network.",
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2021,
+    "authors": [
+     "Knowlton, J.J.",
+     "Gestaut, D.",
+     "Ma, B.",
+     "Taylor, G.",
+     "Seven, A.B.",
+     "Leitner, A.",
+     "Wilson, G.J.",
+     "Shanker, S.",
+     "Yates, N.A.",
+     "Prasad, B.V.V.",
+     "Aebersold, R.",
+     "Chiu, W.",
+     "Frydman, J.",
+     "Dermody, T.S."
+    ],
+    "pubmed_id": 33836586,
+    "doi": "10.1073/pnas.2018127118"
+   },
+   "entity_1": {
+    "description": "T-complex protein 1 subunit epsilon",
+    "source_organisms": [
+     "Homo sapiens"
+    ]
+   },
+   "file": {
+    "name": "pdb/7LUM.cif.gz",
+    "format": "mmCIF",
+    "sha256": "a72462f99910343c359b37279251e7633547a7df2e1ea655e4c34e8ab2683598"
+   }
+  },
+  "6DQJ": {
+   "title": "Human type 3 1,4,5-inositol trisphosphate receptor in a ligand-free state",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 3.49,
+   "deposit_date": "2018-06-11T00:00:00.000+00:00",
+   "molecular_weight_kda": 1218.22,
+   "polymer_entity_count": 1,
+   "citation": {
+    "title": "Structural basis for the regulation of inositol trisphosphate receptors by Ca2+and IP3.",
+    "journal": "Nat Struct Mol Biol",
+    "year": 2018,
+    "authors": [
+     "Paknejad, N.",
+     "Hite, R.K."
+    ],
+    "pubmed_id": 30013099,
+    "doi": "10.1038/s41594-018-0089-6"
+   },
+   "entity_1": {
+    "description": "Inositol 1,4,5-trisphosphate receptor type 3",
+    "source_organisms": [
+     "Homo sapiens"
+    ]
+   },
+   "file": {
+    "name": "pdb/6DQJ.cif.gz",
+    "format": "mmCIF",
+    "sha256": "9e1fc3feab6e7da8dacdb8b474350f022b5c710616ecf9073ccf129f91e9fc04"
+   }
+  },
+  "6EVZ": {
+   "title": "Cryo-EM structure of GDP-microtubule co-polymerised with doublecortin",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 3.8,
+   "deposit_date": "2017-11-03T00:00:00.000+00:00",
+   "molecular_weight_kda": 606.62,
+   "polymer_entity_count": 2,
+   "citation": {
+    "title": "The role of tubulin-tubulin lattice contacts in the mechanism of microtubule dynamic instability.",
+    "journal": "Nat Struct Mol Biol",
+    "year": 2018,
+    "authors": [
+     "Manka, S.W.",
+     "Moores, C.A."
+    ],
+    "pubmed_id": 29967541,
+    "doi": "10.1038/s41594-018-0087-8"
+   },
+   "entity_1": {
+    "description": "Tubulin beta chain",
+    "source_organisms": [
+     "Sus scrofa"
+    ]
+   },
+   "file": {
+    "name": "pdb/6EVZ.cif.gz",
+    "format": "mmCIF",
+    "sha256": "732c3be37590740877e717b5bda2241dc30f6c7aefa247f107234abbfb798471"
+   }
+  },
+  "6DJO": {
+   "title": "Cryo-EM structure of ADP-actin filaments",
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "resolution_angstrom": 3.6,
+   "deposit_date": "2018-05-25T00:00:00.000+00:00",
+   "molecular_weight_kda": 169.31,
+   "polymer_entity_count": 1,
+   "citation": {
+    "title": "Mechanism of actin polymerization revealed by cryo-EM structures of actin filaments with three different bound nucleotides.",
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2019,
+    "authors": [
+     "Chou, S.Z.",
+     "Pollard, T.D."
+    ],
+    "pubmed_id": 30760599,
+    "doi": "10.1073/pnas.1807028115"
+   },
+   "entity_1": {
+    "description": "Actin, alpha skeletal muscle",
+    "source_organisms": [
+     "Gallus gallus"
+    ]
+   },
+   "file": {
+    "name": "pdb/6DJO.cif.gz",
+    "format": "mmCIF",
+    "sha256": "355fda64a2d6d1d56b0ff9a4342d7a9e5c899012d55a9bc3d1ca52581a5404a6"
+   }
+  }
+ },
+ "note": "R4'ün parçaları (owl_r4_make.py). 7R5J 27 Aralık 2026'da indirildi; öteki yedi kayıt 26 Aralık'ta alınmıştı (R3'ün sitoplazma makineleri; kayıtları arşivdeki owl_r3_pdb.json'dan aynen taşındı, dosyaları pdb/ altında duruyor)."
+}
