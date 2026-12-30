@@ -989,7 +989,7 @@ def layout():
                    n_sec=n_sec, sec_keys=sec_keys, sec_want=dict(want), sec_shrunk=shrunk, amb_keys=amb_keys,
                    n_amb=sum(1 for it in items if it["tier"] == "amb") + len(crowd), fiber=FB)
 
-    # --- dikiş (owl_seam): halkalar arası ipliklerin yolu. Yerleşim yukarıda dikişsiz hâliyle kurulur (onaylanan düzen
+    # --- dikiş (owl_seam): halkalar arası ipliklerin yolu. Yerleşim yukarıda dikişsiz hâliyle kurulur (düzen
     # ve rastgele dizi aynı kalır); sonra yalnız yola düşen küçük kopyalar başka bir boşluğa taşınır, yoldaki arka
     # plan öğeleri çıkarılır.
     discs = seam.corridor("S2") + seam.corridor("S3") + seam.corridor("RNA3")

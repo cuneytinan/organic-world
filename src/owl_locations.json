@@ -988,6 +988,551 @@
     "Equatorial segment"
    ],
    "hpa_reliability": "Uncertain"
+  },
+  "SRSF2": {
+   "uniprot": "Q01130",
+   "uniprot_location": "Nucleus . Nucleus, nucleoplasm . Nucleus speckle",
+   "go_cc_experimental": {
+    "nucleus": "IDA",
+    "nucleoplasm": "IDA",
+    "nuclear speck": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000161547",
+   "hpa_main": [
+    "Nucleoplasm"
+   ],
+   "hpa_additional": [
+    "Cytosol"
+   ],
+   "hpa_reliability": "Approved"
+  },
+  "SON": {
+   "uniprot": "P18583",
+   "uniprot_location": "Nucleus speckle",
+   "go_cc_experimental": {
+    "nuclear speck": "EXP/IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000159140",
+   "hpa_main": [
+    "Nuclear speckles"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Enhanced"
+  },
+  "POLR1A": {
+   "uniprot": "O95602",
+   "uniprot_location": "Nucleus, nucleolus . Chromosome",
+   "go_cc_experimental": {
+    "fibrillar center": "IDA",
+    "chromatin": "IMP",
+    "RNA polymerase I complex": "IDA/IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000068654",
+   "hpa_main": [
+    "Nucleoli fibrillar center"
+   ],
+   "hpa_additional": [
+    "Nucleoplasm",
+    "Cytosol"
+   ],
+   "hpa_reliability": "Enhanced"
+  },
+  "UBTF": {
+   "uniprot": "P17480",
+   "uniprot_location": "Nucleus, nucleolus",
+   "go_cc_experimental": {
+    "fibrillar center": "IDA",
+    "nucleus": "IDA",
+    "nucleolus": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000108312",
+   "hpa_main": [
+    "Nucleoli fibrillar center"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Enhanced"
+  },
+  "VIM": {
+   "uniprot": "P08670",
+   "uniprot_location": "Cytoplasm . Cytoplasm, cytoskeleton . Nucleus matrix . Cell membrane . Cell projection, axon",
+   "go_cc_experimental": {
+    "cytoplasm": "IDA",
+    "peroxisome": "IDA",
+    "cytosol": "IDA",
+    "cytoskeleton": "IDA",
+    "intermediate filament": "IDA",
+    "focal adhesion": "HDA",
+    "intermediate filament cytoskeleton": "IDA",
+    "extracellular exosome": "HDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000026025",
+   "hpa_main": [
+    "Intermediate filaments"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "RTN4": {
+   "uniprot": "Q9NQC3",
+   "uniprot_location": "[Isoform A]: Endoplasmic reticulum membrane ; Multi-pass membrane protein . Cell membrane; Multi-pass membrane protein ; Cytoplasmic side . Synapse . [Isoform B]: Endoplasmic reticulum membrane ; Multi-pass membrane protein . Cell membrane ; Multi-pass membrane protein ; Extracellular side . Cell junction . [Isoform C]: Endoplasmic reticulum membrane ; Multi-pass membrane protein",
+   "go_cc_experimental": {
+    "nuclear envelope": "IDA",
+    "endoplasmic reticulum": "HDA/IDA",
+    "endoplasmic reticulum membrane": "EXP/IDA",
+    "plasma membrane": "EXP",
+    "anchoring junction": "EXP",
+    "endoplasmic reticulum tubular network": "IDA",
+    "endoplasmic reticulum tubular network membrane": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000115310",
+   "hpa_main": [
+    "Endoplasmic reticulum"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Enhanced"
+  },
+  "GOLGA2": {
+   "uniprot": "Q08379",
+   "uniprot_location": "Golgi apparatus, cis-Golgi network membrane ; Peripheral membrane protein ; Cytoplasmic side . Endoplasmic reticulum-Golgi intermediate compartment membrane ; Peripheral membrane protein ; Cytoplasmic side . Cytoplasm, cytoskeleton, spindle pole",
+   "go_cc_experimental": {
+    "Golgi apparatus": "IDA",
+    "cis-Golgi network": "IDA",
+    "COPII-coated ER to Golgi transport vesicle": "IMP",
+    "endoplasmic reticulum-Golgi intermediate compartment membrane": "EXP",
+    "mitotic spindle": "IDA",
+    "Golgi cis cisterna": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000167110",
+   "hpa_main": [
+    "Golgi apparatus"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Enhanced"
+  },
+  "TGOLN2": {
+   "uniprot": "O43493",
+   "uniprot_location": "Cell membrane; Single-pass type I membrane protein. Golgi apparatus, trans-Golgi network membrane; Single-pass type I membrane protein",
+   "go_cc_experimental": {
+    "Golgi apparatus": "IDA",
+    "trans-Golgi network": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000152291",
+   "hpa_main": [
+    "Golgi apparatus"
+   ],
+   "hpa_additional": [
+    "Nucleoplasm"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "COPB1": {
+   "uniprot": "P53618",
+   "uniprot_location": "Cytoplasm. Golgi apparatus membrane ; Peripheral membrane protein ; Cytoplasmic side . Cytoplasmic vesicle, COPI-coated vesicle membrane; Peripheral membrane protein ; Cytoplasmic side . Cell membrane . Endoplasmic reticulum-Golgi intermediate compartment",
+   "go_cc_experimental": {
+    "Golgi membrane": "EXP",
+    "Golgi apparatus": "IDA",
+    "cytosol": "IDA",
+    "plasma membrane": "EXP",
+    "membrane": "HDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000129083",
+   "hpa_main": [
+    "Golgi apparatus",
+    "Vesicles",
+    "Cytosol"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Enhanced"
+  },
+  "SEC31A": {
+   "uniprot": "O94979",
+   "uniprot_location": "Cytoplasm . Cytoplasmic vesicle, COPII-coated vesicle membrane ; Peripheral membrane protein; Cytoplasmic side. Endoplasmic reticulum membrane ; Peripheral membrane protein . Cytoplasm, cytosol",
+   "go_cc_experimental": {
+    "cytoplasm": "IDA",
+    "endoplasmic reticulum": "IDA",
+    "COPII-coated ER to Golgi transport vesicle": "IDA",
+    "perinuclear region of cytoplasm": "IDA",
+    "endoplasmic reticulum exit site": "IDA/IMP",
+    "vesicle coat": "IDA",
+    "COPII vesicle coat": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000138674",
+   "hpa_main": [
+    "Vesicles",
+    "Cytosol"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "RAB8A": {
+   "uniprot": "P61006",
+   "uniprot_location": "Cell membrane ; Lipid-anchor ; Cytoplasmic side . Golgi apparatus . Endosome membrane . Recycling endosome membrane . Cell projection, cilium . Cytoplasmic vesicle, phagosome . Cytoplasmic vesicle, phagosome membrane ; Lipid-anchor ; Cytoplasmic side . Cytoplasm, cytoskeleton, microtubule organizing center, centrosome, centriole . Cytoplasm, cytoskeleton, cilium basal body . Midbody . Cytoplasm, cytoskeleton, cilium axoneme . Cytoplasm . Lysosome",
+   "go_cc_experimental": {
+    "cilium": "IDA",
+    "cytoplasm": "EXP",
+    "Golgi apparatus": "EXP",
+    "centrosome": "IDA",
+    "plasma membrane": "EXP/IDA",
+    "endosome membrane": "IDA",
+    "midbody": "IDA",
+    "phagocytic vesicle": "IDA",
+    "recycling endosome membrane": "IDA",
+    "extracellular exosome": "HDA",
+    "non-motile cilium": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000167461",
+   "hpa_main": [
+    "Nucleoplasm",
+    "Nucleoli",
+    "Plasma membrane"
+   ],
+   "hpa_additional": [
+    "Golgi apparatus",
+    "Primary cilium",
+    "Centriolar satellite",
+    "Basal body",
+    "Cytosol"
+   ],
+   "hpa_reliability": "Approved"
+  },
+  "CEP135": {
+   "uniprot": "Q66GS9",
+   "uniprot_location": "Cytoplasm, cytoskeleton, microtubule organizing center, centrosome, centriole",
+   "go_cc_experimental": {
+    "centrosome": "IDA",
+    "centriole": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000174799",
+   "hpa_main": [
+    "Mid piece",
+    "Principal piece"
+   ],
+   "hpa_additional": [
+    "Acrosome",
+    "Annulus"
+   ],
+   "hpa_reliability": "Approved"
+  },
+  "PCNT": {
+   "uniprot": "O95613",
+   "uniprot_location": "Cytoplasm, cytoskeleton, microtubule organizing center, centrosome",
+   "go_cc_experimental": {
+    "centrosome": "IDA",
+    "centriole": "IDA",
+    "membrane": "HDA",
+    "centriolar satellite": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000160299",
+   "hpa_main": [
+    "Centrosome"
+   ],
+   "hpa_additional": [
+    "Centriolar satellite",
+    "Cytosol",
+    "Flagellar centriole",
+    "Mid piece"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "TUBG1": {
+   "uniprot": "P23258",
+   "uniprot_location": "Cytoplasm, cytoskeleton, microtubule organizing center, centrosome . Cytoplasm, cytoskeleton, spindle",
+   "go_cc_experimental": {
+    "cytoplasm": "IDA",
+    "centrosome": "IDA",
+    "polar microtubule": "IDA",
+    "recycling endosome": "IDA",
+    "mitotic spindle microtubule": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000131462",
+   "hpa_main": [
+    "Principal piece"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Approved"
+  },
+  "LAMP1": {
+   "uniprot": "P11279",
+   "uniprot_location": "Lysosome membrane ; Single-pass type I membrane protein . Endosome membrane ; Single-pass type I membrane protein . Late endosome membrane ; Single-pass type I membrane protein . Cell membrane ; Single-pass type I membrane protein . Cytolytic granule membrane ; Single-pass type I membrane protein",
+   "go_cc_experimental": {
+    "lysosome": "IDA",
+    "lysosomal membrane": "EXP/IDA",
+    "cytoplasm": "IDA",
+    "late endosome": "IDA",
+    "plasma membrane": "EXP/IDA",
+    "endosome membrane": "EXP",
+    "membrane": "HDA",
+    "late endosome membrane": "EXP",
+    "perinuclear region of cytoplasm": "IMP",
+    "extracellular exosome": "HDA",
+    "cytolytic granule membrane": "EXP/IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000185896",
+   "hpa_main": null,
+   "hpa_additional": null,
+   "hpa_reliability": null
+  },
+  "CTSD": {
+   "uniprot": "P07339",
+   "uniprot_location": "Lysosome. Melanosome. Secreted, extracellular space",
+   "go_cc_experimental": {
+    "extracellular matrix": "HDA",
+    "cytosol": "IDA",
+    "extracellular region": "HDA",
+    "lysosome": "IDA",
+    "lysosomal membrane": "IDA",
+    "endosome membrane": "IDA",
+    "membrane raft": "IDA",
+    "extracellular exosome": "HDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000117984",
+   "hpa_main": null,
+   "hpa_additional": null,
+   "hpa_reliability": null
+  },
+  "RAB7A": {
+   "uniprot": "P51149",
+   "uniprot_location": "Cytoplasmic vesicle, phagosome membrane ; Peripheral membrane protein ; Cytoplasmic side . Late endosome membrane ; Peripheral membrane protein ; Cytoplasmic side . Lysosome membrane ; Peripheral membrane protein ; Cytoplasmic side . Melanosome membrane ; Peripheral membrane protein ; Cytoplasmic side . Cytoplasmic vesicle, autophagosome membrane ; Peripheral membrane protein ; Cytoplasmic side . Lipid droplet . Endosome membrane ; Peripheral membrane protein . Cytoplasmic vesicle . Mitochondrion membrane ; Peripheral membrane protein",
+   "go_cc_experimental": {
+    "lysosome": "IDA",
+    "late endosome": "IDA",
+    "retromer complex": "IDA",
+    "lysosomal membrane": "EXP/IDA",
+    "endosome membrane": "IDA/IMP",
+    "mitochondrion": "IDA",
+    "late endosome membrane": "EXP",
+    "melanosome membrane": "EXP",
+    "phagocytic vesicle": "IDA",
+    "extracellular exosome": "HDA",
+    "protein-containing complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000075785",
+   "hpa_main": [
+    "Lysosomes",
+    "Primary cilium transition zone"
+   ],
+   "hpa_additional": [
+    "Cytosol"
+   ],
+   "hpa_reliability": "Approved"
+  },
+  "CD63": {
+   "uniprot": "P08962",
+   "uniprot_location": "Cell membrane ; Multi-pass membrane protein . Lysosome membrane ; Multi-pass membrane protein . Late endosome membrane ; Multi-pass membrane protein . Endosome, multivesicular body . Melanosome . Secreted, extracellular exosome . Cell surface",
+   "go_cc_experimental": {
+    "extracellular region": "IDA",
+    "lysosomal membrane": "EXP/HDA/IDA",
+    "plasma membrane": "EXP/IDA",
+    "cell surface": "EXP/IDA",
+    "endosome membrane": "IDA",
+    "late endosome membrane": "EXP/IDA",
+    "endosome lumen": "IDA",
+    "multivesicular body membrane": "HDA/IDA",
+    "melanosome": "EXP",
+    "extracellular exosome": "HDA/IDA",
+    "multivesicular body, internal vesicle": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000135404",
+   "hpa_main": [
+    "Vesicles"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "EEA1": {
+   "uniprot": "Q15075",
+   "uniprot_location": "Early endosome membrane ; Peripheral membrane protein . Cytoplasm",
+   "go_cc_experimental": {
+    "cytoplasm": "EXP",
+    "early endosome": "IDA",
+    "cytosol": "IDA",
+    "early endosome membrane": "IDA",
+    "extracellular exosome": "HDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000102189",
+   "hpa_main": [
+    "Vesicles"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "RAB5A": {
+   "uniprot": "P20339",
+   "uniprot_location": "Cell membrane ; Lipid-anchor ; Cytoplasmic side . Early endosome membrane ; Lipid-anchor . Melanosome . Cytoplasmic vesicle . Cell projection, ruffle . Membrane . Cytoplasm, cytosol . Cytoplasmic vesicle, phagosome membrane . Endosome membrane",
+   "go_cc_experimental": {
+    "early endosome membrane": "EXP/IDA",
+    "cytoplasm": "IDA",
+    "early endosome": "IDA",
+    "cytosol": "IDA",
+    "plasma membrane": "EXP",
+    "endosome membrane": "EXP/IDA",
+    "membrane": "EXP",
+    "cytoplasmic vesicle": "EXP",
+    "somatodendritic compartment": "IDA",
+    "melanosome": "EXP",
+    "terminal bouton": "IDA",
+    "extracellular exosome": "HDA",
+    "cytoplasmic side of early endosome membrane": "IMP"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000144566",
+   "hpa_main": [
+    "Nucleoplasm",
+    "Vesicles"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "CAT": {
+   "uniprot": "P04040",
+   "uniprot_location": "Peroxisome matrix",
+   "go_cc_experimental": {
+    "peroxisome": "IDA",
+    "peroxisomal matrix": "EXP",
+    "focal adhesion": "HDA",
+    "membrane": "HDA",
+    "extracellular exosome": "HDA",
+    "protein-containing complex": "IPI",
+    "catalase complex": "IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000121691",
+   "hpa_main": [
+    "Vesicles"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Enhanced"
+  },
+  "PEX14": {
+   "uniprot": "O75381",
+   "uniprot_location": "Peroxisome membrane ; Single-pass membrane protein",
+   "go_cc_experimental": {
+    "peroxisomal membrane": "HDA/IDA",
+    "peroxisome": "IDA",
+    "membrane": "HDA",
+    "protein-containing complex": "IDA",
+    "peroxisomal importomer complex": "IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000142655",
+   "hpa_main": [
+    "Peroxisomes"
+   ],
+   "hpa_additional": [
+    "Nucleoli fibrillar center"
+   ],
+   "hpa_reliability": "Supported"
+  },
+  "ATP1A1": {
+   "uniprot": "P05023",
+   "uniprot_location": "Cell membrane ; Multi-pass membrane protein . Basolateral cell membrane ; Multi-pass membrane protein . Cell membrane, sarcolemma ; Multi-pass membrane protein . Cell projection, axon . Melanosome",
+   "go_cc_experimental": {
+    "lysosomal membrane": "IDA",
+    "plasma membrane": "HDA/IDA/IGI",
+    "apical plasma membrane": "IDA",
+    "lateral plasma membrane": "IDA",
+    "T-tubule": "IGI",
+    "sperm flagellum": "IDA",
+    "melanosome": "EXP",
+    "extracellular exosome": "HDA",
+    "extracellular vesicle": "HDA",
+    "sodium:potassium-exchanging ATPase complex": "IDA/IGI/IPI",
+    "protein-containing complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000163399",
+   "hpa_main": [
+    "Vesicles",
+    "Plasma membrane"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Approved"
+  },
+  "AP2A1": {
+   "uniprot": "O95782",
+   "uniprot_location": "Cell membrane . Membrane, coated pit ; Peripheral membrane protein ; Cytoplasmic side",
+   "go_cc_experimental": {
+    "plasma membrane": "EXP/IDA",
+    "membrane": "HDA",
+    "AP-2 adaptor complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000196961",
+   "hpa_main": [
+    "Vesicles"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Approved"
+  },
+  "EZR": {
+   "uniprot": "P15311",
+   "uniprot_location": "Apical cell membrane ; Peripheral membrane protein ; Cytoplasmic side . Cell projection . Cell projection, microvillus membrane ; Peripheral membrane protein ; Cytoplasmic side . Cell projection, ruffle membrane ; Peripheral membrane protein ; Cytoplasmic side . Cytoplasm, cell cortex . Cytoplasm, cytoskeleton . Cell projection, microvillus",
+   "go_cc_experimental": {
+    "immunological synapse": "IDA",
+    "focal adhesion": "HDA/IDA",
+    "ruffle": "IDA",
+    "extracellular region": "HDA",
+    "cytoplasm": "IDA",
+    "endosome": "IDA",
+    "cytosol": "IDA",
+    "actin filament": "IDA",
+    "plasma membrane": "IDA",
+    "microvillus": "IDA",
+    "actin cytoskeleton": "IDA",
+    "membrane": "HDA",
+    "apical plasma membrane": "IDA",
+    "filopodium": "IDA",
+    "vesicle": "HDA",
+    "plasma membrane raft": "IDA",
+    "apical part of cell": "IDA",
+    "perinuclear region of cytoplasm": "IDA",
+    "extracellular exosome": "HDA",
+    "cell periphery": "IDA",
+    "protein-containing complex": "IDA"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000092820",
+   "hpa_main": [
+    "Plasma membrane"
+   ],
+   "hpa_additional": null,
+   "hpa_reliability": "Supported"
+  },
+  "FN1": {
+   "uniprot": "P02751",
+   "uniprot_location": "Secreted, extracellular space, extracellular matrix . Secreted",
+   "go_cc_experimental": {
+    "extracellular matrix": "HDA/IDA",
+    "extracellular region": "HDA/IDA",
+    "endoplasmic reticulum-Golgi intermediate compartment": "IDA",
+    "extracellular exosome": "HDA/IDA",
+    "blood microparticle": "HDA",
+    "fibrinogen complex": "IDA/IPI"
+   },
+   "go_complete": true,
+   "hpa_ensembl": "ENSG00000115414",
+   "hpa_main": null,
+   "hpa_additional": null,
+   "hpa_reliability": null
   }
  },
  "items": [
@@ -1481,6 +2026,242 @@
    ],
    "verdict": "çekirdek dışında",
    "note": "IP3 reseptörü: ER zarı"
+  },
+  {
+   "key": "CT_OURS",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "H3C1",
+    "H4C1"
+   ],
+   "verdict": "çekirdekte",
+   "note": "karbonu içeren kromozomun alanı (kromatin taneleri; DNA ipliğinin R5'teki devamı)"
+  },
+  {
+   "key": "CT",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "H3C1",
+    "H4C1"
+   ],
+   "verdict": "çekirdekte",
+   "note": "öteki kromozomların alanları"
+  },
+  {
+   "key": "NUCLEOLUS",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "NPM1"
+   ],
+   "verdict": "çekirdekte",
+   "note": "çekirdekçiğin gövdesi: tanecikli bileşen"
+  },
+  {
+   "key": "DFC",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "FBL"
+   ],
+   "verdict": "çekirdekte",
+   "note": "çekirdekçik: lifli merkezi saran yoğun lifli bileşen"
+  },
+  {
+   "key": "FC",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "POLR1A",
+    "UBTF"
+   ],
+   "verdict": "çekirdekte",
+   "note": "çekirdekçik: lifli merkez (rDNA, RNA polimeraz I)"
+  },
+  {
+   "key": "SPECKLE",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "SRSF2",
+    "SON"
+   ],
+   "verdict": "çekirdekte",
+   "note": "çekirdek beneği (kırpılma etkenlerinin deposu)"
+  },
+  {
+   "key": "ER_NET",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "RTN4"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "ER'nin boru ağı (retikülon boruları)"
+  },
+  {
+   "key": "IF",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "VIM"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "ara filament (vimentin): sitoplazmada çizilir; UniProt çekirdek matrisini de sayar"
+  },
+  {
+   "key": "GOLGI",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "GOLGA2",
+    "TGOLN2"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "Golgi şeridi: giriş yüzü (GM130) ve çıkış ağı (TGN46)"
+  },
+  {
+   "key": "VESICLE",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "COPB1",
+    "SEC31A",
+    "CLTC"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "taşıma kesecikleri: Golgi çevresinde COPI ve COPII, zardan kopan klatrin kaplı kesecik"
+  },
+  {
+   "key": "CARRIER",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "RAB8A"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "Golgi'den hücre zarına giden salgı taşıyıcısı; HPA kaydı çekirdeği de gösteriyor (UniProt ve GO ile uyuşmuyor; UniProt esas)"
+  },
+  {
+   "key": "CENTRIOLE",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "CEP135",
+    "TUBA1B"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "sentriyol: dokuz üçlü mikrotübül"
+  },
+  {
+   "key": "PCM",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "PCNT",
+    "TUBG1"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "sentriyol çevresi madde (perisentrin iskelesi, γ-tübülin)"
+  },
+  {
+   "key": "LYSO",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "LAMP1",
+    "CTSD"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "lizozom: zarı (LAMP1) ve içindeki sindirim enzimi (katepsin D)"
+  },
+  {
+   "key": "MVB",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "RAB7A",
+    "CD63"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "geç endozom (çok kesecikli cisim)"
+  },
+  {
+   "key": "EE",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "EEA1",
+    "RAB5A"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "erken endozom"
+  },
+  {
+   "key": "PEROX",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "CAT",
+    "PEX14"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "peroksizom: içi (katalaz) ve zarı (PEX14)"
+  },
+  {
+   "key": "PM",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "ATP1A1"
+   ],
+   "verdict": "hücre zarında",
+   "note": "hücre zarı (örnek zar proteini: Na⁺/K⁺ pompası)"
+  },
+  {
+   "key": "CORTEX",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "ACTB"
+   ],
+   "verdict": "çekirdek dışında",
+   "note": "aktin kabuğu: hücre zarının hemen altında"
+  },
+  {
+   "key": "PIT",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "AP2A1",
+    "CLTC"
+   ],
+   "verdict": "hücre zarında",
+   "note": "kaplı çukur: zarın sitoplazma yüzünde klatrin ve AP-2"
+  },
+  {
+   "key": "VILLUS",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "EZR",
+    "ACTB"
+   ],
+   "verdict": "hücre zarında",
+   "note": "parmaksı çıkıntı: zarın uzantısı, içinde aktin demeti (ezrin zarı aktine bağlar)"
+  },
+  {
+   "key": "CARGO",
+   "ring": "R5",
+   "state": "girer",
+   "proteins": [
+    "FN1",
+    "COL1A1"
+   ],
+   "verdict": "hücre dışında",
+   "note": "salgılanan yük: hücrenin dışında ve salgı yolunun lümeninde (Golgi keseleri, taşıyıcılar) çizilir; sitozolde çizilmez"
   }
  ],
  "allowed_on_envelope": [
@@ -1490,5 +2271,13 @@
   "çekirdek dışında",
   "ikisinde"
  ],
- "read_r4": "2026-12-27T02:07:02Z"
+ "read_r4": "2026-12-27T02:07:02Z",
+ "allowed_on_cell_membrane": [
+  "hücre zarında"
+ ],
+ "allowed_outside_cell": [
+  "hücre dışında"
+ ],
+ "read_r5": "2026-12-30T12:00:22Z",
+ "note_r5": "R5'te bölge beşe çıkar: çekirdeğin içi, çekirdek zarı, sitoplazma, hücre zarı, hücrenin dışı. Yeni iki karar: 'hücre zarında', 'hücre dışında'. R5'e özgü satırlar ring 'R5'; R4'te tanımlanan öğeler (CHROMATIN, RNP, LAMINA, ENVELOPE, NPC, ER, RIBO, MITO, MT) R4 satırlarıyla denetlenir. 26 yeni protein 30 Aralık 2026'da okundu: simgeden Human Protein Atlas kaydına, oradaki UniProt numarasıyla UniProtKB'ye ve QuickGO'ya (elle atanmış deneysel kanıtlı hücresel bileşen terimleri, takson 9606). UniProt'un birincil gen adı her birinde simgeyle aynı."
 }

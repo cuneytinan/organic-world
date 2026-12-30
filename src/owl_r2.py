@@ -1168,7 +1168,7 @@ def _layout_lap():
     _finish_layout(T, plan, zones, items, n_sec, tags, _ambient(rng, moat, items),
                    lap=LP, forced=forced, sec_shrunk=shrunk, sec_want=dict(SECONDARY))
 
-    # --- dikiş (owl_seam): halkalar arası ipliklerin yolu. Yerleşim yukarıda dikişsiz hâliyle kurulur (onaylanan düzen
+    # --- dikiş (owl_seam): halkalar arası ipliklerin yolu. Yerleşim yukarıda dikişsiz hâliyle kurulur (düzen
     # ve rastgele dizi aynı kalır); sonra yalnız yola düşen küçük kopyalar başka bir boşluğa taşınır, yoldaki arka
     # plan öğeleri çıkarılır.
     discs = seam.corridor("S1") + seam.corridor("S2")

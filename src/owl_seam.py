@@ -7,6 +7,9 @@ atar, dışa geçip R3'te kromatin lifi olarak bir tur daha atar ve R4'te zarın
 Her turun bir dış halkaya geçtiği yer aşağıdadır (90° çevresi): ölçek omurgasının (270°) karşısındaki "dikiş".
 İplik saat yönünün tersine akar; her geçişte büyütme sürekli değişir (yakından uzağa: birim küçülür).
 
+    S0  R0 → R1   yalnız merkez DNA'nın karbonu iken (owl_r0.CENTER = "DNA"): merkezdeki DNA parçasının 5′ ucundan
+                  (sol kolun ucu; owl_r0c.thread_start) R1'deki nükleotidin 3′ oksijenine giden iz. Çemberin içinde saat
+                  yönünün tersine döner, iç katın bıraktığı kapıdan (owl_r1.S0_GATE) dışarı çıkar
     S1  R1 → R2   nükleotit zinciri: R1'deki nükleotidin fosfatından, yazıların arasındaki kapıdan geçip R2'nin 90°
                   koyunda küçülerek turun açık ucuna (88°) bağlanır
     R2            DNA turu 88°–100° arasında açıktır (R2_GAP): 88° ucundan başlar, 100° ucunda biter
@@ -17,7 +20,7 @@ Her turun bir dış halkaya geçtiği yer aşağıdadır (90° çevresi): ölçe
     RNA R3 → R4   RNA polimeraz II'nin ipliği R3'ten RNA_GATE_DEG açısında çıkar (yazıların arası); R4'te kromatin
                   alanlarının arasından bir pora gider (yol owl_r4.py'de hesaplanır)
 
-Halkaların onaylanmış yerleşimi korunur: yollar hesaplandıktan sonra yalnız yola düşen küçük kopyalar ve arka plan
+Halkaların yerleşimi korunur: yollar hesaplandıktan sonra yalnız yola düşen küçük kopyalar ve arka plan
 öğeleri çıkarılır (sweep); öteki öğelerin yeri ve rastgele dizisi değişmez.
 
 Yalnız standart kütüphane gerekir. Halka modülleri işlevlerin içinde yüklenir (karşılıklı bağımlılık olmasın diye).
@@ -32,6 +35,8 @@ SEAM_DEG = 90.0
 R2_GAP = (88.0, 100.0)              # DNA turunun açık aralığı (°). Tur 90°'de en dıştadır: 100° ucu dışa doğru bakar (S2 oradan
                                     # düz çıkar), 88° ucu neredeyse teğettir (S1 içeriden gelip oraya yatar)
 R3_GAP = (81.0, 104.0)              # kromatin lifinin açık aralığı (°)
+S0_ARC_R = 150.0                    # S0: iz çemberin içinde bu yarıçapta döner (px; iç katın formül sırasına girmez)
+S0_KNOTS = ((-1.0, 15.0), (4.0, 6.5), (18.0, 1.6))   # S0: kapıya dönüş, yumuşak bir dirsek: (yaydan dışa px, kapıdan açı farkı °)
 S1_UNITS = 5                        # R1 → R2 zincirindeki nükleotit sayısı
 S1_PITCH_A = 7.0                    # zincirde komşu nükleotitler arası (Å; B-DNA'da komşu fosfatlar ~7 Å)
 S1_START = (346.0, -1.5)            # zincirin R1 yanındaki ucu: (yarıçap px, kapının ortasından açı farkı °)
@@ -53,6 +58,14 @@ RNA_RIBO_PITCH_NM = 35.2            # ribozomlar arası (R4'ün polizomlarındak
 RNA_CYTO_OFF_NM = 72.0              # sitoplazmada ipliğin zarın orta eğrisinden uzaklığı (zar ile ER kesesi arasındaki boşluğun ortası)
 RNA_TAIL_NM = 55.0                  # son ribozomdan sonra ipliğin sönerek bittiği boy
 RNA_SPL = (596.0, 191.0, 0.125)     # RNA ipliği üzerindeki küçük spliceosom: (yarıçap px, açı °, ölçek px/Å)
+# RNA R4 → R5 (yalnız R5 çizilirken: RNA5 = True; owl_build ayarlar). İplik R4'te sönmez: zar ile ER kesesi arasındaki
+# boşlukta sürer, kesenin ucunu dolanıp dışa döner, sınırı geçer ve R5'te bir ER kesesinin yüzüne oturur (zara bağlı polizom).
+RNA5 = False
+RNA5_GAP = ((163.0, 14.5), (159.0, 18.0), (156.9, 17.0))      # R4'te boşlukta: (θ, zarın orta eğrisinden uzaklık px)
+RNA5_TURN = ((154.9, 771.0), (153.8, 788.0), (153.3, 809.0), (153.0, 829.0))     # kesenin ucunu dolanıp dışa: (θ, yarıçap px)
+RNA5_END_DEG = 146.9                # R5'teki kesenin üstünde ipliğin bittiği açı
+RNA5_RIBO4 = (0.22, 0.47, 0.71)     # R4'teki uzantıda ek ribozomlar (uzantının yol payı)
+RNA5_PITCH_NM = 65.0                # R5'te zara bağlı polizomda ribozom aralığı (seçim)
 
 _C = {}
 
@@ -315,6 +328,38 @@ def r1_anchor():
     return out
 
 
+def s0():
+    """Merkezdeki DNA parçasının 5′ ucundan R1'deki nükleotidin 3′ oksijenine giden iz (yoksa çemberin kenarında söner).
+    Merkez DNA'nın karbonu değilse None."""
+    if "s0" in _C:
+        return _C["s0"]
+    import owl_r0 as r0
+    out = None
+    if r0.BONDS and r0.CENTER == "DNA":
+        import owl_r0c as r0c
+        import owl_r1 as r1
+        A = r1_anchor()
+        x0, y0, k0 = r0c.thread_start()
+        r_s, a_s = oc.to_polar(x0, y0)
+        gate = r1.S0_GATE[0]
+        r_arc = min(S0_ARC_R, r_s - 2.0)
+        knots = [(x0, y0), oc.pol(r_arc + 0.35 * (r_s - r_arc), a_s - 7.0), oc.pol(r_arc, 0.5 * (a_s + gate + S0_KNOTS[0][1]))]
+        knots += [oc.pol(r_arc + dr, gate + da) for dr, da in S0_KNOTS]
+        if A["O3"]:
+            r_e, a_e = oc.to_polar(*A["O3"])
+            lo, hi = r1.band_limits("in")                  # iç katı kapının açısında dümdüz geçer, sonra nükleotide döner
+            knots += [oc.pol(lo + 8.0, gate), oc.pol(hi - 12.0, gate + 0.3), oc.pol(r_e - 7.0, a_e + 0.45 * (gate - a_e)), A["O3"]]
+        segs = []
+        for i in range(len(knots) - 1):
+            p, q = knots[i], knots[i + 1]
+            dp = unit2(q[0] - knots[max(0, i - 1)][0], q[1] - knots[max(0, i - 1)][1])
+            dq = unit2(knots[min(len(knots) - 1, i + 2)][0] - p[0], knots[min(len(knots) - 1, i + 2)][1] - p[1])
+            segs.append(curve(p, dp, q, dq, 0.35, 0.35, n=80))
+        out = {"trail": join(segs), "start": (x0, y0), "start_scale": k0, "anchor": A, "knots": knots, "gate": gate}
+    _C["s0"] = out
+    return out
+
+
 def s1():
     """Turun açık (88°) ucundan R1'e doğru büyüyen nükleotit zinciri ve R1'deki nükleotide uzanan iz."""
     if "s1" in _C:
@@ -516,6 +561,69 @@ def rna4():
     return _C["rna4"]
 
 
+def rna5():
+    """RNA ipliğinin R4'ten R5'e uzantısı (RNA5 açıkken). Döner: None ya da
+    {"ext": R4'teki uzantı [(x, y)], "r5": R5'teki parça [(x, y)], "ribo4": [(x, y, px/nm)], "ribo5": [(x, y, px/nm)]}."""
+    if "rna5" in _C:
+        return _C["rna5"]
+    R = rna4() if RNA5 else None
+    if not R:
+        _C["rna5"] = None
+        return None
+    import owl_r4 as r4
+    import owl_r5 as r5
+    sheet = r5.cyto()["sheets"][r5.RNA_SHEET]
+
+    def face(th):
+        """Kesenin çekirdeğe bakan yüzünde, ribozomların dizildiği yer (tuval)."""
+        r = r5.shell_r(th, r5.NUC_RADIUS_NM + sheet["off"])
+        sc = r5.scale(r)
+        return oc.pol(r - (0.5 * r5.ER_LUMEN_NM * sc + 0.5 * r5.RIBO_NM * sc + 1.2), th)
+
+    th_land = RNA5_TURN[-1][0] - 0.45
+    knots = [R["cyto"][-1]] + [r4._off_point(th, off)[:2] for (th, off) in RNA5_GAP] + [oc.pol(r, th) for (th, r) in RNA5_TURN] + [face(th_land)]
+    raw = []
+    for a, b in zip(knots, knots[1:]):
+        m = max(2, int(math.dist(a, b) / 3.0))
+        raw += [(a[0] + (b[0] - a[0]) * i / m, a[1] + (b[1] - a[1]) * i / m) for i in range(m)]
+    n_fix = len(raw)
+    th = th_land
+    while th > RNA5_END_DEG:
+        raw.append(face(th))
+        th -= 0.2
+    for _ in range(14):                                      # köşeleri yumuşat (uçlar ve kesenin üstündeki parça yerinde kalır)
+        raw = [raw[0]] + [(0.25 * a[0] + 0.5 * b[0] + 0.25 * c[0], 0.25 * a[1] + 0.5 * b[1] + 0.25 * c[1]) if i < n_fix + 6 else b
+                          for i, (a, b, c) in enumerate(zip(raw, raw[1:], raw[2:]), start=1)] + [raw[-1]]
+    cum = [0.0]
+    for a, b in zip(raw, raw[1:]):
+        cum.append(cum[-1] + math.dist(a, b))
+    m = max(1, int(cum[-1] / 2.0))
+    path = []
+    for k in range(m + 1):
+        sg = cum[-1] * k / m
+        i = min(len(raw) - 2, bisect.bisect_right(cum, sg) - 1)
+        f = (sg - cum[i]) / max(1e-9, cum[i + 1] - cum[i])
+        path.append((raw[i][0] + (raw[i + 1][0] - raw[i][0]) * f, raw[i][1] + (raw[i + 1][1] - raw[i][1]) * f))
+    r_b = oc.outer(4)
+    cut = next((i for i, (x, y) in enumerate(path) if math.hypot(x - oc.CX, y - oc.CY) >= r_b), len(path) - 1)
+    ext, part5 = path[:cut + 1], path[cut:]
+    ribo4 = []
+    for u in RNA5_RIBO4:
+        x, y = ext[int(u * (len(ext) - 1))]
+        ribo4.append((x, y, r4.scale(math.hypot(x - oc.CX, y - oc.CY))))
+    ribo5, acc, nxt = [], 0.0, None
+    land = next((i for i, (x, y) in enumerate(part5) if oc.to_polar(x, y)[1] <= th_land + 0.3 and math.hypot(x - oc.CX, y - oc.CY) > r_b + 30.0), len(part5) - 1)
+    for i in range(land, len(part5) - 2):
+        x, y = part5[i]
+        sc = r5.scale(math.hypot(x - oc.CX, y - oc.CY))
+        if nxt is None or acc >= nxt:
+            ribo5.append((x, y, sc))
+            acc, nxt = 0.0, max(3.4, RNA5_PITCH_NM * sc)
+        acc += 2.0
+    _C["rna5"] = {"ext": ext, "r5": part5, "ribo4": ribo4, "ribo5": ribo5, "land": land, "len": (2.0 * len(ext), 2.0 * len(part5))}
+    return _C["rna5"]
+
+
 # ------------------------------------------------------------------ yolların kapladığı yer
 def corridor(name):
     """Bir ipliğin kapladığı yer: [(x, y, yarıçap)] (tuval birimi)."""
@@ -554,6 +662,18 @@ def corridor(name):
         if R:
             out += [(x, y, 0.5 * 30.2 * s + 2.5) for (x, y, s, _u) in R["ribo"]]
             out += [(x, y, 3.0) for (x, y) in R["cyto"][::3]]
+            X = rna5()                                       # R5'e uzanan parça (yalnız R5 çizilirken)
+            if X:
+                out += [(x, y, 0.5 * 30.2 * s + 2.5) for (x, y, s) in X["ribo4"]]
+                out += [(x, y, 3.4) for (x, y) in X["ext"][::2]]
+    elif name == "S0":
+        S = s0()
+        if S:
+            sig = 0.0
+            while sig <= S["trail"]["len"]:
+                x, y, _fx, _fy = S["trail"]["at"](sig)
+                out.append((x, y, 4.0))
+                sig += 5.0
     elif name == "S1":
         S = s1()
         for u in S["units"]:

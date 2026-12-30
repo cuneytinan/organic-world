@@ -6,6 +6,8 @@ Poster bir sarmal gibi okunur: aynı DNA ipliği R1'deki nükleotitten çıkar, 
 olur ve R4'te zarın altındaki kromatine karışır. Bu dosya halkaların arasındaki geçiş parçalarını çizer; her parça
 iki komşu halkanın kendi çizim diliyle kurulur ve yol boyunca büyütme sürekli değişir.
 
+    S0  R0 → R1   yalnız merkez DNA'nın karbonu iken: merkezdeki DNA parçasının 5′ ucundan R1'deki nükleotidin 3′
+                  oksijenine giden nokta izi (S1'in iziyle aynı dil; merkezin yanında ince, R1'in yanında S1'inki kadar)
     S1  R1 → R2   küçülen nükleotitler (R1'in elektron bulutu diliyle): 8.3 px/Å'dan turun ölçeğine (1.83 px/Å).
                   Her nükleotit zincirdeki gibi durur: 3' oksijeni bir öncekinin fosfatına, fosfatı tura doğru bakar;
                   bazlar sarmalın eksenine dönüktür. R1'deki nükleotide ince bir nokta izi bağlar.
@@ -37,6 +39,10 @@ S1_TRAIL_STEP = 3.8                 # S1: R1'e giden izde noktalar arası (px)
 S1_TRAIL_DOT = (1.05, 1.65)         # izin nokta yarıçapı: zincirin yanında → R1'deki nükleotidin yanında (px)
 S1_TRAIL_OP = 0.90                  # iz R1'in suyunun içinden geçer: açık renkli ve altı ışıklı çizilir ki seçilsin
 S1_TRAIL_GLOW = (5.5, 8.5, 0.30)    # izin altındaki ışık: yarıçap (zincirin yanında → R1'in yanında), opaklık
+S0_TRAIL_STEP = 3.6                 # S0: merkezden R1'e giden izde noktalar arası (px)
+S0_TRAIL_DOT = (0.75, 1.55)         # izin nokta yarıçapı: merkezdeki parçanın ucunda → R1'deki nükleotidin yanında (px)
+S0_TRAIL_GLOW = (3.2, 7.5, 0.16, 0.30)   # izin altındaki ışık: yarıçap (uçtan uca), opaklık (çemberin içinde → R1'in suyunda)
+S0_FADE_IN = 14.0                   # iz, parçanın ucundan bu yol boyunca belirir (px)
 S2_BB_POW = 0.5                     # S2: zincir izinin yoğunluğu (px başına nokta) ölçekle (s / s_tur)^S2_BB_POW azalır
 S3_GLYPH_PX = 9.0                   # S3: diski bundan küçük nükleozom R4'ün işaretiyle çizilir
 S3_LINK_STEP = 1.25                 # S3: bağlayıcı DNA noktaları arası (px)
@@ -129,6 +135,33 @@ def _s1(cv, rng):
                        f'fill="url(#r1g-P)" opacity="{S1_TRAIL_GLOW[2] * fade:.3f}"/>')
         n["trail"] += 1
     n["d_o3_p_A"] = d_op
+    return n
+
+
+# ------------------------------------------------------------------ S0: R0 → R1 (merkezdeki DNA parçasından R1'deki nükleotide)
+def _s0(cv, rng):
+    S0 = seam.s0()
+    n = {"trail": 0, "anchored": bool(S0 and S0["anchor"]["O3"])}
+    if not S0:
+        return n
+    tr = S0["trail"]
+    m = max(2, int(tr["len"] / S0_TRAIL_STEP))
+    for i in range(1, m):
+        u = i / m
+        sig = u * tr["len"]
+        x, y, _fx, _fy = tr["at"](sig)
+        fade = min(1.0, sig / S0_FADE_IN) ** 1.5
+        if not n["anchored"]:                               # R1'de nükleotit yoksa çemberin kenarında söner
+            fade *= max(0.0, 1.0 - u) ** 1.2
+        if fade <= 0.03:
+            continue
+        rad = S0_TRAIL_DOT[0] + (S0_TRAIL_DOT[1] - S0_TRAIL_DOT[0]) * u
+        cv.st.add(x + rng.gauss(0.0, 0.2), y + rng.gauss(0.0, 0.2), rad * (0.92 + 0.16 * rng.random()),
+                  r1.shade("P", 0.82 + 0.16 * rng.random(), 1.06), S1_TRAIL_OP * fade)
+        cv.glow.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{S0_TRAIL_GLOW[0] + (S0_TRAIL_GLOW[1] - S0_TRAIL_GLOW[0]) * u:.1f}" '
+                       f'fill="url(#r1g-P)" opacity="{(S0_TRAIL_GLOW[2] + (S0_TRAIL_GLOW[3] - S0_TRAIL_GLOW[2]) * u) * fade:.3f}"/>')
+        n["trail"] += 1
+    n["len_px"] = tr["len"]
     return n
 
 
@@ -291,9 +324,10 @@ def _rna(cv, rng):
             cv.glow.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{glow_r:.1f}" fill="url(#{gid})" opacity="{glow_op:.3f}"/>')
     u_last = max((r[3] for r in R["ribo"]), default=0.0)
     m = len(R["cyto"])
+    onward = seam.rna5() is not None                        # R5 çizilirken iplik burada sönmez: R5'e uzanır (_rna5)
     for i, (x, y) in enumerate(R["cyto"][1:], start=1):     # sitoplazma: son ribozomdan sonra seyrelip söner
         u = i / max(1, m - 1)
-        f = 1.0 if u <= u_last else max(0.0, 1.0 - (u - u_last) / max(1e-6, 1.0 - u_last)) ** 1.3
+        f = 1.0 if (u <= u_last or onward) else max(0.0, 1.0 - (u - u_last) / max(1e-6, 1.0 - u_last)) ** 1.3
         if f <= 0.04 or rng.random() > 0.30 + 0.70 * f:
             continue
         cv.st.add(x + rng.gauss(0.0, 0.30), y + rng.gauss(0.0, 0.30), RNA_DOT[1] * T["rna_dot"] * (0.60 + 0.40 * f) * (0.85 + 0.30 * rng.random()),
@@ -313,8 +347,50 @@ def _rna(cv, rng):
     return n
 
 
+# ------------------------------------------------------------------ RNA ipliği: R4'ten R5'e, ER kesesinin üstüne
+def _rna5(cv, rng):
+    """R5 çizilirken: iplik R4'te zar ile ER kesesi arasındaki boşlukta sürer, kesenin ucunu dolanıp sınırı geçer ve
+    R5'te bir ER kesesinin yüzüne oturur; üzerine ribozomlar dizilir (zara bağlı polizom). Sonrası proteinin yoludur
+    (ER → Golgi → hücre zarı): RNA ipliği burada biter."""
+    X = seam.rna5()
+    n = {"dot": 0, "ribosomes": 0, "where": []}
+    if not X:
+        return n
+    import owl_r5 as r5
+    col = r3.RNA_COL
+    gid = r3._glow_fill(col)
+    T = ostyle.thread()
+    glow_r, glow_op = RNA_GLOW[0] * T["rna_glow_r"], RNA_GLOW[1] * T["rna_glow"]
+    pts = X["ext"][1:] + X["r5"][1:]
+    m = len(pts)
+    for i, (x, y) in enumerate(pts):
+        f = min(1.0, (m - 1 - i) / 4.0 + 0.4)                 # ucu kısa bir sönmeyle biter
+        cv.st.add(x + rng.gauss(0.0, 0.30), y + rng.gauss(0.0, 0.30), RNA_DOT[1] * T["rna_dot"] * (0.85 + 0.30 * rng.random()),
+                  r2.shade(col, 0.62 + 0.30 * rng.random(), 0.95), 0.86 * f)
+        n["dot"] += 1
+        if i % 3 == 0:
+            cv.glow.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{glow_r:.1f}" fill="url(#{gid})" opacity="{glow_op * f:.3f}"/>')
+    for (x, y, s) in X["ribo4"]:                              # R4'teki uzantıda: R4'ün ribozom işareti
+        n["dot"] += r4.draw_part(cv, "RIBO", x, y, r1.UP[0], r1.UP[1], 0.1 * s, rng, tone=1.0, dot_px=2.3, lit=0.26,
+                                 rot=r1.rot_random(rng), lift=0.5, kdot=1.45)
+        n["ribosomes"] += 1
+    RC = r4.COL["RIBO"]
+    for (x, y, s) in X["ribo5"]:                              # R5'te zara bağlı polizom: ribozom iki nokta (büyük ve küçük alt birim)
+        px = max(2.2, r5.RIBO_NM * s * 1.5)
+        a = rng.random() * 6.283
+        dx, dy = 0.24 * px * math.cos(a), 0.24 * px * math.sin(a)
+        cv.st.add(x + dx, y + dy, 0.95, r2.shade(RC["L"], 0.62 + 0.25 * rng.random(), 1.0), 0.94)
+        cv.st.add(x - dx, y - dy, 0.80, r2.shade(RC["R"], 0.62 + 0.25 * rng.random(), 1.0), 0.94)
+        n["dot"] += 2
+        n["ribosomes"] += 1
+    n["where"] = [{"key": "RNA", "place": "cyt", "pts": X["ext"][4::8]}, {"key": "RNA", "place": "cyt5", "pts": X["r5"][4::6]},
+                  {"key": "RIBO", "place": "cyt", "pts": [(x, y) for (x, y, _s) in X["ribo4"]]},
+                  {"key": "RIBO", "place": "cyt5", "pts": [(x, y) for (x, y, _s) in X["ribo5"]]}]
+    return n
+
+
 # ------------------------------------------------------------------ kurulum
-PARTS = (("S1", _s1), ("S2", _s2), ("S3", _s3), ("RNA", _rna))
+PARTS = (("S1", _s1), ("S2", _s2), ("S3", _s3), ("RNA", _rna), ("RNA5", _rna5), ("S0", _s0))   # sıra tohumu belirler: yeni parça sona eklenir
 
 
 def prepare():
@@ -323,6 +399,10 @@ def prepare():
         return _BUILT
     groups, stats = [], {}
     for k, (name, fn) in enumerate(PARTS):
+        if name == "RNA5" and seam.rna5() is None:           # R5 çizilmiyorsa bu parça yoktur (çıktı eskisiyle aynı kalır)
+            continue
+        if name == "S0" and seam.s0() is None:               # merkez DNA'nın karbonu değilse bu parça yoktur
+            continue
         cv = r2.Canvas()
         stats[name] = fn(cv, random.Random(SEED + k))
         groups.append("\n".join([f'<g id="THREAD-{name}">', *cv.glow, *cv.blob, cv.st.svg(), *cv.lig, "</g>"]))

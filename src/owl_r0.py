@@ -23,7 +23,7 @@ Gerçeğe sadık sürümler
   disk kenarı ~0.151 nm'ye, valans tepesi (0.074 nm) yarıçapın yarısına düşer.
 
 İllüstratif sürümler  D1 (hafif) · D2 (orta) · D3 (güçlü)
-  İstek: "gerçekten sapsa da somut olsun; bağ yapısı daha belirgin olsun."
+  Amaç: gerçekten sapsa da somut olsun; bağ yapısı daha belirgin olsun.
   Görünüm A'dan gelir (aynı renk rampası, aynı boy aralığında noktalar); yapı,
   çekirdekte birleşen dört damla lob. Ders kitabındaki sp3 çiziminin
   nokta-yoğunluk hâli.
@@ -53,6 +53,20 @@ Bağlı karbon  (BONDS = True; 26 Aralık 2026)
   Merkezdeki karbon tek başına değildir: dört lobunun ucunda H, H, O–H ve C durur (β-D-glukozun C6'sı). Komşuları ve
   ondan sonra süren, uzaklaştıkça küçülüp silikleşen yapıyı owl_r0b.py çizer; bu modül karbonun kendi bulutunu çizer
   ve lobları bağ boyuna göre kısaltır (lob ucu bağ boyunun %86'sı). BONDS = False eski, tek başına karbonu verir.
+
+DNA'nın karbonu  (CENTER = "DNA"; 30 Aralık 2026)
+  Amaç: tek karbon çemberi doldurmasın; komşuları karbonun sınırının dışında dursun (atomun boşluğu daha net görünür,
+  hem de doğrudur); dörtlü orbital küçülsün ve uzasın; atomun boş yapısı ve dörtlü orbital bilimsel gerçekliğe
+  yaklaşsın.
+  Merkezdeki karbon DNA omurgasındaki bir nükleotidin C5′ karbonudur; komşularını ve iki yanda süren yapıyı owl_r0c.py
+  çizer. Bu modülde değişenler (yalnız CENTER = "DNA" iken; "GLC" 26 Aralık'taki glukozlu merkezi bayt bayt aynı verir):
+    mercek     çember = 0.230 nm ölçeğinde: karbonun bulutu bağ boylarıyla aynı ölçekte çizilir (owl_r0c.cloud_lens;
+               eskiden bağ boylarına göre 1.65 kat büyüktü). Karbonun sınırı kovalent yarıçaptır (0.077 nm):
+               çemberin üçte biri. Sınırın dışındaki her şey uzaklaştıkça küçülür (owl_r0c).
+    seviye E   loblar D2'den ince ve uzun (yarı açıklık ±14°; D2'de ±29°); her lobun karşısında küçük bir arka lob
+               (gerçek sp3 hibridinde vardır; D sürümlerinde çizilmiyordu): BACK_LOBE = (nokta payı, boy, ton).
+               Noktalar küçük ve sık, iç kabuk seyrek (FINE).
+    boşluk     çemberi dolduran hale yerine karbonun kendi sınırında sönük bir ışık; lobların arası boş kalır.
 """
 
 import math
@@ -63,10 +77,19 @@ import owl_core as oc
 import owl_carbon_reference as ref
 
 VARIANT = "D2"                # varsayılan; owl_build.py --r0 A|B|C|D1|D2|D3
-ILLUS = {"D1": (1.0, 0.72), "D2": (1.4, 0.56), "D3": (2.0, 0.44)}   # illüstratif seviyeler: (n keskinlik, q incelik)
+ILLUS = {"D1": (1.0, 0.72), "D2": (1.4, 0.56), "D3": (2.0, 0.44),   # illüstratif seviyeler: (n keskinlik, q incelik)
+         "E": (2.1, 0.32)}    # E: ince ve uzun loblar (yarı açıklık ±14°), küçük arka lob (DNA'nın karbonu; 30 Aralık 2026)
 VARIANTS = ("A", "B", "C") + tuple(ILLUS)
 N_VALENCE = {"A": 15000, "B": 15000, "C": 36000,   # A, B: referanstaki sayı; C'de sönük nokta çok, gövde için daha fazlası
-             "D1": 32000, "D2": 32000, "D3": 32000}
+             "D1": 32000, "D2": 32000, "D3": 32000, "E": 86000}
+CENTER = "DNA"                # merkezdeki karbonun molekülü: "DNA" (DNA omurgasının C5′'ü; owl_r0c) | "GLC" (glukozun C6'sı; owl_r0b)
+CENTERS = ("DNA", "GLC")
+VARIANT_OF = {"DNA": "E", "GLC": VARIANT}   # merkeze göre varsayılan karbon sürümü
+BACK_LOBE = {"E": (0.06, 0.30, 0.70)}   # küçük arka lob: (ön lobun nokta sayısının payı, boyunun katı, ton çarpanı)
+FINE = {"E": (0.52, 400)}     # küçük bulut ince işlenir: (nokta ölçeğinin katı, 1s iç kabuğun nokta sayısı). Bulut küçülünce
+                              # noktalar da küçülür ve sıklaşır; iç kabuk seyrelir (çekirdeğin çevresi boş görünsün)
+ATOM_GLOW = 0.16              # DNA'nın karbonu: karbonun kendi sınırındaki (kovalent yarıçap) sönük ışığın opaklığı
+HALO_DNA = 0.55               # DNA'nın karbonu: çemberi dolduran halenin opaklığı (GLC'de 1)
 N_CORE = 2800
 SEED = ref.SEED               # 1204 (C-12)
 
@@ -88,6 +111,20 @@ D_DEPTH = 0.55                # derinlik ölçeği: z bu kadar disk yarıçapın
 D_GLOW = 0.22                 # her lobun altındaki yumuşak ışığın gücü
 D_CORE = (0.35, 0.60)         # 1s iç kabuk noktalarının tonu: taban + yoğunluğa bağlı pay
 BONDS = True                  # karbon komşularıyla çizilir (owl_r0b: H, H, O–H, C ve süren yapı); False = tek başına
+
+
+def bonded():
+    """Merkezdeki karbonun komşularını çizen modül: CENTER'a göre owl_r0c (DNA) ya da owl_r0b (glukoz)."""
+    if CENTER == "DNA":
+        import owl_r0c
+        return owl_r0c
+    import owl_r0b
+    return owl_r0b
+
+
+def active_variant():
+    """Posterdeki karbon sürümü (merkeze göre)."""
+    return VARIANT_OF[CENTER] if BONDS else VARIANT
 
 
 # ---------------------------------------------------------------- fizik
@@ -247,11 +284,14 @@ def half_width(n=1.0, q=1.0):
     return math.degrees(math.atan(q * math.tan(g)))
 
 
-def _build_illus(R_px, variant, n_val, n_core, seed, dot_px, clip, cx, cy, info, reach=None):
+def _build_illus(R_px, variant, n_val, n_core, seed, dot_px, clip, cx, cy, info, reach=None, lens=1.0, atom_px=None):
     """İllüstratif sürümlerin çizimi. Noktalar yine referansın ters-CDF
-    örnekleyicisinden gelir; değişen, örneklenen yoğunluk ve sonrasındaki inceltmedir."""
+    örnekleyicisinden gelir; değişen, örneklenen yoğunluk ve sonrasındaki inceltmedir.
+    lens < 1: bulut çemberin bu kadarına küçülür (çember daha geniş bir yere bakar); atom_px: karbonun sınırı (px)
+    verilirse çemberi dolduran hale söner, karbonun kendi sınırına sönük bir ışık gelir."""
     n, q = ILLUS[variant]
     mode, tip = lobe_stats(n, q)
+    R_disc, R_px = R_px, R_px * lens                           # çember · bulutun ölçeğini veren yarıçap
     SC = D_FILL * R_px / tip                                   # px / a0
     peak, (kt, gt), (dlo, dhi) = lobe_peak_illus(), D_TONE, D_SHADE
     saved = (ref.sp3_density, ref.rng)
@@ -274,6 +314,18 @@ def _build_illus(R_px, variant, n_val, n_core, seed, dot_px, clip, cx, cy, info,
                 rows.append(((u[0] * t + (ex[0] * cp + ey[0] * sn) * sp) * SC * fr,
                              (u[1] * t + (ex[1] * cp + ey[1] * sn) * sp) * SC * fr,
                              (u[2] * t + (ex[2] * cp + ey[2] * sn) * sp) * SC * fr, dv, li))
+            if variant in BACK_LOBE:                           # küçük arka lob: ön lobun küçültülmüş aynası (−u yönünde)
+                share, length, tone_k = BACK_LOBE[variant]
+                for (rr, g, ph) in ref.sample_sp3(int(round(per * share))):
+                    c, s = math.cos(g), math.sin(g)
+                    if c <= 0.0:
+                        continue
+                    t, sp = -rr * c * length, q * rr * s * length
+                    cp, sn = math.cos(ph), math.sin(ph)
+                    dv = tone_k * min(1.0, kt * psi_lobe(rr, c) ** 2 / peak) ** gt
+                    rows.append(((u[0] * t + (ex[0] * cp + ey[0] * sn) * sp) * SC,
+                                 (u[1] * t + (ex[1] * cp + ey[1] * sn) * sp) * SC,
+                                 (u[2] * t + (ex[2] * cp + ey[2] * sn) * sp) * SC, dv, -2))
         mx1s = max(ref.R1s(i * 0.002) ** 2 for i in range(1, 700))
         for (x, y, z) in ref.sample_1s(n_core):                # 1s iç kabuk: çekirdeğin çevresinde sıkı bir düğüm
             rr = math.sqrt(x * x + y * y + z * z) or 1e-9
@@ -297,7 +349,7 @@ def _build_illus(R_px, variant, n_val, n_core, seed, dot_px, clip, cx, cy, info,
             a[4] += dv * Y * Y
             a[5] += dv * X * Y
             a[6] += dv * depth
-        if clip and math.hypot(X, Y) > R_px - 1.5:
+        if clip and math.hypot(X, Y) > R_disc - 1.5:
             continue
         dq = round(depth * 16) / 16
         vq = round(dv * (D_WARM + (1.0 - D_WARM) * dq) * 40) / 40          # uzak nokta rampada aşağı iner
@@ -321,13 +373,18 @@ def _build_illus(R_px, variant, n_val, n_core, seed, dot_px, clip, cx, cy, info,
     if info is not None:
         info.update(variant=variant, n=len(rows), drawn=kept, dot_px=dot_px, px_per_a0=SC,
                     tip_px=tip * SC, mode_px=mode * SC)
+    if atom_px is None:
+        halo = f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R_disc * 0.99:.1f}" fill="url(#r0Halo)"/>'
+    else:                                                      # DNA'nın karbonu: hale söner; karbonun sınırında sönük bir ışık
+        halo = (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R_disc * 0.99:.1f}" fill="url(#r0Halo)" opacity="{HALO_DNA}"/>'
+                f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{atom_px:.1f}" fill="url(#r0Atom)" opacity="{ATOM_GLOW}"/>')
     return "\n".join([
         '<g id="R0-carbon">',
-        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R_px * 0.99:.1f}" fill="url(#r0Halo)"/>',
+        halo,
         *glows,
         st.svg(),
         f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R_px * 0.085:.1f}" fill="url(#r0Nuc)"/>',
-        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{oc.num(2.6 * dot_px)}" fill="#FFFDF6"/>',
+        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{oc.num((2.6 if atom_px is None else 2.2) * dot_px)}" fill="#FFFDF6"/>',
         "</g>",
     ])
 
@@ -339,6 +396,12 @@ LOBE_GLOW = ('<radialGradient id="r0Lobe" cx="50%" cy="50%" r="50%">'
              '<stop offset="100%" stop-color="#C7561E" stop-opacity="0"/></radialGradient>')
 
 
+ATOM_GLOW_DEF = ('<radialGradient id="r0Atom" cx="50%" cy="50%" r="50%">'
+                 '<stop offset="0%" stop-color="#FFB45A" stop-opacity="0.9"/>'
+                 '<stop offset="72%" stop-color="#FF9A3C" stop-opacity="0.55"/>'
+                 '<stop offset="100%" stop-color="#C7561E" stop-opacity="0"/></radialGradient>')
+
+
 def defs():
     """Hale ve çekirdek ışığı — referanstaki gradyanlar, kimlikleri değiştirilerek;
     artı illüstratif sürümlerin lob ışığı."""
@@ -347,6 +410,8 @@ def defs():
         m = re.search(r'<radialGradient id="%s".*?</radialGradient>' % old, ref.DEFS, re.S)
         out.append(m.group(0).replace('id="%s"' % old, 'id="%s"' % new))
     out.append(LOBE_GLOW)
+    if CENTER == "DNA" and BONDS:
+        out.append(ATOM_GLOW_DEF)
     return "\n".join(out)
 
 
@@ -358,16 +423,25 @@ def build(R_px=None, variant=None, n_val=None, n_core=N_CORE, seed=SEED,
             poster de aynı boyları taşır (disk küçüldüğü için bulut daha dolu görünür).
     clip=True → merkezi diskin dışına düşen noktalar çizilmez (mercek orada biter)."""
     R_px = oc.boundary(0) if R_px is None else R_px
-    variant = variant or VARIANT
+    alone = not BONDS or (cx, cy) != (oc.CX, oc.CY)            # tek başına karbon (karşılaştırma kareleri de böyle)
+    variant = variant or (VARIANT if alone else active_variant())
     if variant in ILLUS:
+        mod = None if alone else bonded()
+        lens = mod.cloud_lens(lobe_stats(*ILLUS[variant])[1]) if hasattr(mod, "cloud_lens") else 1.0
         if n_val is None:                                      # nokta boyu sabit: bulut küçülünce sayı alanla azalır
-            n_val = 4 * int(round(N_VALENCE[variant] * (D_FILL * R_px / D_REF_TIP) ** 2 / 4.0))
-        if not BONDS or (cx, cy) != (oc.CX, oc.CY):
+            n_val = 4 * int(round(N_VALENCE[variant] * (D_FILL * R_px * lens / D_REF_TIP) ** 2 / 4.0))
+        if alone:
             return _build_illus(R_px, variant, n_val, n_core, seed, dot_px, clip, cx, cy, info)
-        import owl_r0b                                         # komşu atomlar: arkadakiler karbondan önce, öndekiler sonra
-        body = _build_illus(R_px, variant, n_val, n_core, seed, dot_px, clip, cx, cy, info, reach=owl_r0b.lobe_reach())
+        if variant in FINE:
+            dot_px, n_core = dot_px * FINE[variant][0], (FINE[variant][1] if n_core == N_CORE else n_core)
+        # komşu atomlar: arkadakiler karbondan önce, öndekiler sonra
+        if lens == 1.0:
+            body = _build_illus(R_px, variant, n_val, n_core, seed, dot_px, clip, cx, cy, info, reach=mod.lobe_reach())
+        else:
+            body = _build_illus(R_px, variant, n_val, n_core, seed, dot_px, clip, cx, cy, info,
+                                reach=mod.lobe_reach(lobe_stats(*ILLUS[variant])[1]), lens=lens, atom_px=mod.boundary_px(R_px))
         sub = {}
-        back, front = owl_r0b.build_parts(R_px, sub)
+        back, front = mod.build_parts(R_px, sub)
         if info is not None:
             info.update(sub)
         lines = body.split("\n")                               # hale en altta kalır (arkadaki atomları örtmesin)

@@ -732,7 +732,7 @@ def main():
     mols, added = {}, []
     for key in ORDER:
         if key in old and key not in force:
-            mols[key] = old[key]                       # onaylı geometri olduğu gibi kalır
+            mols[key] = old[key]                       # eldeki geometri olduğu gibi kalır
             continue
         if key not in src["records"]:
             print(f"{key:<7}kaydı yok, atlandı")

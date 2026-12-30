@@ -102,19 +102,19 @@ footer{color:var(--soft);font-size:1rem}
 
 <main class="text">
   <h1>Organic World</h1>
-  <p class="lead">A map of life by size. One carbon atom sits at the centre, and each ring outward is ten times larger. The finished poster will end at the human body. The first five rings are drawn so far.</p>
+  <p class="lead">A map of life by size. One carbon atom sits at the centre, and each ring outward is ten times larger. The finished poster will show one whole cell. The first five rings are drawn so far.</p>
   <p class="by">By <a href="https://github.com/cuneytinan">Cüneyt İnan</a>, work in progress, December 2026</p>
   <p class="how-to">Select a ring or an underlined word to fly there, or drag and zoom the map yourself.</p>
 
   <ol class="ladder">
     <li data-ring="0" style="--ring:#ffb23f">
       <h2><button type="button" aria-pressed="false">Carbon atom</button></h2>
-      <p>One carbon and its four bonds. It belongs to a glucose molecule, so its neighbours are two hydrogens, an oxygen and the next carbon.</p>
+      <p>One carbon and its four bonds. It sits in the backbone of a DNA strand, so its neighbours are two hydrogens, an oxygen and the next carbon. The oxygen leads to a <button class="go" data-at="1893,2045,105">phosphate</button> and the nucleotide before it. The carbon leads into the <button class="go" data-at="2128,2028,115">sugar ring</button> and its base, adenine.</p>
       <span class="to">0.1 nm</span>
     </li>
     <li data-ring="1" style="--ring:#ffce6b">
       <h2><button type="button" aria-pressed="false">Small molecules</button></h2>
-      <p>The raw materials: amino acids such as <span class="nb"><button class="go" data-at="2205,1828,95">lysine</button>,</span> sugar <span class="nb">(<button class="go" data-at="2259,2041,90">glucose</button>),</span> a <span class="nb"><button class="go" data-at="1812,1822,130">fatty acid</button>,</span> the base <button class="go" data-at="2009,2263,80">adenine</button> and a <button class="go" data-at="1897,2242,95">nucleotide</button> built from it. <button class="go" data-at="1792,2174,110">ATP</button> carries energy. The dots on each atom follow its number of electrons.</p>
+      <p>The raw materials: amino acids such as <span class="nb"><button class="go" data-at="2205,1828,95">lysine</button>,</span> sugar <span class="nb">(<button class="go" data-at="2009,2262,90">glucose</button>),</span> a <span class="nb"><button class="go" data-at="1812,1822,130">fatty acid</button>,</span> the base <button class="go" data-at="2260,2041,80">adenine</button> and a <button class="go" data-at="1897,2242,95">nucleotide</button> built from it. <button class="go" data-at="1792,2174,110">ATP</button> carries energy. The dots on each atom follow its number of electrons.</p>
       <span class="to">1 nm</span>
     </li>
     <li data-ring="2" style="--ring:#ff8a5b">
@@ -132,17 +132,12 @@ footer{color:var(--soft);font-size:1rem}
       <p>The edge of the cell nucleus. <button class="go" data-at="1370,1700,170">Chromatin domains</button> fill the inside, and the <button class="go" data-at="2690,1530,330">nucleolus</button> begins at the upper right. <button class="go" data-at="2065,2676,150">Nuclear pores</button> are the gates through the double membrane. Outside it are <span class="nb"><button class="go" data-at="1560,2610,240">rough ER</button>,</span> free ribosomes and the tip of a <span class="nb"><button class="go" data-at="2385,2690,150">mitochondrion</button>.</span></p>
       <span class="to">1 µm</span>
     </li>
-    <li class="later">Whole organelles and the cell membrane, coming next<span class="to">10 µm</span></li>
-    <li class="later">The cell<span class="to">100 µm</span></li>
-    <li class="later">Groups of cells<span class="to">1 mm</span></li>
-    <li class="later">Tissue<span class="to">1 cm</span></li>
-    <li class="later">Organ<span class="to">10 cm</span></li>
-    <li class="later">The human body<span class="to">1 m</span></li>
+    <li class="later">The rest of the cell: the whole nucleus, organelles and the cell membrane, coming next<span class="to">10 µm</span></li>
   </ol>
 
   <section>
     <h2>Two lines to follow</h2>
-    <p>The purple line is DNA. It starts at a nucleotide among the small molecules, <span class="nb"><button class="go" data-at="1960,2375,150">becomes a double helix</button>,</span> <button class="go" data-at="2060,2560,190">winds into chromatin</button> and ends under the nuclear envelope.</p>
+    <p>The purple line is DNA. It <button class="go" data-at="1925,2125,300">starts at the carbon atom</button>, passes a nucleotide among the small molecules, <span class="nb"><button class="go" data-at="1960,2375,150">becomes a double helix</button>,</span> <button class="go" data-at="2060,2560,190">winds into chromatin</button> and ends under the nuclear envelope.</p>
     <p>The pink line is RNA. It <button class="go rna" data-at="1420,1865,150">leaves RNA polymerase II</button> and goes <span class="nb"><button class="go rna" data-at="1232,2110,130">out through a pore</button>,</span> where ribosomes start to read it.</p>
   </section>
 
@@ -159,14 +154,14 @@ footer{color:var(--soft);font-size:1rem}
 
   <section>
     <h2>How it is made</h2>
-    <p>Python code places every dot, about 268,000 of them. No image generator is involved.</p>
+    <p>Python code places every dot, about 240,000 of them. No image generator is involved.</p>
     <p>The shapes start from measured data: 23 structures from the Protein Data Bank and small molecules from ChEBI. Sizes in the outermost ring come from published measurements.</p>
     <p>Some things are simplified. Within a ring, small objects are drawn larger than they should be so they stay visible. Angles are not to scale. Positions and colours are design choices.</p>
     <p>Concept, scientific choices and art direction by Cüneyt İnan.</p>
   </section>
 
   <section>
-    <p class="links"><a href="https://github.com/cuneytinan/organic-world">Source code</a> <a href="organic-world.svg" download>Download the drawing (SVG, 14 MB)</a></p>
+    <p class="links"><a href="https://github.com/cuneytinan/organic-world">Source code</a> <a href="organic-world.svg" download>Download the drawing (SVG, 13 MB)</a></p>
   </section>
 
   <footer>

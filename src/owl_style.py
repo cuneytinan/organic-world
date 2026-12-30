@@ -154,6 +154,22 @@ R4 = {
           "ribo": _t(dot=0.70, glow=0.0, sil="old"), "part": _t(blob=0.0, glow=0.60, sil="new"), "ca": 0.55},
 }
 
+# R5 · organel (yalnız B hâli çizilir; A'da R5 yoktur, C'nin buradaki karşılığı sonraya kaldı).
+# Daha önce görülenler (sönük, yalın):
+#   haze   su pusu (çekirdek sıvısı, sitozol, hücre dışı sıvı): en sönük
+#   ct0    "bizim kromozom"un kromatin taneleri (nokta, alt ışık): DNA ipliğinin devamı; R4'teki kromatinle aynı parlaklık
+#   ct     öteki kromozom alanlarının kromatin taneleri (nokta, alt ışık): tür R4'te görüldü, sönük
+#   gc     çekirdekçiğin tanecikli bileşeni (kenarı R4'te görüldü)
+#   rnp    kanallardaki RNA-protein tanecikleri (nokta, ışık)
+#   env    çekirdek zarının iki zarı · pore: porlar · lam: lamina · ribo: ribozom tozu (nokta, ışık) ·
+#   er     ER'nin zarı · mt: mikrotübül lifi · act: aktin lifi (kabuğun dokusu)
+# R5'te ilk görünenler (benek, çekirdekçiğin içi, Golgi, sentrozom, mitokondri, lizozom, endozom, peroksizom, kesecik,
+# ara filament, hücre zarı, aktin kabuğunun biçimi) çarpansız çizilir; "new" onların ortak çarpanıdır (1).
+R5 = {
+    "B": {"haze": 0.50, "ct0": (0.70, 1.20), "ct": (0.42, 0.55), "gc": 0.60, "rnp": (0.55, 0.30), "env": 0.66, "pore": 0.66,
+          "lam": 0.55, "ribo": (0.55, 0.10), "er": 0.58, "mt": 0.55, "act": 0.60, "new": 1.0},
+}
+
 # Halkalar arası iplikler (owl_threads) ve R3'teki RNA ipliği. İplikler kuralın istisnasıdır;
 # RNA ipliği belirginleşir: nokta yarıçapı, alt ışığın opaklığı ve yarıçapı çarpanları. A'da değişmez.
 THREAD = {
@@ -170,7 +186,8 @@ def thread():
 # Halka kurulurken çizilen adsız öğe sayısı: (halka, "adsiz") → sayı. owl_check B ve C'de 0 olmasını ister.
 DRAWN = {}
 
-_RINGS = {1: R1, 2: R2, 3: R3, 4: R4}
+_RINGS = {1: R1, 2: R2, 3: R3, 4: R4, 5: R5}
+DRAWS_R5 = ("B",)                   # R5'in çizildiği hâller
 
 
 def of(k):

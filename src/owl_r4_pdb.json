@@ -311,5 +311,5 @@
    }
   }
  },
- "note": "R4'ün parçaları (owl_r4_make.py). 7R5J 27 Aralık 2026'da indirildi; öteki yedi kayıt 26 Aralık'ta alınmıştı (R3'ün sitoplazma makineleri; kayıtları arşivdeki owl_r3_pdb.json'dan aynen taşındı, dosyaları pdb/ altında duruyor)."
+ "note": "R4'ün parçaları (owl_r4_make.py). 7R5J 27 Aralık 2026'da indirildi; öteki yedi kayıt 26 Aralık'ta alınmıştı (R3'ün sitoplazma makineleri; kayıtları eski owl_r3_pdb.json'dan aynen taşındı, dosyaları pdb/ altında duruyor)."
 }

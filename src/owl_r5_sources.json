@@ -1,0 +1,751 @@
+{
+ "note": "R5'te (1–10 µm) ölçüyle çizilenlerin sayıları, kaynakları ve nasıl okundukları. 'kaynak': kaynaktan okunan değer ya da aralığın içinden alınan değer; 'türetilmiş': kaynak değerlerinden benim hesabım; 'yapıdan': koordinat dosyasından ölçüm (R4'te); 'seçim': benim seçimim. owl_check.py bu dosyadaki değerleri owl_r5.py'deki sabitlerle karşılaştırır. R4'te sabitlenen ölçüler (çekirdek, zarlar, por, kromatin alanı, çekirdekçik, ER lümeni, mitokondri eni …) owl_r4_sources.json'dadır; R5 onları aynen kullanır. Ölçüler tek hücre tipinden değildir (HeLa, HT1080, fibroblast, genel memeli hücresi): 'klasik insan hücresi' için birleştirildi.",
+ "read": "2026-12-30",
+ "rule": {
+  "scale": "ölçek(r) = draw_size(d) / d; d = 1 µm × 10^((r − r_iç)/bant). R5'in kendi büyütmesi iç sınırda 0.055 px/nm, dış sınırda 0.0149 px/nm.",
+  "seam": "Dikiş kuşağı: R5'in ilk 36 px'inde büyütme R4'ün değerinden (sınırda 0.149 px/nm) R5'in kendi değerine sürekli iner (geometrik karışım). R4 içeriğini sınırın çevresinde (iç sınırın 4 px içinden 14 px dışına) R5'e devreder: R4'ün her noktası ve ışığı orada söner (owl_r4.HAND = owl_r5.hand), R5'inki aynı yerde belirir. R5 çizilmezken (A ve C hâlleri) R4 eskisi gibidir.",
+  "geometry": "Gerçek geometri: iki zarın yolu (içindeki bir noktadan görülen eşmerkezli iki küre), kromozom alanlarının sınırları, çekirdekçik, düz mikrotübüller, çekirdek zarına koşut ER keseleri, ara filamentler. Organeller ve tanecikler bozulmadan, bulundukları yarıçapın büyütmesiyle çizilir; açı ölçeği gerçek değildir (teğet yön, ışın yönüne göre yaklaşık 12 kat gerilir: sentrozomdan çıkan ışınlar bu yüzden iki yana yatar).",
+  "source": "OWL_SPEC.md §6.1 (boyut sıkıştırması: bandın %34–92'si), §5.4; owl_r4_sources.json 'rule'"
+ },
+ "derived": {
+  "cell_radius_nm": 9630,
+  "cell_volume_um3": 3741,
+  "territories_per_nucleus": 46,
+  "territory_volume_um3": 8.1,
+  "env_cross_deg": 87.31,
+  "env_top_r_px": 961.8,
+  "mem_near_r_px": 926.6,
+  "mem_side_r_px": 960.4,
+  "mem_top_r_px": 994.3,
+  "mem_cross_deg": 107.44
+ },
+ "measures": [
+  {
+   "name": "çekirdeğin hücre hacmindeki payı",
+   "constant": "NUC_SHARE",
+   "value": 0.1,
+   "unit": "",
+   "kind": "seçim",
+   "source": [
+    "moran2010",
+    "posakony1977",
+    "bionumbers"
+   ],
+   "note": "Çekirdek ≈ hücre hacminin %10'u (Moran vd.); HeLa'nın EM ölçüsünde %25–32 (Posakony vd.). Hücre, çekirdekle eşmerkezli küre sayıldı → yarıçap 9.63 µm, hacim 3741 µm³"
+  },
+  {
+   "name": "aktin kabuğunun kalınlığı",
+   "constant": "CORTEX_NM",
+   "value": 190.0,
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "clark2013",
+    "chugh2017"
+   ],
+   "note": "bölünen HeLa'da 186 ± 66 nm; interfaz için mutlak değer okunmadı (Chugh vd.: kabuk bölünmede daha ince)"
+  },
+  {
+   "name": "kesitte komşu kromozom alanı merkezleri",
+   "constant": "CT_PITCH_NM",
+   "value": 1900.0,
+   "unit": "nm",
+   "kind": "türetilmiş",
+   "source": [
+    "bolzer2005",
+    "cremer2010",
+    "r4"
+   ],
+   "note": "374 µm³'lük çekirdekte 46 alan → alan başına 8.1 µm³ → eşdeğer küre çapı 2.5 µm; kürenin rastgele kesitinin ortalama çapı (π/4 × çap) 1.96 µm → 1.9 µm (hesap bana ait; kaynaklar alan boyu vermiyor)"
+  },
+  {
+   "name": "alan merkezlerinin zara en az uzaklığı",
+   "constant": "CT_EDGE_NM",
+   "value": 600.0,
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [],
+   "note": ""
+  },
+  {
+   "name": "karbonu içeren alanın merkezi (karbona göre; x sağa, y aşağı)",
+   "constant": "OUR_SEED_NM",
+   "value": [
+    -350.0,
+    -1050.0
+   ],
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [],
+   "note": "karbon alanın içinde kalsın, alan R4'ün çekirdek yanını sarsın diye"
+  },
+  {
+   "name": "alan sınırlarının dalgası",
+   "constant": "CT_WAVE_NM",
+   "value": 240.0,
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [
+    "cremer2010"
+   ],
+   "note": "alanların biçimi düzensiz ('çok çeşitli'); genlik seçim"
+  },
+  {
+   "name": "alanlar arası kanalın eni (çizim nm'si)",
+   "constant": "IC_GAP_NM",
+   "value": 250.0,
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [
+    "cremer2010"
+   ],
+   "note": "alanlar arası bölme: kaynakta en verilmiyor"
+  },
+  {
+   "name": "çekirdek beneğinin eni",
+   "constant": "SPECKLE_NM",
+   "value": [
+    900.0,
+    1500.0
+   ],
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "spector2011"
+   ],
+   "note": "'1 µm ile birkaç µm' aralığının alt ucundan"
+  },
+  {
+   "name": "kesitte çizilen benek",
+   "constant": "SPECKLE_N",
+   "value": 6,
+   "unit": "",
+   "kind": "seçim",
+   "source": [
+    "spector2011"
+   ],
+   "note": "çekirdekte 20–50 benek; kesite düşen sayı seçim"
+  },
+  {
+   "name": "beneğin tanecikleri",
+   "constant": "SPECKLE_GRAIN_NM",
+   "value": 22.5,
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "spector2011"
+   ],
+   "note": "20–25 nm"
+  },
+  {
+   "name": "lifli merkezin çapı",
+   "constant": "FC_NM",
+   "value": 230.0,
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [
+    "sirri2008"
+   ],
+   "note": "kaynak 'çok sayıda küçük lifli merkez' diyor, boy vermiyor"
+  },
+  {
+   "name": "yoğun lifli bileşenin kalınlığı",
+   "constant": "DFC_NM",
+   "value": 80.0,
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [
+    "sirri2008"
+   ],
+   "note": "lifli merkezi sarar; kalınlık verilmiyor"
+  },
+  {
+   "name": "komşu lifli merkezler",
+   "constant": "FC_PITCH_NM",
+   "value": 400.0,
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [],
+   "note": ""
+  },
+  {
+   "name": "ER boru ağının göz açıklığı",
+   "constant": "ER_MESH_NM",
+   "value": 1300.0,
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [
+    "shibata2010"
+   ],
+   "note": "kaynakta ölçü yok; borular kese lümeniyle aynı ende (50 nm) çizilir"
+  },
+  {
+   "name": "ribozom",
+   "constant": "RIBO_NM",
+   "value": 30.0,
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "r4"
+   ],
+   "note": "R4: 25–30 nm"
+  },
+  {
+   "name": "mitokondrinin boyu",
+   "constant": "MITO_LEN_NM",
+   "value": [
+    1300.0,
+    3300.0
+   ],
+   "unit": "nm",
+   "kind": "türetilmiş",
+   "source": [
+    "posakony1977"
+   ],
+   "note": "ortalama hacim 0.27–0.31 µm³, eksen oranları 5 : 1.38 : 1 → boy ≈ 2.2 µm, en ≈ 0.5 µm (hesap bana ait); aralık seçim"
+  },
+  {
+   "name": "mitokondrilerin sitoplazmadaki payı (hedef)",
+   "constant": "MITO_SHARE",
+   "value": 0.105,
+   "unit": "",
+   "kind": "kaynak",
+   "source": [
+    "posakony1977"
+   ],
+   "note": "sitoplazma hacminin %9.4–11.0'ı; çizimdeki alan payı denetimde ölçülür"
+  },
+  {
+   "name": "Golgi kesesinin çapı",
+   "constant": "GOLGI_W_NM",
+   "value": 900.0,
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "klumperman2011"
+   ],
+   "note": "0.7–1.1 µm"
+  },
+  {
+   "name": "yığındaki kese",
+   "constant": "GOLGI_N",
+   "value": 6,
+   "unit": "",
+   "kind": "kaynak",
+   "source": [
+    "klumperman2011"
+   ],
+   "note": "4–11"
+  },
+  {
+   "name": "şeritteki yığın",
+   "constant": "GOLGI_STACKS",
+   "value": 5,
+   "unit": "",
+   "kind": "seçim",
+   "source": [
+    "klumperman2011"
+   ],
+   "note": "yığınlar borucuklarla bağlı bir şerit; sayı seçim"
+  },
+  {
+   "name": "Golgi şeridinin karbona uzaklığı",
+   "constant": "GOLGI_D_NM",
+   "value": 3400.0,
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [
+    "klumperman2011"
+   ],
+   "note": "çekirdeğin yanında, sentrozomun dışında"
+  },
+  {
+   "name": "Golgi'de keseler arası (çizim)",
+   "constant": "GOLGI_PITCH_PX",
+   "value": 2.7,
+   "unit": "px",
+   "kind": "seçim",
+   "source": [
+    "klumperman2011"
+   ],
+   "note": "şematik: kesenin ortası 10–20 nm kalındır, yığın bu ölçekte birkaç px tutar; keseler tek tek seçilsin diye aralık açıldı"
+  },
+  {
+   "name": "Golgi kesesinin çanaklığı (eninin payı)",
+   "constant": "GOLGI_SAG",
+   "value": 0.085,
+   "unit": "",
+   "kind": "seçim",
+   "source": [],
+   "note": "şematik"
+  },
+  {
+   "name": "sentriyol: çap, boy",
+   "constant": "CENTRIOLE_NM",
+   "value": [
+    250.0,
+    500.0
+   ],
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "winey2014"
+   ],
+   "note": "özetten"
+  },
+  {
+   "name": "sentriyol çevresi maddenin yarıçapı",
+   "constant": "PCM_NM",
+   "value": 500.0,
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "mennella2014"
+   ],
+   "note": "perisentrin uçları sentriyol merkezinden 500 nm'den uzak (getirme aracının özetinden; makaleden doğrulanmadı)"
+  },
+  {
+   "name": "sentrozomun karbona uzaklığı",
+   "constant": "CENTROSOME_D_NM",
+   "value": 2000.0,
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [],
+   "note": "R4'ün ikinci mikrotübülünün (owl_r4.MT_LINES[1]) üstünde"
+  },
+  {
+   "name": "mikrotübülün dış çapı",
+   "constant": "MT_NM",
+   "value": 25.0,
+   "unit": "nm",
+   "kind": "yapıdan",
+   "source": [
+    "r4"
+   ],
+   "note": "R4: 6DPU'dan ölçüldü"
+  },
+  {
+   "name": "ara filamentin çapı",
+   "constant": "IF_NM",
+   "value": 11.0,
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "eibauer2024",
+    "lowery2015"
+   ],
+   "note": "vimentin, hücre içinde ~11 nm"
+  },
+  {
+   "name": "lizozom çapı",
+   "constant": "LYSO_NM",
+   "value": 375.0,
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "dearaujo2019"
+   ],
+   "note": "HeLa 339 nm, HT1080 410 nm; ikisinin ortası"
+  },
+  {
+   "name": "geç endozom",
+   "constant": "MVB_NM",
+   "value": 600.0,
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "huotari2011"
+   ],
+   "note": "250–1000 nm aralığından"
+  },
+  {
+   "name": "geç endozomun içindeki kesecikler",
+   "constant": "ILV_NM",
+   "value": 75.0,
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "huotari2011"
+   ],
+   "note": "50–100 nm"
+  },
+  {
+   "name": "erken endozom",
+   "constant": "EE_NM",
+   "value": 350.0,
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [
+    "huotari2011"
+   ],
+   "note": "kaynakta ölçü yok"
+  },
+  {
+   "name": "peroksizom",
+   "constant": "PEROX_NM",
+   "value": 450.0,
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "smith2013"
+   ],
+   "note": "0.1–1 µm aralığından"
+  },
+  {
+   "name": "taşıma keseciği",
+   "constant": "VESICLE_NM",
+   "value": 80.0,
+   "unit": "nm",
+   "kind": "kaynak",
+   "source": [
+    "klumperman2011"
+   ],
+   "note": "60–100 nm"
+  },
+  {
+   "name": "Golgi'den zara giden taşıyıcı",
+   "constant": "CARRIER_NM",
+   "value": 240.0,
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [],
+   "note": "kaynaktan bakılmadı"
+  },
+  {
+   "name": "klatrin kaplı kesecik",
+   "constant": "CCV_NM",
+   "value": 80.0,
+   "unit": "nm",
+   "kind": "yapıdan",
+   "source": [
+    "r4"
+   ],
+   "note": "R4: kafesin dış çapı ~80 nm"
+  },
+  {
+   "name": "parmaksı çıkıntının eni ve boyu",
+   "constant": "VILLUS_NM",
+   "value": [
+    100.0,
+    700.0
+   ],
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [],
+   "note": "şematik; kaynaktan bakılmadı"
+  },
+  {
+   "name": "mitokondri, lizozom, peroksizom sayısı",
+   "constant": null,
+   "value": [
+    54,
+    10,
+    10
+   ],
+   "unit": "",
+   "kind": "seçim",
+   "source": [
+    "posakony1977"
+   ],
+   "note": "N_MITO, N_LYSO, N_PEROX; mitokondri sayısı alan payı hedefe yaklaşsın diye"
+  },
+  {
+   "name": "ara filamentler: çekirdekten kabuğa uzanan, çekirdeği saran",
+   "constant": null,
+   "value": [
+    13,
+    6
+   ],
+   "unit": "",
+   "kind": "seçim",
+   "source": [
+    "lowery2015"
+   ],
+   "note": "IF_RAYS, IF_CAGE; ağ hücre zarından çekirdeğe uzanır ve çekirdeğin çevresinde kafes kurar; sayı ve yol şematik"
+  },
+  {
+   "name": "salgı yolundaki taşıyıcıların karbona uzaklığı",
+   "constant": "SECRETION_NM",
+   "value": [
+    4150.0,
+    4800.0,
+    5500.0
+   ],
+   "unit": "nm",
+   "kind": "seçim",
+   "source": [],
+   "note": "sonuncusu hücre zarıyla kaynaşır"
+  },
+  {
+   "name": "R4'ten süren mitokondrinin kapanışı (sınırdaki yarı eninin katı)",
+   "constant": "MITO4_CLOSE",
+   "value": 0.8,
+   "unit": "",
+   "kind": "seçim",
+   "source": [],
+   "note": "R4'te ucu görülen mitokondri kısa bir mitokondridir: öbür ucu dikiş kuşağında kapanır"
+  }
+ ],
+ "sources": {
+  "cremer2010": {
+   "authors": "Cremer; Cremer",
+   "year": 2010,
+   "issue_year": null,
+   "title": "Chromosome Territories",
+   "journal": "Cold Spring Harbor Perspectives in Biology",
+   "volume": "2",
+   "page": "a003889-a003889",
+   "doi": "10.1101/cshperspect.a003889",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. PMC2829961, ilk 100 000 karakter. Alan boyu verilmiyor; alanların biçimi çok çeşitli; alanlar arası bölmede benekler ve çekirdek cisimleri; perikromatin bölge 200 nm'den ince; ~1 Mb'lik kromatin alanları; lenfositte gen yoğunluğuna, fibroblastta boya göre içten dışa dizilim."
+  },
+  "bolzer2005": {
+   "authors": "Bolzer; Kreth; Solovei et al.",
+   "year": 2005,
+   "issue_year": null,
+   "title": "Three-Dimensional Maps of All Chromosomes in Human Male Fibroblast Nuclei and Prometaphase Rosettes",
+   "journal": "PLoS Biology",
+   "volume": "3",
+   "page": "e157",
+   "doi": "10.1371/journal.pbio.0030157",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. PMC1084335. Fibroblast çekirdeğinin yarı eksenleri 10 × 5 × 2.5 µm; modelde 46 kromozom küresi çekirdek hacminin %22'si; küçük kromozomlar merkezde; gen yoğunluğu az kromatin zarın altında; çekirdekçik düzenleyici bölge taşıyan alanlar çekirdekçiklerin çevresinde."
+  },
+  "spector2011": {
+   "authors": "Spector; Lamond",
+   "year": 2010,
+   "issue_year": 2011,
+   "title": "Nuclear Speckles",
+   "journal": "Cold Spring Harbor Perspectives in Biology",
+   "volume": "3",
+   "page": "a000646-a000646",
+   "doi": "10.1101/cshperspect.a000646",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. Benekler 20–25 nm taneciklerden kurulu, boyları 1 µm ile birkaç µm arası, çekirdekte 20–50 tane; DNA'sı az bölgelerde, etkin genlerin yakınında."
+  },
+  "sirri2008": {
+   "authors": "Sirri; Urcuqui-Inchima; Roussel et al.",
+   "year": 2007,
+   "issue_year": 2008,
+   "title": "Nucleolus: the fascinating nuclear body",
+   "journal": "Histochemistry and Cell Biology",
+   "volume": "129",
+   "page": "13-31",
+   "doi": "10.1007/s00418-007-0359-6",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. PMC2137947 (R4'te ve 30 Aralık 2026'da yeniden). Yoğun lifli bileşen lifli merkezleri sarar, ikisi tanecikli bileşene gömülüdür; tanecikler 15–20 nm; etkin hücrede çok sayıda küçük lifli merkez; çekirdekçiği yoğun kromatin çevreler. Lifli merkezin boyu verilmiyor."
+  },
+  "shibata2010": {
+   "authors": "Shibata; Shemesh; Prinz et al.",
+   "year": 2010,
+   "issue_year": null,
+   "title": "Mechanisms Determining the Morphology of the Peripheral ER",
+   "journal": "Cell",
+   "volume": "143",
+   "page": "774-788",
+   "doi": "10.1016/j.cell.2010.11.007",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "Tam metin, getirme aracının metin özetiyle (R4'te ve 30 Aralık 2026'da yeniden). Kese lümeni memelide ~50 nm; keseler çoğunlukla çekirdeğin yanında, borular çevrede. Boru çapı ve ağ gözü açıklığı verilmiyor."
+  },
+  "posakony1977": {
+   "authors": "Posakony; England; Attardi",
+   "year": 1977,
+   "issue_year": null,
+   "title": "Mitochondrial growth and division during the cell cycle in HeLa cells",
+   "journal": "The Journal of Cell Biology",
+   "volume": "74",
+   "page": "468-491",
+   "doi": "10.1083/jcb.74.2.468",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "Tam metni okundu (PubMed Central; Tablo II taranmış metinden). HeLa F-315, EM kesitlerinin ölçümü: sitoplazma hücrenin %68.0–74.9'u; mitokondriler sitoplazma hacminin %9.4–11.0'ı; ortalama mitokondri hacmi 0.27–0.31 µm³; hesaptaki ortalama biçim eksen oranları 5 : 1.38 : 1 olan elipsoit."
+  },
+  "moran2010": {
+   "authors": "Moran; Phillips; Milo",
+   "year": 2010,
+   "issue_year": null,
+   "title": "SnapShot: Key Numbers in Biology",
+   "journal": "Cell",
+   "volume": "141",
+   "page": "1262-1262.e1",
+   "doi": "10.1016/j.cell.2010.06.019",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "Tek sayfalık SnapShot; ilgili satırlar sayfanın iki kopyasından okundu: memeli hücresi 100–10 000 µm³; HeLa 500–5000 µm³; çekirdek hacmi ≈ hücre hacminin %10'u."
+  },
+  "klumperman2011": {
+   "authors": "Klumperman",
+   "year": 2011,
+   "issue_year": null,
+   "title": "Architecture of the Mammalian Golgi",
+   "journal": "Cold Spring Harbor Perspectives in Biology",
+   "volume": "3",
+   "page": "a005181-a005181",
+   "doi": "10.1101/cshperspect.a005181",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. Golgi kesesinin çapı 0.7–1.1 µm; yığında 4–11 kese; kesenin ortası 10–20 nm; taşıma kesecikleri 60–100 nm; şerit çekirdeğin yanında, mikrotübül düzenleme merkezinin çevresinde, yığınlar borucuklarla bağlı."
+  },
+  "huotari2011": {
+   "authors": "Huotari; Helenius",
+   "year": 2011,
+   "issue_year": null,
+   "title": "Endosome maturation",
+   "journal": "The EMBO Journal",
+   "volume": "30",
+   "page": "3481-3500",
+   "doi": "10.1038/emboj.2011.286",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. Geç endozom 250–1000 nm, içinde 50–100 nm kesecikler; erken endozomlar çevrede (boy verilmiyor); olgunlaşırken mikrotübüller üzerinde çekirdeğin yanına taşınır."
+  },
+  "dearaujo2019": {
+   "authors": "de Araujo; Liebscher; Hess et al.",
+   "year": 2019,
+   "issue_year": 2020,
+   "title": "Lysosomal size matters",
+   "journal": "Traffic",
+   "volume": "21",
+   "page": "60-75",
+   "doi": "10.1111/tra.12714",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. Derleme; lizozom çapı HeLa'da 339 nm, HT1080'de 410 nm (ölçüler Yordanov vd. 2019'dan, dondurulmuş hücrelerin EM'si; o makale okunmadı)."
+  },
+  "smith2013": {
+   "authors": "Smith; Aitchison",
+   "year": 2013,
+   "issue_year": null,
+   "title": "Peroxisomes take shape",
+   "journal": "Nature Reviews Molecular Cell Biology",
+   "volume": "14",
+   "page": "803-817",
+   "doi": "10.1038/nrm3700",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. Peroksizom 0.1–1 µm; ER'den ve bölünerek oluşur, mikrotübüller üzerinde dağılır."
+  },
+  "alvares1992": {
+   "authors": "Alvares; Widrow; Abu-Jawdeh et al.",
+   "year": 1992,
+   "issue_year": null,
+   "title": "Rat urate oxidase produced by recombinant baculovirus expression: formation of peroxisome crystalloid core-like structures.",
+   "journal": "Proceedings of the National Academy of Sciences",
+   "volume": "89",
+   "page": "4908-4912",
+   "doi": "10.1073/pnas.89.11.4908",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "Yalnız özet okundu (tam metni okunmadı): ürat oksidaz insanda ve insansı primatlarda yok; sıçanda karaciğer peroksizomlarının kristal çekirdeğini oluşturur."
+  },
+  "winey2014": {
+   "authors": "Winey; O'Toole",
+   "year": 2014,
+   "issue_year": null,
+   "title": "Centriole structure",
+   "journal": "Philosophical Transactions of the Royal Society B: Biological Sciences",
+   "volume": "369",
+   "page": "20130457",
+   "doi": "10.1098/rstb.2013.0457",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "Yalnız özet okundu (tam metne erişilemedi: PubMed Central bağlayıcısı metin vermedi, yayıncı ve Europe PMC sayfaları açılmadı): omurgalı sentriyolü ≈250 nm × ≈500 nm, dokuz üçlü mikrotübül."
+  },
+  "mennella2014": {
+   "authors": "Mennella; Agard; Huang et al.",
+   "year": 2014,
+   "issue_year": null,
+   "title": "Amorphous no more: subdiffraction view of the pericentriolar material architecture",
+   "journal": "Trends in Cell Biology",
+   "volume": "24",
+   "page": "188-197",
+   "doi": "10.1016/j.tcb.2013.10.001",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. PMC3991556. İnterfazda perisentrin lifleri sentriyol duvarından 300 nm'den öteye uzanır, uçları sentriyol merkezinden 500 nm'den uzak; derlemede sentriyol ~200 nm × 200–400 nm."
+  },
+  "clark2013": {
+   "authors": "Clark; Dierkes; Paluch",
+   "year": 2013,
+   "issue_year": null,
+   "title": "Monitoring Actin Cortex Thickness in Live Cells",
+   "journal": "Biophysical Journal",
+   "volume": "105",
+   "page": "570-580",
+   "doi": "10.1016/j.bpj.2013.05.057",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. PMC3736691. Aktin kabuğunun kalınlığı 186 ± 66 nm (n = 42, bölünen HeLa)."
+  },
+  "chugh2017": {
+   "authors": "Chugh; Clark; Smith et al.",
+   "year": 2017,
+   "issue_year": null,
+   "title": "Actin cortex architecture regulates cell surface tension",
+   "journal": "Nature Cell Biology",
+   "volume": "19",
+   "page": "689-697",
+   "doi": "10.1038/ncb3525",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. PMC5536221. Kabuk bölünmede interfazdakinden incedir; metinde mutlak değer okunmadı."
+  },
+  "eibauer2024": {
+   "authors": "Eibauer; Weber; Kronenberg-Tenga et al.",
+   "year": 2024,
+   "issue_year": null,
+   "title": "Vimentin filaments integrate low-complexity domains in a complex helical structure",
+   "journal": "Nature Structural & Molecular Biology",
+   "volume": "31",
+   "page": "939-949",
+   "doi": "10.1038/s41594-024-01261-2",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. PMC11189308. Hücre içinde vimentin lifi ~11 nm (kriyo-FIB ve kriyo-ET, fare embriyo fibroblastı); beş protofibril, kesitte 40 zincir; ağ bütün hücreye yayılır, çekirdeğin çevresinde kafes kurar."
+  },
+  "lowery2015": {
+   "authors": "Lowery; Kuczmarski; Herrmann et al.",
+   "year": 2015,
+   "issue_year": null,
+   "title": "Intermediate Filaments Play a Pivotal Role in Regulating Cell Architecture and Function",
+   "journal": "Journal of Biological Chemistry",
+   "volume": "290",
+   "page": "17145-17153",
+   "doi": "10.1074/jbc.R115.640359",
+   "doi_resolves": true,
+   "retracted": false,
+   "how_read": "PubMed Central tam metni, getirme aracının metin özetiyle okundu (makalenin kendi metni değil): kesin bir sayı yeniden kullanılacaksa makaleden bakılmalı. PMC4498054. Ara filamentler ~10 nm; vimentin ağı hücre zarından çekirdeğe uzanır, çekirdeğin çevresinde yoğunlaşır, mikrotübüller boyunca taşınır, mitokondrileri konumlar, Golgi'ye bağlıdır; fibroblastlara özgü."
+  },
+  "bionumbers": {
+   "title": "BioNumbers kayıtları (HeLa hücre hacmi): BNID 103725 (2425 µm³; 1198–4290), 105879 (3700 ± 1500), 109386 (2600), 103719 (4400–5000)",
+   "how_read": "kayıt sayfalarından okundu; arkalarındaki makaleler okunmadı"
+  },
+  "r4": {
+   "title": "owl_r4_sources.json ve owl_r4_parts.json (R4'te sabitlenen ölçüler)",
+   "how_read": "çekirdeğin yarıçapı, zarlar, por, lamina, kromatin alanı, çekirdekçik, ER lümeni, ribozom, mikrotübül, mitokondri eni, kristalar, klatrin kafesi: R4'teki değerler aynen sürer (owl_r5.py bunları owl_r4'ten alır)"
+  }
+ },
+ "schematic": [
+  "kromozom alanlarının merkezleri (rastgele, 1.9 µm aralıklı) ve sınırlarının dalgası; kromatin tanelerinin dizilimi",
+  "beneklerin ve lifli merkezlerin yeri",
+  "organellerin yeri ve adedi; mitokondrilerin kıvrımı; kristaların çizimi",
+  "ER keselerinin yeri ve boyu; boru ağının düğümleri (rastgele noktaların Voronoi kenarları)",
+  "sentrozomdan çıkan mikrotübüllerin yönleri; kesiti çaprazlayan mikrotübüller; ara filamentlerin yolu ve sayısı",
+  "salgı ve içe alım yollarının birer mikrotübül üstüne dizilmesi (ok yerine)",
+  "Golgi'de keseler arası açıklık ve kesenin çanaklığı",
+  "parmaksı çıkıntılar; kaplı çukur; zarla kaynaşan taşıyıcı ve dışarı dağılan yük",
+  "hücrenin küre ve çekirdekle eşmerkezli sayılması"
+ ],
+ "not_drawn": [
+  "lipit damlası, otofagozom, Cajal ve PML cisimleri, silyum",
+  "komşu hücreler, hücreler arası bağlantılar, hücre dışı matris lifleri: R6'nın konusu",
+  "insan peroksizomunda kristal çekirdek: insanda ürat oksidaz yok (Alvares vd. 1992, özet)",
+  "X biçimli kromozom: yalnız bölünmede, çekirdek zarı yokken görülür",
+  "kaveol, glikojen, düz ER'nin ayrı bölgeleri"
+ ]
+}

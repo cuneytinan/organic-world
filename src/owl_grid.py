@@ -47,6 +47,8 @@ VALUE_GAP, NAME_GAP = 13.0, 33.0
 DOMAIN_DEG = 174.0             # alan etiketlerinin ortalandığı açı (sönük taraf; halka adlarının altı)
 DOMAIN_GAP = 11.0              # alan etiketinin taban çizgisi, halkanın iç sınırından bu kadar dışarıda
 NAME_OPACITY = 0.80            # halka adları: INK, hafif geri çekilmiş
+NAME_STYLE = {}                # halka adının boyu bazı halkalarda farklıdır: {halka: (punto, harf aralığı, sınırdan içeri px)}.
+                               # owl_build.setup() doldurur: merkez DNA'nın karbonu iken R0'ın adı küçülür (sol kola yer açar)
 
 HALO = "#050912"
 BOUND_W, BOUND_OP = 1.4, 0.30      # R1 ve sonrası: halka sınırı çizgisinin kalınlığı ve opaklığı
@@ -126,15 +128,16 @@ def _layout():
     # omurga etiketleri
     for ring in oc.RINGS:
         b = oc.boundary(ring.k)
-        r_out, r_in = b + VALUE_GAP, b - NAME_GAP
+        f_name, sp_name, gap_name = NAME_STYLE.get(ring.k, (F_LABEL, 5.5, NAME_GAP))
+        r_out, r_in = b + VALUE_GAP, b - gap_name
         da_out = math.degrees(math.asin(LABEL_X / r_out))
         da_in = math.degrees(math.asin(LABEL_X / r_in))
         T.arc(f"val{ring.k}", ring.scale, r_out, oc.SPINE_DEG + da_out, "start", F_VALUE,
               ring.accent, mono=True, spacing=1)
         T.arc(f"idx{ring.k}", f"R{ring.k}", r_out, oc.SPINE_DEG - da_out, "end", F_LABEL,
               oc.INK_DIM, mono=True)
-        T.arc(f"name{ring.k}", ring.name, r_in, oc.SPINE_DEG - da_in, "end", F_LABEL,
-              oc.INK, weight=500, spacing=5.5, opacity=NAME_OPACITY)
+        T.arc(f"name{ring.k}", ring.name, r_in, oc.SPINE_DEG - da_in, "end", f_name,
+              oc.INK, weight=500, spacing=sp_name, opacity=NAME_OPACITY)
     # başlık (EKG'nin dışında) ve alt başlık (içinde)
     T.arc("title", TITLE, TITLE_R + CAP * F_TITLE / 2, 90.0, "middle", F_TITLE, oc.INK,
           weight=600, spacing=19, inward=True)

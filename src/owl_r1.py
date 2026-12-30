@@ -11,7 +11,8 @@ Ne çizilir (genel bir ökaryot hücresi; belli bir dokuya özgü molekül yok)
              üre, metantiyol, sülfat, fosfat, metil fosfat). Her birinin formülü merkez çemberinin hemen dışında durur.
   dış kat    yapı taşları (0.5–2 nm): peptit bağı (Gly–Gly; omurga ışınının üstünde), lizin (baz), glutamat (asit),
              sistein, glukoz, yağ asidi (palmitat), adenin → nükleotit (dAMP) → ATP, C vitamini, B3 vitamini.
-             Glukoz, merkezdeki karbonun süren yapısının (owl_r0b) baktığı yerde durur.
+             Merkezdeki karbonun süren yapısının baktığı yerde, o yapının benzeri durur: merkez DNA iken (owl_r0c)
+             sağ kolun (şeker ve adenin) önünde adenin; merkez glukoz iken (owl_r0b) glukoz.
   orta plan  aynı moleküllerin küçük ve sönük tekrarları, su molekülleri, serbest Ca²⁺
              (camgöbeği: poster boyunca sürecek sinyal ipliğinin başı)
   arka plan  su ve iyonlar (K⁺, Na⁺, Cl⁻, Mg²⁺, Ca²⁺) — hücre boş değildir
@@ -64,7 +65,6 @@ import random
 import owl_core as oc
 import owl_grid as grid
 import owl_carbon_reference as ref
-import owl_r0b as r0b
 import owl_style as ostyle
 
 K_RING = 1
@@ -79,6 +79,8 @@ A0 = 0.529177                       # Bohr yarıçapı, Å
 # omurgasından kalmaydı). Saat yönünde: peptit bağı (omurga ışını) ve iki amino asit (baz, asit) · glukoz · iki vitamin ·
 # adenin → nükleotit → ATP · kükürtlü amino asit · yağ asidi (halka adının altında). Glukoz, merkezdeki karbonun süren
 # yapısının (owl_r0b) gittiği yönde durur: ortadaki karbon böyle bir glukozun bir atomudur.
+# 30 Aralık 2026: merkez DNA'nın karbonu olunca (owl_r0.CENTER = "DNA") glukoz ile adenin yer değiştirir (MAIN_SWAP):
+# sağ kolun (şeker halkası ve adenin) baktığı yerde adenin durur; glukoz serbest bir molekül olarak adeninin yerine geçer.
 MAIN = [
     ("GLYGLY", "PEPTIDE BOND", 270.0, "main"),
     ("LYS", "LYSINE", 320.0, "main"),
@@ -92,6 +94,7 @@ MAIN = [
     ("CYS", "CYSTEINE", 170.0, "main"),
     ("PALM", "FATTY ACID", 228.0, "main"),
 ]
+MAIN_SWAP = {"DNA": ("GLC", "ADE")}     # merkeze göre yer değiştiren iki yapı taşı (yalnız açıları değişir)
 # Halka adının altındaki sektörde (≈196°–260°) dış kenara yay etiketi sığmaz. Oraya radyal boyu en kısa molekül
 # (yağ asidi) konur; etiketi küçük etiket olarak molekülün yanında durur.
 TAG_ONLY = {"PALM": [("FATTY ACID", 0)]}
@@ -121,6 +124,11 @@ INNER = [
 ]
 R0_CLEAR = 12.0                     # merkezdeki karbonun süren yapısının çevresinde arka plana kapalı pay (px)
 INNER_RUN = (42.0, 209.0)           # açısı None olan iç kat öğeleri bu yaya sırayla, kapladıkları genişlikle orantılı dizilir
+# Merkez DNA'nın karbonu iken DNA ipliği merkezden çıkıp R1'deki nükleotide gider (owl_seam.s0). İç katın sırası
+# değişmez: iplik, formiyat ile CO2'nin arasındaki boşluktan geçer (S0_GATE; iki molekülün tam ortası). Orta ve arka
+# plan ile küçük etiketler bu yolu açık bırakır.
+INNER_RUN_OF = {}                   # merkeze göre iç kat sırasının yayları: {merkez: ((baş, son, öğe sayısı), …)}; boş = INNER_RUN
+S0_GATE = (102.85, 3.3)             # kapının ortası ve genişliği (°): formiyatın ve CO2'nin atomları arasında kalan açıklık
 S_IN_MAX = 16.5                     # iç katta Å başına en çok piksel: iki atomlu O2 boy kuralıyla şişmesin
 R_SPLIT = 0.41                      # iç ve dış katı ayıran yarıçap: r_in + R_SPLIT × bant
 SIZE = (30.0, 105.0)                # çizim boyu (px): 0.1 nm → 30, 1 nm → 105, arada logaritmik (iki kat aynı kuralda)
@@ -542,10 +550,27 @@ def molecules():
     return _MOLS["molecules"]
 
 
+def center_key():
+    """Merkezdeki karbonun molekülü: "DNA" ya da "GLC" (owl_r0.CENTER; komşular kapalıysa GLC'deki yerleşim)."""
+    import owl_r0 as r0
+    return r0.CENTER if r0.BONDS else "GLC"
+
+
+def center():
+    """Merkezdeki karbonun komşularını çizen modül (owl_r0c ya da owl_r0b)."""
+    import owl_r0 as r0
+    return r0.bonded()
+
+
 def main_rows():
     """Dış katın satırları; geometrisi henüz üretilmemiş molekül atlanır (missing() onları sayar)."""
     m = molecules()
-    return [r for r in MAIN if r[0] in m]
+    rows = list(MAIN)
+    if center_key() in MAIN_SWAP:                              # iki yapı taşı açılarını değiş tokuş eder. Listedeki sıraları
+        a, b = MAIN_SWAP[center_key()]                         # değişmez: çizim sırası (ve öteki moleküllerin noktaları) aynı kalır
+        ia, ib = next(i for i, r in enumerate(rows) if r[0] == a), next(i for i, r in enumerate(rows) if r[0] == b)
+        rows[ia], rows[ib] = (rows[ia][0], rows[ia][1], rows[ib][2], rows[ia][3]), (rows[ib][0], rows[ib][1], rows[ia][2], rows[ib][3])
+    return [r for r in rows if r[0] in m]
 
 
 _ROWS = {}
@@ -558,13 +583,18 @@ def _tag_len(parts):
 def inner_rows():
     """İç katın satırları: (anahtar, açı, formül). Açısı verilmemiş olanlar INNER_RUN yayına sırayla dizilir;
     her biri molekülünün ve formül etiketinin kapladığı genişlik kadar yer alır, aradaki boşluklar eşittir."""
-    if "inner" in _ROWS:
-        return _ROWS["inner"]
+    ck = center_key()
+    if ("inner", ck) in _ROWS:
+        return _ROWS[("inner", ck)]
     m = molecules()
+    arcs = INNER_RUN_OF.get(ck) or ((INNER_RUN[0], INNER_RUN[1], None),)
     rows = [r for r in INNER if r[0] in m]
-    run = [r for r in rows if r[1] is None]
+    todo = [r for r in rows if r[1] is None]
     ang = {}
-    if run:
+    for a_lo, a_hi, count in arcs:                             # her yay kendi öğelerini sırayla alır
+        run, todo = (todo, []) if count is None else (todo[:count], todo[count:])
+        if not run:
+            continue
         lo, hi = band_limits("in")
         r_mol = 0.5 * (lo + hi)
         r_tag = oc.inner(K_RING) + LANE_IN + 0.5 * grid.CAP * F_TAG
@@ -574,19 +604,19 @@ def inner_rows():
             s = main_scale(mol, "in", "in")
             xs = [a["p"][0] for a in mol["atoms"]]
             half.append(max(0.5 * ((max(xs) - min(xs)) + 2.0 * R_ATOM) * s / r_mol, 0.5 * (_tag_len(parts) + 6.0) / r_tag))
-        span = math.radians(INNER_RUN[1] - INNER_RUN[0])
+        span = math.radians(a_hi - a_lo)
         g_min = INNER_GAP / r_mol
         total = 2.0 * sum(half)
         gap = (span - total) / max(1, len(run) - 1)
         if gap < g_min:                                        # sığmıyorsa hepsi aynı oranda daralır
             q = (span - (len(run) - 1) * g_min) / total
             half, gap = [h * q for h in half], g_min
-        t = math.radians(INNER_RUN[0])
+        t = math.radians(a_lo)
         for (key, _a, _p), h in zip(run, half):
             ang[key] = math.degrees(t + h)
             t += 2.0 * h + gap
-    _ROWS["inner"] = [(key, ang.get(key, a), parts) for key, a, parts in rows]
-    return _ROWS["inner"]
+    _ROWS[("inner", ck)] = [(key, ang.get(key, a), parts) for key, a, parts in rows]
+    return _ROWS[("inner", ck)]
 
 
 def missing():
@@ -886,14 +916,24 @@ def layout():
             if abs(a.get("q", 0.0)) >= 0.45:
                 sites.append((X, Y, a["q"]))
 
-    # --- merkezdeki karbonun komşuları (owl_r0b): çemberin dışına taşan atomlar bu halkada yer kaplar
+    # --- merkezdeki karbonun komşuları (owl_r0b ya da owl_r0c): çemberin dışına taşan atomlar bu halkada yer kaplar
     obst = _Hash(24.0)
-    for (X, Y, rad, _el, u) in r0b.footprint():
+    for (X, Y, rad, _el, u) in center().footprint():
         if math.hypot(X - oc.CX, Y - oc.CY) + rad > r_in - 2.0:
             if u < 0.80:                                       # belirgin atomlar: iç kattaki moleküller de uzak durur
                 obst.add(X, Y, rad, "R0")
             atoms.add(X, Y, rad, "R0")                         # silikleşen uç: orta ve arka plan üstüne gelmez,
             moat.add(X, Y, rad + R0_CLEAR, "R0")               # atomların arası da boş kalır (yapı tek parça okunsun)
+
+    if center_key() == "DNA":                                  # DNA ipliğinin izi (owl_seam.s0) çemberden çıkıp bu açıda iç katı
+        lo_g, hi_g = band_limits("in")                         # geçer: arka plan ve pus bütün yolu, orta plan iç kattaki
+        rr = r_in                                              # parçasını açık bırakır (formül sırasında iz, iki formülün
+        while rr <= hi_g + 6.0:                                # arasından geçer: etiketlerin yeri değişmez)
+            X, Y = oc.pol(rr, S0_GATE[0])
+            moat.add(X, Y, 5.5, "S0")
+            if lo_g + 7.0 <= rr <= hi_g:
+                atoms.add(X, Y, 3.5, "S0")
+            rr += 5.0
 
     # --- ön plan: dış katta etiketli yapı taşları, iç katta en küçük moleküller; sabit açılarda
     fits, main_f, main_gap, fits_in, in_f, in_gap = _fit_mains(mols, zones, obst)
@@ -1124,6 +1164,12 @@ def _orthonormal(M):
     b = tuple(c / n for c in b)
     c = (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
     return (a, b, c)
+
+
+def reset():
+    """Yerleşimi unut (merkez değişince yeniden kurulur)."""
+    _LAYOUT.clear()
+    _ROWS.clear()
 
 
 def label_zones():

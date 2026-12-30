@@ -171,6 +171,8 @@ LABELS = [
     ("MT", ("MICROTUBULE",), 153.0, R_OUT - 10.0, True),
     ("CCV", ("COATED VESICLE", "VESICLE"), 99.0, R_OUT - 10.0, True),
 ]
+LABELS_RNA5 = {"MT": 27.5}          # R5 çizilirken (owl_seam.RNA5) RNA ipliği 153°–168° arasından geçer: "MICROTUBULE" yazısı aynı
+                                    # mikrotübülün sağ koluna taşınır (yazı ipliğin üstüne konmaz; içerik yazıya göre dizilmez)
 
 
 # ------------------------------------------------------------------ ölçek
@@ -334,6 +336,38 @@ def level_of(M, s_a, dot_px):
     return next((k for k, L in enumerate(lod) if L["d"] * s_a >= dot_px), len(lod) - 1)
 
 
+# ------------------------------------------------------------------ R5'e devir
+# R5 çizilmediği sürece R4, dış sınırın ötesinde BLEED_OUT boyunca sönerek biter (HAND = None: çıktı eskisiyle bayt bayt
+# aynıdır). R5 çizilirken (owl_build, B hâli) HAND = owl_r5.hand olur: R4'ün her noktası ve ışığı, sınırın hemen ötesinde
+# bu çarpanla söner ve aynı yapıları orada R5 sürdürür (dikiş kuşağı: owl_r5.py). Yerleşim ve rastgele dizi değişmez:
+# çarpan yalnız çizim anında uygulanır, bandın içi aynı kalır.
+HAND = None
+
+
+class _HandStipple(oc.Stipple):
+    """Nokta katmanı; devir kuşağındaki noktaların opaklığı devir çarpanıyla çarpılır (HAND tanımlıyken). Bandın içindeki
+    noktalar (çarpan 1) aynen eklenir; kuşaktaki bir noktanın eski kovası sıradaki yerini korur, böylece bandın içinde
+    üst üste gelen noktaların sırası da değişmez (içerisi piksel piksel aynı kalır)."""
+
+    def add(self, x, y, r, fill, op=1.0):
+        h = HAND(x, y)
+        if h >= 1.0:
+            oc.Stipple.add(self, x, y, r, fill, op)
+            return
+        rq = max(self.r_step, round(r / self.r_step) * self.r_step)
+        oq = min(1.0, round(round(op / self.op_step) * self.op_step, 4))
+        self._b.setdefault((fill, oq, rq) if self.by_radius else (fill, oq), [])
+        if op * h >= 0.03:
+            oc.Stipple.add(self, x, y, r, fill, op * h)
+
+
+def _canvas():
+    cv = r2.Canvas()
+    if HAND is not None:
+        cv.st = _HandStipple(r_step=0.1, op_step=0.05, by_radius=True)
+    return cv
+
+
 # ------------------------------------------------------------------ gradyanlar
 _GLOWS = set()
 
@@ -349,6 +383,8 @@ def glow(cv, x, y, rad, base, op, strong=False):
         if inner < 2.0:
             return
         rad = inner / 0.45
+    if HAND is not None:
+        op *= HAND(x, y)
     if op > 0.004 and rad > 0.3:
         cv.glow.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rad:.1f}" fill="url(#{_glow_fill(base, strong)})" opacity="{op:.3f}"/>')
         cv.n_blob += 1
@@ -911,6 +947,9 @@ def layout():
 
     # --- yazılar
     Tx, plan, forced, zones = grid.Texts(), [], [], list(gz)
+    if seam.RNA5:                                             # R5 çizilirken RNA ipliği dış sınırı aşar (owl_seam.RNA5_TURN): yazı ipliğin üstüne konmaz
+        zones.append({"key": "rna5", "r": (min(q[1] for q in seam.RNA5_TURN) - 8.0, R_OUT + 8.0),
+                      "a": (min(q[0] for q in seam.RNA5_TURN) - 1.0, max(q[0] for q in seam.RNA5_TURN) + 1.0), "text": ""})
     cap = grid.CAP * F_ITEM
 
     def blocked(band, lo, hi):
@@ -918,6 +957,8 @@ def layout():
                    for z in zones)
 
     for (key, texts, a, r_base, inward) in LABELS:
+        if seam.RNA5 and key in LABELS_RNA5:                  # ipliğin R5'e uzandığı hâlde bu yazının yeri değişir
+            a = LABELS_RNA5[key]
         band = (r_base - cap, r_base) if inward else (r_base, r_base + cap)
         done = False
         for text in texts:
@@ -979,7 +1020,7 @@ def _build():
                          tone=0.5 + 0.5 * b["f"], dot_px=2.3, lit=lit, rot=b.get("rot"), lift=0.5, kdot=1.45, q=Q["ribo"], vis=b["f"])
 
     # ================================================================ arka plan: pus ve odak dışı lekeler
-    cv = r2.Canvas()
+    cv = _canvas()
     n, guard = 0, 0
     lo_r, hi_r = R_IN - BLEED_IN, R_OUT + BLEED_OUT
     oc.Stipple.count(K_RING, "start")
@@ -1033,7 +1074,7 @@ def _build():
     emit("R4-haze", cv)
 
     # ================================================================ çekirdek: kromatin
-    cv = r2.Canvas()
+    cv = _canvas()
     pts = []
     r = R_IN - BLEED_IN
     while r < R_OUT + BLEED_OUT:
@@ -1132,7 +1173,7 @@ def _build():
     emit("R4-chromatin", cv)
 
     # ================================================================ çekirdek: boşluklardaki tanecikler ve makineler
-    cv = r2.Canvas()
+    cv = _canvas()
     n, rnp_pts = 0, []
     r = R_IN - 4.0
     while r < R_OUT + BLEED_OUT:
@@ -1168,7 +1209,7 @@ def _build():
     emit("R4-interchromatin", cv)
 
     # ================================================================ çekirdekçiğin kenarı (tanecikli bileşen)
-    cv = r2.Canvas()
+    cv = _canvas()
     n, no_pts = 0, []
     r = rad_px(NO_CENTRE_NM - NO_RADIUS_NM) - 2.0
     while r < R_OUT + BLEED_OUT:
@@ -1197,7 +1238,7 @@ def _build():
     emit("R4-nucleolus", cv)
 
     # ================================================================ sitoplazma: lifler (organellerin arkasından geçer)
-    cv = r2.Canvas()
+    cv = _canvas()
     MTm, ACm = PT["MT"]["measured"], PT["ACTF"]["measured"]
     n_mt, mt_pts, act_pts = 0, [], []
     for (p_nm, psi0) in MT_LINES:
@@ -1270,7 +1311,7 @@ def _build():
     emit("R4-filaments", cv)
 
     # ================================================================ sitoplazma: ER
-    cv = r2.Canvas()
+    cv = _canvas()
     n_er, n_erib, n_ca = 0, 0, 0
     er_rib = []
 
@@ -1361,7 +1402,7 @@ def _build():
     emit("R4-ER", cv)
 
     # ================================================================ sitoplazma: mitokondri ucu
-    cv = r2.Canvas()
+    cv = _canvas()
     n_m, n_atps, atps_pts = 0, 0, []
 
     def shell(inset_nm):
@@ -1438,7 +1479,7 @@ def _build():
     emit("R4-mitochondrion", cv)
 
     # ================================================================ sitoplazma: kaplı kesecik, ribozomlar, şaperonin
-    cv = r2.Canvas()
+    cv = _canvas()
     c = L["ccv"]
     n_ccv = draw_part(cv, "CCV", c["x"], c["y"], r1.UP[0], r1.UP[1], 0.1 * c["s"], rng, dot_px=1.35, lit=0.30,
                       rot=r1._matmul(r3.rot_x(18.0), r3.rot_y(24.0)), lift=0.45, kdot=1.2, q=Q["part"])
@@ -1462,7 +1503,7 @@ def _build():
     emit("R4-cytosol", cv)
 
     # ================================================================ zar: lamina, iki zar, lümen
-    cv = r2.Canvas()
+    cv = _canvas()
     n_lam, lam_pts = 0, []
     sig = 4.0
     while sig < E["length"] - 4.0:                            # lamin lifleri: iç zarın altında, zar boyunca, çapraz örgü
@@ -1532,7 +1573,7 @@ def _build():
     emit("R4-envelope", cv)
 
     # ================================================================ porlar ve dış zardaki ribozomlar
-    cv = r2.Canvas()
+    cv = _canvas()
     n_npc, n_fib = 0, 0
     NPm = PT["NPC"]["measured"]
     for p in P:
