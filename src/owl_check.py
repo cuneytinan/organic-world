@@ -937,6 +937,14 @@ def report_r3(p=print):
     p(f"R3 LİF          {FB['n_nuc']} nükleozom + 1 RNA polimeraz II · yol {FB['length']:.0f} px = {FB['length'] / FB['s'] / 10:.0f} nm gerçek çevre · "
       f"ölçek {FB['s']:.2f} px/Å · disk {FB['disc_px']:.0f} px (bandın %{100 * FB['disc_px'] / oc.width(3):.0f}'i)")
     p(f"  DNA: toplam {FB['bp_total']} baz çifti, iki zincirde {FB['n_p'][0]} + {FB['n_p'][1]} fosfat: kapalı halka: {'evet' if closed else 'HAYIR'}")
+    HR = FB.get("hero")
+    if HR:                                                  # öne çıkan nükleozom: bandın içinde, komşu öğelere değmeden, ayrıntısı çizilmiş
+        hero_ok = HR["inner"] >= 4.0 and HR["outer"] >= 4.0 and HR["clear"] >= 4.0 and HR["dots"] > 800
+        ok &= hero_ok
+        p(f"  öne çıkan nükleozom: {HR['deg']:.0f}°'de, öbürlerinin {HR['scale']:.2f} katı ({HR['px_per_A']:.2f} px/Å; disk {HR['disc_px']:.0f} px), iki komşusu {HR['near_scale']:.2f} katı · "
+          f"{HR['residues']} amino asit (sekiz histon: " + ", ".join(f"{k} {'+'.join(str(v) for v in n)}" for k, n in HR["types"].items()) + f") ve {HR['bp']} baz çifti · {HR['dots']} nokta · "
+          f"bandın iç sınırına {HR['inner']:.0f} px, dış sınırına {HR['outer']:.0f} px, en yakın öğeye ({HR['clear_key']}) {HR['clear']:.0f} px"
+          + ("" if hero_ok else "   ← HATA"))
     p(f"  bağlayıcı DNA: {min(lb)}–{max(lb)} baz çifti (ortalama {sum(lb) / len(lb):.1f}; hedef ~50) · polimerazın durduğu aralık {FB['link_bp_pol']} baz çifti"
       + ("" if link_ok else "   ← HEDEF DIŞI"))
     p(f"  bağlayıcılarda tur başına {FB['bp_turn'][0]:.2f}–{FB['bp_turn'][1]:.2f} baz çifti (hedef {r3.BP_TURN} ± 1.2: uçlar gerçek fosfatlara bağlanır)"
@@ -1339,22 +1347,47 @@ def report_threads(p=print):
           + ("" if good else "   ← HATA"))
     # S1
     S1, A = seam.s1(), seam.r1_anchor()
-    sc = [u["s"] for u in S1["units"]]
-    s_r1 = A["item"]["s"] if A["item"] else None
-    last = S1["units"][0]
-    tip = (last["x"] + 0.5 * st["S1"].get("d_o3_p_A", 0.0) * last["s"] * last["f"][0], last["y"] + 0.5 * st["S1"].get("d_o3_p_A", 0.0) * last["s"] * last["f"][1])
-    gap_px = math.dist(tip, S1["E"])
-    tr = S1["trail"]
-    end = tr["at"](tr["len"])[:2]
-    d_anchor = math.dist(end, A["P"]) if A["P"] else None
-    pts = [(u["x"], u["y"]) for u in S1["units"]] + [tr["at"](k * 3.0)[:2] for k in range(int(tr["len"] / 3.0) + 1)]
-    good = (all(a < b for a, b in zip(sc, sc[1:])) and sc[0] > LP["s"] and (s_r1 is None or sc[-1] < s_r1) and gap_px < 4.5
-            and (d_anchor is None or d_anchor < 1.0) and in_text(pts) == 0 and st["S1"]["units"] == len(sc))
-    ok &= good
-    p(f"  S1  R1 → R2   {len(sc)} nükleotit, ölçek {sc[-1]:.2f} → {sc[0]:.2f} px/Å (R1'deki nükleotit {s_r1 if s_r1 is None else round(s_r1, 2)}, tur {LP['s']:.2f}) · "
-      f"son fosfat turun ilk fosfatına {gap_px:.1f} px (bir bağ boyu) · R1'e iz {tr['len']:.0f} px, "
-      + (f"ucu nükleotidin fosforuna {d_anchor:.2f} px" if d_anchor is not None else "R1'de nükleotit bulunamadı: iz sınırda sönerek biter")
-      + f" · yazı üstünde {in_text(pts)} nokta" + ("" if good else "   ← HATA"))
+    lad = S1["ladder"]
+    if lad:                                                 # merdiven: çift zincir, atom atom
+        sc = lad["rung_scale"]
+        s_r1 = A["item"]["s"] if A["item"] else None
+        heavy = [xy for a, xy in zip(lad["mol"]["atoms"], lad["xy"]) if a["el"] != "H"]
+        rr = [math.hypot(x - oc.CX, y - oc.CY) for (x, y) in heavy]
+        inner, outer_ = min(rr) - oc.outer(1), oc.outer(2) - max(rr)
+        tr = S1["trail"]
+        end = tr["at"](tr["len"])[:2]
+        d_anchor = math.dist(end, A["P"]) if A["P"] else None
+        d_tip = math.dist(tr["at"](0.0)[:2], lad["tip"])
+        link = [c["len"] for c in lad["links"]]
+        pts = heavy + [tr["at"](k * 3.0)[:2] for k in range(int(tr["len"] / 3.0) + 1)] + [c["at"](k * 3.0)[:2] for c in lad["links"] for k in range(int(c["len"] / 3.0) + 1)]
+        ms = lad["mol"]["measured"]
+        good = (all(a < b for a, b in zip(sc, sc[1:])) and sc[0] > LP["s"] and (s_r1 is None or sc[-1] < s_r1) and inner >= 3.0 and outer_ >= 3.0
+                and (d_anchor is None or d_anchor < 1.0) and d_tip < 0.01 and in_text(pts) == 0 and st["S1"]["units"] == len(sc)
+                and st["S1"]["atoms"] == len(lad["mol"]["atoms"]) and max(link) < 90.0)
+        ok &= good
+        p(f"  S1  R1 → R2   merdiven: {len(sc)} baz çifti ({lad['mol']['sequence']['a']}·{lad['mol']['sequence']['b']}), {len(lad['mol']['atoms'])} atom, "
+          f"ölçek {sc[0]:.2f} → {sc[-1]:.2f} px/Å (R1'deki nükleotit {s_r1 if s_r1 is None else round(s_r1, 2)}, tur {LP['s']:.2f}) · "
+          f"R1 sınırına en yakın atom {inner:.1f} px · tura bağlantılar {link[0]:.0f} ve {link[1]:.0f} px · R1'e iz {tr['len']:.0f} px, "
+          + (f"ucu nükleotidin fosforuna {d_anchor:.2f} px" if d_anchor is not None else "R1'de nükleotit bulunamadı: iz sınırda sönerek biter")
+          + f" · komşu fosforlar {min(ms['P-P_A']):.1f}–{max(ms['P-P_A']):.1f} Å, hidrojen bağları {min(ms['H-bagi_A']):.2f}–{max(ms['H-bagi_A']):.2f} Å"
+          + f" · yazı üstünde {in_text(pts)} nokta" + ("" if good else "   ← HATA"))
+    else:
+        sc = [u["s"] for u in S1["units"]]
+        s_r1 = A["item"]["s"] if A["item"] else None
+        last = S1["units"][0]
+        tip = (last["x"] + 0.5 * st["S1"].get("d_o3_p_A", 0.0) * last["s"] * last["f"][0], last["y"] + 0.5 * st["S1"].get("d_o3_p_A", 0.0) * last["s"] * last["f"][1])
+        gap_px = math.dist(tip, S1["E"])
+        tr = S1["trail"]
+        end = tr["at"](tr["len"])[:2]
+        d_anchor = math.dist(end, A["P"]) if A["P"] else None
+        pts = [(u["x"], u["y"]) for u in S1["units"]] + [tr["at"](k * 3.0)[:2] for k in range(int(tr["len"] / 3.0) + 1)]
+        good = (all(a < b for a, b in zip(sc, sc[1:])) and sc[0] > LP["s"] and (s_r1 is None or sc[-1] < s_r1) and gap_px < 4.5
+                and (d_anchor is None or d_anchor < 1.0) and in_text(pts) == 0 and st["S1"]["units"] == len(sc))
+        ok &= good
+        p(f"  S1  R1 → R2   {len(sc)} nükleotit, ölçek {sc[-1]:.2f} → {sc[0]:.2f} px/Å (R1'deki nükleotit {s_r1 if s_r1 is None else round(s_r1, 2)}, tur {LP['s']:.2f}) · "
+          f"son fosfat turun ilk fosfatına {gap_px:.1f} px (bir bağ boyu) · R1'e iz {tr['len']:.0f} px, "
+          + (f"ucu nükleotidin fosforuna {d_anchor:.2f} px" if d_anchor is not None else "R1'de nükleotit bulunamadı: iz sınırda sönerek biter")
+          + f" · yazı üstünde {in_text(pts)} nokta" + ("" if good else "   ← HATA"))
     # S2
     S2 = seam.s2()
     bp = S2["bp"]
@@ -1594,6 +1627,11 @@ def main(argv=None):
     ap.add_argument("--center", choices=list(r0.CENTERS), default=None,
                     help="merkezdeki karbonun molekülü (varsayılan: owl_r0.CENTER). Öteki merkezde önizlemeler ayrı adla yazılır "
                          "(ör. r1_GLC.png): posterin önizlemelerinin üstüne yazılmaz")
+    ap.add_argument("--dna", choices=list(r2.LAP_LOOKS), default=None,
+                    help="DNA'nın görünüşü (varsayılan: owl_r2.LAP_LOOK). Öteki görünüşte önizlemeler ayrı adla yazılır (ör. r2_ROPE.png)")
+    ap.add_argument("--s1", choices=list(seam.S1_LOOKS), default=None,
+                    help="sarmalın R1'e uzanan ucu (varsayılan: owl_seam.S1_LOOK). Öteki görünüşte önizlemeler ayrı adla yazılır (ör. seam_CHAIN.png)")
+    ap.add_argument("--no-hero", action="store_true", help="R3'te öne çıkan nükleozom olmadan (ilk hâl); önizlemeler ayrı adla yazılır (ör. r3_NOHERO.png)")
     ap.add_argument("--size", type=int, default=2400)
     ap.add_argument("--ascii", action="store_true")
     ap.add_argument("--r0-compare", action="store_true")
@@ -1611,6 +1649,18 @@ def main(argv=None):
         ob.setup(center=args.center)
         if args.center != ob.DEFAULT_CENTER:                # öteki merkezin önizlemeleri ayrı adla yazılır (ör. r1_GLC.png)
             PREVIEW_TAG = f"_{args.center}"
+    if args.dna:
+        ob.setup(dna=args.dna)
+        if args.dna != ob.DEFAULT_DNA:                      # DNA'nın öteki görünüşünün önizlemeleri de ayrı adla yazılır
+            PREVIEW_TAG += f"_{args.dna.upper()}"
+    if args.s1:
+        ob.setup(s1=args.s1)
+        if args.s1 != ob.DEFAULT_S1:                        # sarmalın ucunun öteki görünüşünün önizlemeleri de ayrı adla yazılır
+            PREVIEW_TAG += f"_{args.s1.upper()}"
+    if args.no_hero:
+        ob.setup(hero=False)
+        if ob.DEFAULT_HERO:                                 # öne çıkan nükleozomsuz kurulumun önizlemeleri de ayrı adla yazılır
+            PREVIEW_TAG += "_NOHERO"
     if args.center_compare:                                 # tek iş: iki merkez yan yana (ölçüm yapılmaz)
         rast = rasterizer()
         if rast is None:

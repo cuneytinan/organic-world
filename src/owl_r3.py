@@ -13,6 +13,10 @@ Ne çizilir (R2'deki düzenin devamı)
              Yol R2'deki gibi beş loblu dalgadır; bir yerde (198°) nükleozomsuz bir aralıkta RNA polimeraz II
              durur; ağzından çıkan RNA ipliği küçük bir spliceosomun içinden geçer ve yazıların arasındaki kapıdan
              R4'e çıkar (orada pora gider; owl_seam.py, owl_threads.py).
+  öne çıkan  lifin bir nükleozomu (HERO_DEG açısındaki) izleyiciye yakın çizilir (HERO; 31 Aralık 2026): öbürlerinin
+             HERO_SCALE katı, iki komşusu HERO_NEAR katı; bağlayıcı DNA aralarında akıcı kalınlaşır. Ayrıntısı
+             owl_r3_hero.json'dan gelir (owl_r3_hero_make.py; PDB 3AFA): sekiz histonun her amino asidi bir nokta (dört
+             tür, dört ton) ve DNA'nın iki zinciriyle baz çiftleri (basamaklar). HERO = False: ilk hâl (hepsi eş).
   dikiş      lif hesapta kapalıdır, ama 81°–104° arasında çizilmez (owl_seam.py): bir ucuna R2'den incelerek gelen çift
              sarmal bağlanır, öteki ucu küçülen nükleozomlarla R4'ün zar altı kromatinine gider (owl_threads.py çizer).
   ön plan    dalganın açtığı koylarda çekirdeğin makineleri. Omurga ışınının üstünde replizom (DNA'yı açıp kopyalayan
@@ -144,6 +148,19 @@ POL_RNA_FADE = 0.45                 # ipliğin sönerek biten payı
 P_BEAD = 5.2                        # fosfat noktasının öğe yarıçapı (Å)
 THREAD_STEP = 2.5                   # iplik noktaları arası (px)
 VIEW_DEG = 288.0                    # yakın plan için lifin bir yeri
+# öne çıkan nükleozom (31 Aralık 2026): lifin bir nükleozomu izleyiciye yakın, daha büyük ve ayrıntılı çizilir
+HERO = True                         # False: bütün nükleozomlar eş (ilk hâl)
+HERO_DEG = 146.0                    # lifin bu açıdaki nükleozomu öne çıkar (çevresi boş)
+HERO_SCALE, HERO_NEAR = 2.30, 1.22  # öne çıkanın ve iki komşusunun ölçeği / öteki nükleozomların ölçeği
+HERO_SHIFT = {-3: -0.08, -2: -0.22, -1: -0.52, 1: 0.52, 2: 0.22, 3: 0.08}      # komşular yol boyunca biraz açılır (adımın payı): öne çıkana yer
+HERO_FACE = (32.0, 16.0, 0.0)        # öne çıkanın duruşu (°): yüzü bu kadar yana döner (iki sarım yan yana görünür), öne eğim, dönme
+HERO_SOFT = 0.62                    # öne çıkanın gövdesindeki yumuşak lekelerin çarpanı
+HERO_BEAD_MAX = 1.5                 # öne çıkana bağlanan bağlayıcıların noktaları en çok bu kat büyür (ince çizilen DNA'ya yumuşak geçiş)
+HERO_FILE = "owl_r3_hero.json"      # ince düzey: amino asitler (Cα) ve baz çiftleri (owl_r3_hero_make.py; PDB 3AFA)
+HERO_COL = ("#FFB86B", "#FFE2B0", "#FF8A5C", "#E39A3A")     # histon türleri: H3, H4, H2A, H2B (aynı sınıf rengi, dört ton)
+HERO_RUNG = ("#D2E0FF", "#86AEFF")  # basamağın pürin ve pirimidin yarısı (R2'deki basamakların renkleri)
+HERO_DOT = {"res": 1.20, "p": 1.05, "strand": 0.72, "strand_step": 1.15, "rung": 0.52, "rung_step": 0.95, "rung_every": 2}     # px (öne çıkanın ölçeğinde)
+HERO_HIDE = {"h": 9.0, "d": 22.0}   # ön yüzeyin bu kadar px gerisinde kalan nokta çizilmez (DNA'da çift sarmalın kalınlığından çok: iki zincir de görünür)
 
 
 # ------------------------------------------------------------------ küçük yardımcılar
@@ -417,6 +434,92 @@ def draw_mach(cv, key, it, rng, tier, crop=None, skip="", q=None):
     return {"dot": paint(cv, P, it, rng, tier, COL[key], M["lod"][li]["d"], k_op=q["dot"], k_val=q["val"]), "blob": n_blob, "level": li}
 
 
+_HERO = {}
+
+
+def hero_data():
+    """Öne çıkan nükleozomun ince düzeyi (owl_r3_hero.json; bir kez okunur)."""
+    if not _HERO:
+        with open(os.path.join(HERE, HERO_FILE), encoding="utf-8") as f:
+            _HERO.update(json.load(f)["hero"])
+    return _HERO
+
+
+def draw_hero(cv, S, rng):
+    """Öne çıkan nükleozom: sekiz histonun her amino asidi bir nokta (türüne göre dört ton), DNA'nın iki zinciri
+    (fosfatlar) ve aralarında basamaklar (baz çiftleri). Arkadan öne çizilir; ön yüzeyin gerisinde kalanlar çizilmez.
+    Döner: nokta sayısı."""
+    H, G, sk = hero_data(), S["G"], S["s"]
+    k_px = sk / (FIBER_SCALE * HERO_SCALE)                   # noktaların boyu öne çıkanın ölçeğine göre verilmiştir
+    el = []                                                 # (x, y, z, yarıçap, renk, ton çarpanı)
+    for ch in H["chains"]:
+        col = HERO_COL[ch["type"]]
+        for q in H["ca"][ch["first"]:ch["first"] + ch["n"]]:
+            x, y, z = G(q)
+            el.append((x, y, z, HERO_DOT["res"] * k_px, col, 1.0, "h"))
+    for pp in (S["p1"], S["p2"]):                           # iki zincir: fosfatlar ve aralarını dolduran ince noktalar (kesintisiz ip)
+        prev = None
+        for q in pp:
+            if q is None:
+                prev = None
+                continue
+            el.append((q[0], q[1], q[2], HERO_DOT["p"] * k_px, DNA_COL, 1.0, "d"))
+            if prev is not None:
+                m = max(1, int(math.dist(prev, q) / (HERO_DOT["strand_step"] * k_px)))
+                for j in range(1, m):
+                    t = j / m
+                    el.append((prev[0] + (q[0] - prev[0]) * t, prev[1] + (q[1] - prev[1]) * t, prev[2] + (q[2] - prev[2]) * t,
+                               HERO_DOT["strand"] * k_px, DNA_COL, 0.94, "d"))
+            prev = q
+    for (c1a, c1b, pur) in H["bp"][::HERO_DOT["rung_every"]]:
+        a, b = G(c1a), G(c1b)
+        m = max(3, int(math.dist(a[:2], b[:2]) / (HERO_DOT["rung_step"] * k_px) + 0.5))
+        for j in range(m):
+            t = (j + 0.5) / m
+            first = t < (0.57 if pur == 0 else 0.43)         # pürin yarısı biraz uzun (R2'deki basamaklar gibi)
+            col = HERO_RUNG[0] if (first == (pur == 0)) else HERO_RUNG[1]
+            el.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, HERO_DOT["rung"] * k_px, col, 0.92, "d"))
+    cell = 3.0
+    front = {}
+    for (x, y, z, r, col, kt, _c) in el:                    # ön yüzey: kaba ızgarada en öndeki derinlik (komşu gözelerle)
+        cx, cy = int(math.floor(x / cell)), int(math.floor(y / cell))
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                key = (cx + dx, cy + dy)
+                if z > front.get(key, -1e9):
+                    front[key] = z
+    zr = 52.0 * sk
+    zc = S["c"][2]
+    n = 0
+    for (x, y, z, r, col, kt, c_) in sorted(el, key=lambda e: e[2]):
+        if z < front[(int(math.floor(x / cell)), int(math.floor(y / cell)))] - HERO_HIDE[c_] * k_px:
+            continue
+        d = max(0.0, min(1.0, 0.5 + 0.5 * (z - zc) / zr))
+        cv.st.add(oc.CX + x + rng.gauss(0.0, 0.08), oc.CY - y + rng.gauss(0.0, 0.08), r * (0.86 + 0.28 * d),
+                  r2.shade(col, (0.42 + 0.56 * d) * kt, 1.0), 0.70 + 0.28 * d)
+        n += 1
+    c = S["c"]
+    cv.glow.append(f'<circle cx="{oc.CX + c[0]:.1f}" cy="{oc.CY - c[1]:.1f}" r="{66.0 * sk:.1f}" fill="url(#{_glow_fill(DNA_COL)})" opacity="0.220"/>')
+    cv.glow.append(f'<circle cx="{oc.CX + c[0]:.1f}" cy="{oc.CY - c[1]:.1f}" r="{40.0 * sk:.1f}" fill="url(#{_glow_fill(BODY["NUC"])})" opacity="0.260"/>')
+    return n
+
+
+def hero_facts(L, B):
+    """Öne çıkan nükleozomun ölçüleri (denetim için); yoksa None."""
+    FB = L["fiber"]
+    if FB["hero"] is None:
+        return None
+    S, H = FB["slots"][FB["hero"]], hero_data()
+    cx, cy = oc.CX + S["c"][0], oc.CY - S["c"][1]
+    r, a = oc.to_polar(cx, cy)
+    rad = 0.5 * FB["disc_px"] * S["s"] / FB["s"]
+    near = min(((math.hypot(cx - it["ox"], cy - it["oy"]) - it.get("R", it["r_item"]), it["key"]) for it in L["items"] if it["tier"] in ("main", "dim", "sec")),
+               default=(1e9, ""))
+    return {"deg": a % 360.0, "r": r, "scale": S["s"] / FB["s"], "near_scale": HERO_NEAR, "disc_px": 2.0 * rad, "px_per_A": S["s"],
+            "inner": r - rad - oc.outer(K_RING - 1), "outer": oc.outer(K_RING) - r - rad, "clear": near[0] - rad, "clear_key": near[1],
+            "dots": B["hero_n"], "residues": len(H["ca"]), "bp": len(H["bp"]), "types": H["measured"]["tur_basina"]}
+
+
 def thread(cv, pts, col, rng, tone=1.0, dot=0.95, sig=0.35, fade=0.0, glow=0.16, glow_r=5.0):
     """İplik (RNA): yol boyunca noktalar; bir nokta bir hacim öğesi. pts: tuval noktaları.
     fade: ipliğin sonundaki bu pay boyunca noktalar seyrelir, küçülür, dağılır ve söner (uzakta kaybolan iplik).
@@ -502,10 +605,19 @@ def fiber():
     hist = [b for b in MC["NUC"]["lod"][0]["beads"] if b[4] == "h"]
     li_soft = min(len(MC["NUC"]["lod"]) - 1, 1)
     soft_b = MC["NUC"]["lod"][li_soft]["beads"]
+    k_hero = None
+    if HERO:                                                # öne çıkan nükleozom: HERO_DEG'e en yakın yuva (polimerazın uzağında)
+        k_hero = min((k for k in range(n_slot) if abs(k - k_pol) > 3),
+                     key=lambda k: abs((at((k + 0.5) * step)[4] - HERO_DEG + 180.0) % 360.0 - 180.0))
 
     slots = []
     for k in range(n_slot):
         jit = 0.0 if abs(k - k_pol) <= 1 else rng.uniform(-FIBER_JIT["s"], FIBER_JIT["s"])
+        fk = 1.0
+        if k_hero is not None:
+            jit += HERO_SHIFT.get(k - k_hero, 0.0)
+            fk = HERO_SCALE if k == k_hero else (HERO_NEAR if abs(k - k_hero) == 1 else 1.0)
+        sk = s * fk                                         # bu nükleozomun ölçeği (öne çıkan ve komşuları dışında s)
         X, Y, tx, ty, a = at((k + 0.5 + jit) * step)
         nx, ny = -ty, tx                                    # dış normal: (t, n, z) sağ el
         if k == k_pol:
@@ -514,10 +626,12 @@ def fiber():
         Rj = r1._matmul(rot_zd(rng.uniform(-1, 1) * FIBER_JIT["z"]),
                         r1._matmul(rot_x(rng.uniform(-1, 1) * FIBER_JIT["x"]),
                                    rot_y((1.0 if k % 2 else -1.0) * rng.uniform(*FIBER_FACE))))
+        if k == k_hero:                                     # öne çıkanın duruşu seçilmiştir (rastgele dizi yine aynı ilerler)
+            Rj = r1._matmul(rot_zd(HERO_FACE[2]), r1._matmul(rot_x(HERO_FACE[1]), rot_y((1.0 if k % 2 else -1.0) * HERO_FACE[0])))
         Rn = r1._matmul(Rj, base)
         W = FIBER_W + (FIBER_ZIG if k % 2 else -FIBER_ZIG) + rng.uniform(-2.0, 2.0)
 
-        def G(p, Rn=Rn, X=X, Y=Y, tx=tx, ty=ty, nx=nx, ny=ny, W=W):
+        def G(p, Rn=Rn, X=X, Y=Y, tx=tx, ty=ty, nx=nx, ny=ny, W=W, s=sk):
             u, v, w = r2._rot(Rn, p)
             v += W
             return (X + s * (u * tx + v * nx), Y + s * (u * ty + v * ny), s * w)
@@ -528,8 +642,9 @@ def fiber():
 
         slots.append({"pol": False, "a": a, "c": G((0.0, 0.0, 0.0)), "bpc": [G(p) for p in bpc],
                       "p1": [G(p) if p else None for p in p1], "p2": [G(p) if p else None for p in p2],
-                      "hist": [G(b[:3]) + (b[3] * s, "h", Gv(b[5]), b[6]) for b in hist],
-                      "soft": [G(b[:3]) + (b[3] * s, b[4], Gv(b[5]), b[6]) for b in soft_b if b[4] == "h"]})
+                      "hist": [G(b[:3]) + (b[3] * sk, "h", Gv(b[5]), b[6]) for b in hist],
+                      "soft": [G(b[:3]) + (b[3] * sk, b[4], Gv(b[5]), b[6]) for b in soft_b if b[4] == "h"],
+                      "s": sk, "G": G})
 
     tw0 = 2.0 * math.pi / BP_TURN
 
@@ -543,7 +658,7 @@ def fiber():
         for i in range(96):
             cum.append(cum[-1] + math.dist(S[i], S[i + 1]))
         L = cum[-1]
-        n = max(1, int(round(L / (RISE * s))) - 1)
+        n = max(1, int(round(L / (RISE * 0.5 * (A["s"] + B["s"])))) - 1)      # iki ucun ölçeğinin ortalamasıyla (öne çıkanın yanında adım büyür)
         pts = []
         for j in range(1, n + 1):
             sig = j * L / (n + 1)
@@ -600,12 +715,15 @@ def fiber():
               "deg": seam.R3_GAP, "links": set(range(i0, i1))}       # çizilmeyen bağlayıcılar (links dizinleri)
 
     # zincirler boyunca komşu fosfat uzaklıkları (Å): denetim için. Gerçek ve üretilen noktalar art arda dizilir.
-    chains = ([], [])
+    chains, scl = ([], []), ([], [])
     for i, k in enumerate(nuc):
         A, Lk = slots[k], links[i]
-        chains[0].extend([p for p in A["p1"] if p] + [p for p, _r in Lk["g1"]])
-        chains[1].extend([p for p in A["p2"] if p] + [p for p, _r in Lk["g2"]])
-    pp = [[math.dist(c[i], c[(i + 1) % len(c)]) / s for i in range(len(c))] for c in chains]
+        sa, sb = A["s"], slots[Lk["b"]]["s"]
+        for c, (pk, gk) in enumerate((("p1", "g1"), ("p2", "g2"))):
+            real, gen = [p for p in A[pk] if p], [p for p, _r in Lk[gk]]
+            chains[c].extend(real + gen)
+            scl[c].extend([sa] * len(real) + [sa + (sb - sa) * (j + 1) / (len(gen) + 1) for j in range(len(gen))])     # her noktanın kendi ölçeği
+    pp = [[math.dist(c[i], c[(i + 1) % len(c)]) / (0.5 * (q[i] + q[(i + 1) % len(c)])) for i in range(len(c))] for c, q in zip(chains, scl)]
     link_bp = [L["n"] for L in links if not L["pol"]]
     turns = [t for L in links for t in L["bp_turn"]]
 
@@ -634,7 +752,7 @@ def fiber():
         rna.append((x, y))
 
     # yerleşim için ayak izi (tuval koordinatı): nükleozom diskleri, bağlayıcılar, polimeraz, iplik
-    foot = [(oc.CX + slots[k]["c"][0], oc.CY - slots[k]["c"][1], 58.0 * s) for k in nuc]
+    foot = [(oc.CX + slots[k]["c"][0], oc.CY - slots[k]["c"][1], 58.0 * slots[k]["s"]) for k in nuc]
     for L in links:
         foot += [(oc.CX + p[0], oc.CY - p[1], 11.0 * s) for p in L["axis"][::4]]
     foot.append((pol["ox"], pol["oy"], pol["r_item"] * 0.92))
@@ -666,6 +784,7 @@ def fiber():
                 bp_total=len(nuc) * nbp + sum(L["n"] for L in links), link_bp=link_bp, link_bp_pol=Lp["n"],
                 bp_turn=(min(turns), max(turns)), pp=[(min(d), max(d)) for d in pp], n_p=[len(c) for c in chains],
                 pol=pol, rna=rna, rna_res=rna_res, spl=spl, foot=foot, at=at, disc_px=MC["NUC"]["measured"]["disc_diameter_A"] * s, seam=sm, base=base,
+                hero=k_hero,
                 item={"ox": oc.CX, "oy": oc.CY, "et": r1.UP[0], "er": r1.UP[1], "s": 1.0, "rot": None, "tone": 1.0, "r_item": 1e9})
     return _FIB
 
@@ -1122,30 +1241,43 @@ def _build():
     frng = random.Random(SEED + 11)
     n_dna = n_hist = 0
     sm = FB["seam"] or {"hidden": (), "links": ()}
+    hero_cv, hero_n = None, 0
     for i, k in enumerate(FB["nuc"]):
         S, Lk = FB["slots"][k], FB["links"][i]
+        fa, fb = S["s"] / FB["s"], FB["slots"][FB["links"][i]["b"]]["s"] / FB["s"]      # bu nükleozomun ve sonrakinin ölçek katı (çoğunda 1)
+        fa, fb = min(fa, HERO_BEAD_MAX), min(fb, HERO_BEAD_MAX)     # bağlayıcının noktaları öne çıkanın yanında ölçülü büyür
         if i in sm["links"]:                                # dikiş (owl_seam): gizli iki nükleozomun arasındaki bağlayıcı
             Lk = {"g1": [], "g2": [], "axis": []}
         if k in sm["hidden"]:                               # dikiş: nükleozom çizilmez; ardından gelen bağlayıcı çizilebilir
             if not Lk["axis"]:
                 continue
             S = {"hist": [], "p1": [], "p2": [], "bpc": [], "soft": []}
-        P = list(S["hist"])
+        hero = k == FB["hero"]
+        if hero:                                            # öne çıkan: gövdesi ayrı ve en üstte çizilir (aşağıda); burada yalnız bağlayıcısı
+            hero_cv = r2.Canvas()
+            hero_n = draw_hero(hero_cv, S, random.Random(SEED + 13))
+        P = [] if hero else list(S["hist"])
         idx = 0
         for (pp, cc, gen, par) in ((S["p1"], S["bpc"], Lk["g1"], 0), (S["p2"], S["bpc"], Lk["g2"], 1)):
             for j, p in enumerate(pp):
                 if p is None:
                     continue
                 idx += 1
-                if idx % 2 == par:
-                    P.append(p + (r_p, "d", _unit(_sub(p, cc[j])), 1.0))
-            for (p, rad) in gen:
+                if idx % 2 == par and not hero:
+                    P.append(p + (r_p * fa, "d", _unit(_sub(p, cc[j])), 1.0))
+            for jg, (p, rad) in enumerate(gen):
                 idx += 1
                 if idx % 2 == par:
-                    P.append(p + (r_p, "d", rad, 1.0))
-        rope = [q + (ROPE_R * FB["s"], "d", (-0.30, 0.45, 0.84), 1.0) for q in S["bpc"][::ROPE_EVERY] + Lk["axis"][::ROPE_EVERY]]
-        soft(cv, S["soft"] + rope, it0, "main", cols, BODY["NUC"], cls_k={"h": Q["fsoft"]})
-        n = paint(cv, P, it0, frng, "main", cols, d_px, cls_k={"h": Q["hist"]})      # histon R2'de görüldü: B ve C'de sönük
+                    P.append(p + (r_p * (fa + (fb - fa) * (jg + 1) / (len(gen) + 1)), "d", rad, 1.0))
+        rope = [q + (ROPE_R * FB["s"] * fa, "d", (-0.30, 0.45, 0.84), 1.0) for q in S["bpc"][::ROPE_EVERY]] + \
+               [q + (ROPE_R * FB["s"] * (fa + (fb - fa) * (jq + 0.5) / max(1, len(Lk["axis"][::ROPE_EVERY]))), "d", (-0.30, 0.45, 0.84), 1.0)
+                for jq, q in enumerate(Lk["axis"][::ROPE_EVERY])]
+        if hero:                                            # öne çıkanın gövdesinin yumuşak lekeleri daha soluk (ayrıntıyı örtmesin): uzaktan dolu, yakından ayrıntılı
+            n_body = len(S["bpc"][::ROPE_EVERY])
+            soft(cv, S["soft"] + rope[:n_body], it0, "main", cols, BODY["NUC"], k_blob=HERO_SOFT, k_glow=HERO_SOFT, cls_k={"h": 1.0})
+            rope = rope[n_body:]
+        soft(cv, ([] if hero else S["soft"]) + rope, it0, "main", cols, BODY["NUC"], cls_k={"h": Q["fsoft"]})
+        n = paint(cv, P, it0, frng, "main", cols, d_px * fa, cls_k={"h": Q["hist"]})      # histon R2'de görüldü: B ve C'de sönük
         n_hist += sum(1 for p in P if p[4] == "h")
         n_dna += n
     for kk in range(int(FB["length"] / 14.0)):
@@ -1154,10 +1286,11 @@ def _build():
             continue
         cv.glow.append(f'<circle cx="{oc.CX + gx:.1f}" cy="{oc.CY - gy:.1f}" r="27.0" fill="url(#{_glow_fill(DNA_COL)})" '
                        f'opacity="{0.085 * Q["fglow"]:.3f}"/>')
-    stats["lap"] = n_dna
+    stats["lap"] = n_dna + hero_n
     stats["blob"] += cv.n_blob
-    per_item["LAP"] = n_dna + cv.n_blob
-    groups.append("\n".join(['<g id="R3-CHROMATIN">', *cv.glow, *cv.blob, cv.st.svg(), "</g>"]))
+    per_item["LAP"] = n_dna + hero_n + cv.n_blob
+    groups.append("\n".join(['<g id="R3-CHROMATIN">', *cv.glow, *cv.blob, cv.st.svg(),
+                             *((*hero_cv.glow, hero_cv.st.svg()) if hero_cv else ()), "</g>"]))
     # --- RNA polimeraz II ve mRNA ipliği
     cv = r2.Canvas()
     c = draw_mach(cv, "POL2", FB["pol"], rng, "main", skip="dq", q=Q["main"])
@@ -1195,7 +1328,7 @@ def _build():
             per_item[key] = n + blob
             groups.append("\n".join([f'<g id="R3-{key}">', *cv.glow, *cv.sil, *cv.blob, cv.st.svg(), *cv.lig, "</g>"]))
     oc.Stipple.count(K_RING)
-    _BUILT.update(L=L, groups=groups, cv_amb=cv_amb, cv_sec=cv_sec, stats=stats, per_item=per_item, n_hist=n_hist)
+    _BUILT.update(L=L, groups=groups, cv_amb=cv_amb, cv_sec=cv_sec, stats=stats, per_item=per_item, n_hist=n_hist, hero_n=hero_n)
     return _BUILT
 
 
@@ -1232,7 +1365,8 @@ def build(info=None, text=True):
                     amb_keys=L["amb_keys"], forced=L["forced"],
                     items=[{k: it[k] for k in ("key", "tier", "a", "rc", "s", "slack")} for it in L["items"] if it["tier"] in ("main", "dim")],
                     fiber=dict({k: FB[k] for k in ("n_nuc", "s", "length", "bp_total", "link_bp", "link_bp_pol", "bp_turn", "pp", "n_p", "disc_px")},
-                               seam=({"deg": FB["seam"]["deg"], "hidden": len(FB["seam"]["hidden"])} if FB["seam"] else None)))
+                               seam=({"deg": FB["seam"]["deg"], "hidden": len(FB["seam"]["hidden"])} if FB["seam"] else None),
+                               hero=hero_facts(L, B)))
     return "\n".join([
         '<g id="R3">',
         '<g id="R3-ambient">', *cv_amb.glow, *cv_amb.sil, *cv_amb.blob, cv_amb.st.svg(), "</g>",

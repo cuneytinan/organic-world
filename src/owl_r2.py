@@ -41,6 +41,12 @@ Nasıl çizilir (şematik, ama yapı gerçek)
   Koordinatlar owl_folds.json'dan gelir (owl_fold_make.py üretir; kaynak RCSB PDB ve OWL_SPEC §8).
   DNA turu aynı dille çizilir; yalnız daha kaba (baz çifti başına ~25 öğe): dört leke, iki zincirin izi ve
   bazlardan gelen doku — yandan bakınca her baz çifti ince bir basamak, sarmal bükülmüş bir merdiven gibi okunur.
+  Bu, turun ilk görünüşüdür (LAP_LOOK = "rope"). Basamaklar onda tek tek seçilmediği için poster ikinci görünüşle
+  kurulur (LAP_LOOK = "rungs", "ara yol": draw_rungs): geometri ve ölçüler aynı kalır, ama her baz çifti iki zincirin
+  C1′ atomları arasında görünen bir basamaktır (pürin yarısı açık, pirimidin yarısı koyu), zincirlerde her fosfatta
+  bir boncuk vardır ve bazların mavi ışığı kısılır. Fos–Jun ile TBP'nin tuttuğu DNA parçaları şimdilik ilk hâlleriyle
+  kalır (COMPLEX_DNA'nın açıklaması). İki görünüş owl_dna_deneme.py ile yan yana görülür; ilk hâl owl_build.py --dna rope
+  ile kurulur.
 
 Ölçek
   Her öğe kendi boyuna göre oc.draw_size ile çizilir (OWL_SPEC §6.1). Öğenin kendi içindeki oranlar
@@ -237,6 +243,36 @@ LAP_SEC_SHRINK = (1.0, 0.86, 0.74, 0.64)               # yer bulamayan kopya kü
 LABEL_PAD = 9.0                     # LAP: etiketin öğeye ve öteki yazılara açıklığı (px); dar yerde yarısı, sonra çeyreği
 LAP_VIEW_DEG = 288.0                # yakın plan için turun bir noktası (histon ile lösin fermuarı arasındaki yamaç)
 
+# DNA'nın görünüşü (anahtar). Geometri, ölçü ve yerleşim iki görünüşte de aynıdır; değişen yalnız neyin çizildiğidir.
+#   "rungs"  ara yol (31 Aralık 2026'dan beri posterdeki hâl): gerçek B-DNA ölçüleri korunur, ama her baz çifti görünen
+#            bir basamaktır (bükülmüş merdiven). DNA turu ve R2 → R3 geçişindeki incelen sarmal (owl_threads, S2) böyle
+#            çizilir; DNA tutan katıların parçaları için yol hazırdır (COMPLEX_DNA, complex_rungs).
+#   "rope"   ilk hâl: iki zincir parlak boncuk dizisi, arası bazlardan gelen mavi ışık (basamaklar tek tek seçilmez)
+LAP_LOOKS = ("rungs", "rope")
+LAP_LOOK = "rungs"                  # posterin görünüşü (owl_build.set_dna ile değişir; owl_build.py --dna rope ilk hâli kurar)
+LAP_RUNGS = {                       # seçilen doz: "belirgin"
+    "strand": (DNA_BB, "#A294FF"),  # iki zincirin rengi: ikisi de DNA'nın moru; biri maviye yakın (hangisi önde, okunur)
+    "base": ("#BAD3FF", "#7FA8FF"), # basamağın iki yarısı: pürin (uzun, açık) · pirimidin (kısa, koyu)
+    "haze": (1.00, 0.55),           # lekelerin opaklık çarpanı: omurga · bazlar (bazların ışığı kısılır: basamakların arası seçilsin)
+    "blob_r": (0.85, 0.90),         # lekelerin yarıçap çarpanı: omurga · bazlar (zincirler biraz incelir: iki ayrı şerit)
+    "glow": 1.00,                   # gövdenin altındaki ışığın çarpanı
+    "reach": 1.2,                   # basamağın C1′ atomlarından dışa uzatılması (Å): basamak zincire değer
+    "step": 1.20,                   # basamak boyunca nokta aralığı (px): noktalar birbirine değer, basamak kesintisiz okunur
+    "sig": 0.08,                    # basamak noktasının çizgiden sapması (px)
+    "tone": 0.85, "k": 1.00,        # basamak noktasının tonu ve boy çarpanı
+    "bb_k": 1.05, "bb_sig": 0.80,   # zincir izi: nokta boyu çarpanı · eğriden sapmanın çarpanı (ilk hâle göre)
+    "bb_tone": (0.56, 1.00),        # zincir izinin tonu: en arkada / en önde
+    "bb_op": 0.32,                  # zincir izinin en arkadaki opaklığı (ilk hâlde 0.22: arkadaki zincir de izlenir)
+    "bead": 1.45,                   # her fosfatta bir boncuk: boy çarpanı (0: boncuk yok)
+}
+# aynı görünüşün yumuşak dozu (seçilmedi; owl_dna_deneme.py yan yana gösterir): gövdenin ışığı kalır, basamaklar mavi
+LAP_RUNGS_SOFT = {"haze": (1.00, 0.85), "blob_r": (1.00, 1.00), "tone": 0.66, "k": 0.95, "bead": 1.25}
+COMPLEX_DNA = ()                    # tuttuğu DNA parçası basamaklı çizilen katılar (yalnız ön planda). Şimdilik boş: Fos–Jun ve
+                                    # TBP'de DNA'ya neredeyse ekseninden bakılıyor (eksen izleyiciye 58° ve 38° dönük); basamaklar
+                                    # yıldız gibi üst üste biniyor. İkisi DNA yandan görünecek biçimde döndürülünce buraya yazılır
+RUNG_EXT = (3.0, 1.4)               # katılarda basamağın ucu: bazın ağırlık merkezinden C1′ hizasına uzaklık (Å): pürin · pirimidin
+RUNG_SPLIT = 0.58                   # katılarda pürin yarısının basamaktaki payı (kalıpta ölçülen: 0.57)
+
 
 # ------------------------------------------------------------------ veri
 _FOLDS = {}
@@ -396,6 +432,7 @@ def draw_fold(cv, key, it, rng, tier, q=None):
     dark = tone ** 0.6
     kt = K_TIER[tier]
     sty = q or ostyle.SAME                                 # (q adı aşağıda iz noktası için kullanılıyor)
+    dna = LAP_LOOK == "rungs" and tier == "main" and key in COMPLEX_DNA   # tuttuğu DNA parçası basamaklı çizilir
 
     def project(p):
         zp = p[2] * s
@@ -449,9 +486,13 @@ def draw_fold(cv, key, it, rng, tier, q=None):
         if sty["blob"] <= 0.0:
             continue
         grow = min(3.0, keep ** -0.5)                          # seyrek çizilen leke büyür: kaplanan alan aynı kalır
+        haze = 1.0
+        if dna and b[4] in "PN":                               # DNA parçası: DNA turundaki gibi (omurga ince, bazların ışığı kısık)
+            haze = LAP_RUNGS["haze"][b[4] == "N"]
+            grow *= LAP_RUNGS["blob_r"][b[4] == "N"]
         cv.blob.append(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="{rad * grow * BLOB_SPREAD:.1f}" '
                        f'fill="url(#{_blob_fill(col, tv * (0.72 + 0.28 * depth) * dark)})" '
-                       f'opacity="{S["blob_op"] * BLOB_TIER[tier] * (0.62 + 0.50 * depth) * lit[i][1] / 0.75 * sty["blob"]:.2f}"/>')
+                       f'opacity="{S["blob_op"] * BLOB_TIER[tier] * (0.62 + 0.50 * depth) * lit[i][1] / 0.75 * sty["blob"] * haze:.2f}"/>')
         cv.n_blob += 1
         n["blob"] += 1
     if sq:
@@ -469,9 +510,12 @@ def draw_fold(cv, key, it, rng, tier, q=None):
             base = part[F["blobs"][bi][4]] if part else body
             col = mixed(base, TINT[e], S["tint"]) if (e in TINT and S["tint"] > 0) else base
             p = _rot(R, (x, y, z))
+            drop = dna and F["blobs"][bi][4] == "N"            # baz dokusu çizilmez, yerini basamak alır (rastgele dizi aynı ilerler)
             for _ in range(k):
-                dots.append((p[0] + rng.gauss(0.0, S["sig_c"]), p[1] + rng.gauss(0.0, S["sig_c"]),
-                             p[2] + rng.gauss(0.0, S["sig_c"]), 0.10 + tv * (0.95 + 0.25 * rng.random()), col, 0.80, vis))
+                d = (p[0] + rng.gauss(0.0, S["sig_c"]), p[1] + rng.gauss(0.0, S["sig_c"]),
+                     p[2] + rng.gauss(0.0, S["sig_c"]), 0.10 + tv * (0.95 + 0.25 * rng.random()), col, 0.80, vis)
+                if not drop:
+                    dots.append(d)
     # zincir izi: omurga boyunca biriken yoğunluk
     kb = S["k_bb"] * kt
     if tier == "amb":
@@ -491,13 +535,20 @@ def draw_fold(cv, key, it, rng, tier, q=None):
                 q = catmull(p0, p1, p2, p3, (j + rng.random()) / m)
                 dots.append((q[0] + rng.gauss(0.0, S["sig_b"]), q[1] + rng.gauss(0.0, S["sig_b"]),
                              q[2] + rng.gauss(0.0, S["sig_b"]), -1.0, seg_col, S["bb_k"], 1.0))
+    if dna:
+        dots += complex_rungs(key, R, s)                   # basamaklar (ton ≥ 0) ve fosfat boncukları (ton −2)
     dots.sort(key=lambda d: d[2])
     dot, opac = DOT[tier], OPAC[tier] * sty["dot"]
     t0, t1 = S["bb_tone"]
     for (x, y, z, tv, col, k, vis) in (dots if sty["dot"] > 0.0 else ()):
         X, Y, f = project((x, y, z))
         depth = max(0.0, min(1.0, (z - zlo) / zr))
-        if tv < 0.0:
+        if tv < -1.5:                                      # fosfat boncuğu (yalnız basamaklı görünüşte vardır)
+            cv.st.add(X, Y, dot * k * (0.80 + 0.40 * depth) * f,
+                      shade(col, 0.60 + 0.40 * depth ** 1.4, (0.84 + 0.28 * depth) * dark),
+                      min(0.96, (0.42 + 0.58 * depth ** 1.2) * opac))
+            n["bb"] += 1
+        elif tv < 0.0:
             cv.st.add(X, Y, dot * k * (0.75 + 0.45 * depth) * f,
                       shade(col, t0 + (t1 - t0) * depth ** 1.6, (0.80 + 0.30 * depth) * dark),
                       min(0.96, (0.22 + 0.78 * depth ** 1.4) * opac))
@@ -718,6 +769,231 @@ def lap():
                 item={"ox": oc.CX, "oy": oc.CY, "et": r1.UP[0], "er": r1.UP[1], "s": 1.0, "rot": None, "tone": 1.0,
                       "r_item": 1e9})
     return _LAP
+
+
+_RUNG_UNIT = {}
+
+
+def rung_unit(base0):
+    """Kalıptaki bir baz çiftinin basamağı, sarmalın kendi ekseninde (Å): (uç 0, uç 1, bölünme payı, P 0, P 1).
+    base0: zincir 0'daki baz.
+
+    Basamak, iki zincirin C1′ atomları (şekerin baza bağlandığı atom) arasındaki doğrudur: B-DNA'da her baz çiftinde aynı
+    boydadır (kalıpta 10.23 Å; sarmalın eni bu yüzden sabittir). Uçları LAP_RUNGS["reach"] kadar uzatılır: basamak zincire
+    değer. Eşleşme yerinde (pürinin N1'i ile pirimidinin N3'ü arasındaki hidrojen bağının ortası) iki tona bölünür."""
+    key = (base0, LAP_RUNGS["reach"])
+    if key not in _RUNG_UNIT:
+        U = folds()["dna_unit"]
+        bases = (base0, {"A": "T", "T": "A", "G": "C", "C": "G"}[base0])
+        c1, hb, ph = [], [], []
+        for st in (0, 1):
+            sugar = {name: (hx, hy, hz) for (name, _el, hx, hy, hz) in U["strand"][st]}
+            ring = {name: (hx, hy, hz) for (name, _el, hx, hy, hz) in U["base"][bases[st]][st]}
+            c1.append(sugar["C1'"])
+            ph.append(sugar["P"])
+            hb.append(ring["N1" if bases[st] in "AG" else "N3"])
+        d = [c1[1][k] - c1[0][k] for k in range(3)]
+        ln = math.sqrt(sum(v * v for v in d))
+        u = [v / ln for v in d]
+        reach = LAP_RUNGS["reach"]
+        mid = [0.5 * (hb[0][k] + hb[1][k]) for k in range(3)]
+        tj = (sum((mid[k] - c1[0][k]) * u[k] for k in range(3)) + reach) / (ln + 2.0 * reach)
+        _RUNG_UNIT[key] = (tuple(c1[0][k] - reach * u[k] for k in range(3)), tuple(c1[1][k] + reach * u[k] for k in range(3)),
+                           max(0.25, min(0.75, tj)), ph[0], ph[1])
+    return _RUNG_UNIT[key]
+
+
+def lap_rungs():
+    """DNA turunun basamakları ve fosfatları (LAP_LOOK = "rungs"). Yerleştirme lap() ile aynıdır: aynı kalıp, aynı adım,
+    aynı dönüş, aynı perspektif (koordinatlar px; tuval merkezine göre x sağa, y yukarı, z izleyiciye). Baz çifti yandan
+    görünürken basamak zincirden zincire uzanır; izleyiciye dönükken (iki zincirin üst üste geldiği yerde) kısalır —
+    bükülmüş merdiven böyle okunur.
+    Döner: (basamaklar, fosfatlar) — basamak: (uç 0, uç 1, bölünme payı 0–1, zincir 0'ın bazı, zincir 1'in bazı);
+    fosfat: ((x, y, z), zincir)."""
+    LP = lap()
+    s, step, at = LP["s"], LP["step"], LP["at"]
+    twist = math.radians(LP["twist_deg"])
+    seq = LP["sequence"]
+    comp = {"A": "T", "T": "A", "G": "C", "C": "G"}
+    hidden = set(range(LP["gap"][0], LP["gap"][1] + 1)) if LP["gap"] else set()
+    rungs, beads = [], []
+    for i in range(LP["bp"]):
+        if i in hidden:
+            continue
+        c, sn = math.cos(i * twist), math.sin(i * twist)
+        sig0 = i * step
+
+        def place(h):
+            xh, yh = h[0] * c - h[1] * sn, h[0] * sn + h[1] * c
+            X, Y, tx, ty, _a = at(sig0 + h[2] * s)
+            f = 1.0 / (1.0 - yh * s / (CAM * LAP_CAM_R))
+            return (X + ty * xh * s * f - oc.CX, oc.CY - (Y - tx * xh * s * f), yh * s)
+
+        e0, e1, tj, p0, p1 = rung_unit(seq[i])
+        rungs.append((place(e0), place(e1), tj, seq[i], comp[seq[i]]))
+        beads += [(place(p0), 0), (place(p1), 1)]
+    return rungs, beads
+
+
+def draw_rungs(cv, key, it, rng, rungs, beads, q=1.0):
+    """Çift sarmalın basamaklı görünüşü ("rungs": ara yol). key: "LAP" (DNA turu) ya da S2'nin bir parçası; rungs ve beads:
+    lap_rungs biçiminde. q: parçanın ölçeği / turun ölçeği (S2 incelirken basamaklar küçülür ve söner). Geometri ilk
+    görünüşle aynıdır; değişen yalnız neyin çizildiğidir:
+      · iki zincir ayrı tonda: omurga lekeleri biraz ince, iz (P ve C4′'ten geçen eğri) üzerinde her fosfatta bir boncuk;
+      · her baz çifti tek bir basamak: pürin yarısı açık, pirimidin yarısı koyu;
+      · bazların mavi ışığı kısılır; baz atomlarından gelen doku noktaları çizilmez (yerlerini basamak noktaları alır).
+    Öndeki parlak, arkadaki silik (draw_fold ile aynı kural). Döner: draw_fold ile aynı sayılar."""
+    F, S, V = folds()[key], style(key), LAP_RUNGS
+    s, tone = it["s"], it["tone"]
+    ox, oy, et, er, r_item = it["ox"], it["oy"], it["et"], it["er"], it["r_item"]
+    L = local_light(et, er)
+    dark = tone ** 0.6
+
+    def project(p):
+        f = 1.0 / (1.0 - p[2] * s / (CAM * r_item))
+        u, v = p[0] * s * f, p[1] * s * f
+        return ox + u * et[0] + v * er[0], oy + u * et[1] + v * er[1], f
+
+    blobs = F["blobs"]
+    zs = [b[2] for b in blobs]
+    zlo, zhi = min(zs) - 1.0, max(zs) + 1.0
+    zr = max(1e-6, zhi - zlo)
+    n = {"blob": 0, "cloud": 0, "bb": 0, "lig": 0}
+
+    # gövdenin altındaki yumuşak ışık: her zincir kendi renginde
+    if S["glow"] > 0 and V["glow"] > 0:
+        for st, seg in enumerate(F["trace"]):
+            gid = _glow_fill(V["strand"][st])
+            for p in seg[::S["glow_every"]]:
+                X, Y, f = project(p)
+                cv.glow.append(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="{S["glow_r"] * s * f:.1f}" fill="url(#{gid})" '
+                               f'opacity="{S["glow"] * tone * V["glow"]:.3f}"/>')
+
+    # hacim öğeleri, arkadan öne. Sıra baz çifti başına dörttür: zincir 0 omurga, zincir 0 baz, zincir 1 omurga, zincir 1 baz
+    lo, hi = S["off"]
+    for i in sorted(range(len(blobs)), key=lambda k: blobs[k][2]):
+        b = blobs[i]
+        bb = b[4] == "b"
+        haze = V["haze"][0 if bb else 1]
+        if haze <= 0.0:
+            continue
+        nx, ny, nz = b[5]
+        expo = max(0.0, min(1.0, (b[6] - lo) / (hi - lo)))
+        lam = max(0.0, nx * L[0] + ny * L[1] + nz * L[2])
+        face = max(0.0, min(1.0, 0.55 + 0.9 * nz))
+        tv = 0.16 + 0.10 * (1.0 - expo) + expo * (0.08 + 0.72 * lam ** 1.2)
+        vis = (0.35 + 0.65 * face) if expo > 0.2 else 0.55
+        depth = (b[2] - zlo) / zr
+        X, Y, f = project(b[:3])
+        rad = S["blob_r"] * (0.85 + 0.05 * b[3]) * s * f * V["blob_r"][0 if bb else 1]
+        col = V["strand"][(i % 4) // 2] if bb else DNA_BASE
+        cv.blob.append(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="{rad * BLOB_SPREAD:.1f}" '
+                       f'fill="url(#{_blob_fill(col, tv * (0.72 + 0.28 * depth) * dark)})" '
+                       f'opacity="{S["blob_op"] * (0.62 + 0.50 * depth) * vis / 0.75 * haze:.2f}"/>')
+        cv.n_blob += 1
+        n["blob"] += 1
+
+    dots = []                                              # (x, y, z, tür, renk, boy, ton): tür 0 iz, 1 basamak, 2 boncuk
+    k_rung, t_rung, fade = V["k"] * q ** 0.4, V["tone"] * (0.70 + 0.30 * q), min(1.0, q ** 0.6)
+    for (a, b, tj, base0, base1) in rungs:                 # basamak: eşit aralıklı noktalar; eşleşme yerinde iki ton
+        m = max(1, int(round(math.dist(a[:2], b[:2]) / V["step"])))
+        for j in range(m):
+            t = (j + 0.5) / m
+            col = V["base"][0 if (base0 if t < tj else base1) in "AG" else 1]
+            dots.append((a[0] + (b[0] - a[0]) * t + rng.gauss(0.0, V["sig"]), a[1] + (b[1] - a[1]) * t + rng.gauss(0.0, V["sig"]),
+                         a[2] + (b[2] - a[2]) * t, 1, col, k_rung, t_rung * (0.92 + 0.16 * rng.random())))
+    kb, sig_b = S["k_bb"], S["sig_b"] * V["bb_sig"]
+    closed = F.get("closed", False)
+    for st, pts in enumerate(F["trace"]):                  # zincir izi: omurga boyunca biriken yoğunluk
+        npt = len(pts)
+        for i in range(npt if closed else npt - 1):
+            if closed:
+                p0, p1, p2, p3 = pts[i - 1], pts[i], pts[(i + 1) % npt], pts[(i + 2) % npt]
+            else:
+                p0, p1, p2, p3 = pts[max(0, i - 1)], pts[i], pts[i + 1], pts[min(npt - 1, i + 2)]
+            m = _count(math.dist(p1, p2) * s * kb, rng)
+            for j in range(m):
+                c = catmull(p0, p1, p2, p3, (j + rng.random()) / m)
+                dots.append((c[0] + rng.gauss(0.0, sig_b), c[1] + rng.gauss(0.0, sig_b), c[2] + rng.gauss(0.0, sig_b),
+                             0, V["strand"][st], V["bb_k"], 0.0))
+    if V["bead"] > 0.0 and q >= 0.45:                      # incelen sarmalda boncuk, zincir izinden ayırt edilmez olunca çizilmez
+        for (p, st) in beads:
+            dots.append((p[0], p[1], p[2], 2, V["strand"][st], V["bead"] * q ** 0.5, 0.0))
+    dots.sort(key=lambda d: d[2])
+    dot, opac = DOT["main"], OPAC["main"]
+    t0, t1 = V["bb_tone"]
+    for (x, y, z, kind, col, k, tv) in dots:
+        X, Y, f = project((x, y, z))
+        depth = max(0.0, min(1.0, (z - zlo) / zr))
+        if kind == 1:
+            cv.st.add(X, Y, dot * k * (0.70 + 0.70 * tv) * (0.85 + 0.30 * depth) * f,
+                      shade(col, tv * (0.55 + 0.45 * depth), (0.70 + 0.40 * depth) * dark),
+                      min(0.96, (0.30 + 0.70 * tv ** 0.6) * (0.70 + 0.35 * depth) * opac * fade))
+            n["cloud"] += 1
+        elif kind == 2:
+            cv.st.add(X, Y, dot * k * (0.80 + 0.40 * depth) * f,
+                      shade(col, 0.60 + 0.40 * depth ** 1.4, (0.84 + 0.28 * depth) * dark),
+                      min(0.96, (0.42 + 0.58 * depth ** 1.2) * opac))
+            n["bb"] += 1
+        else:
+            cv.st.add(X, Y, dot * k * (0.75 + 0.45 * depth) * f,
+                      shade(col, t0 + (t1 - t0) * depth ** 1.6, (0.80 + 0.30 * depth) * dark),
+                      min(0.96, (V["bb_op"] + (1.0 - V["bb_op"]) * depth ** 1.4) * opac))
+            n["bb"] += 1
+    return n
+
+
+def complex_rungs(key, R, s):
+    """Bir katının tuttuğu DNA parçasının basamak ve boncuk noktaları (draw_fold'un nokta biçiminde; koordinat Å, R ile
+    döndürülmüş). Katıda atom adları yoktur; baz çiftleri iki zincirin baz lekelerinden bulunur: zincirler sırayla
+    dizilidir ve ters yönlüdür (i. baz, öteki zincirin sondan i. bazıyla eşleşir). Basamak, iki bazın ağırlık
+    merkezinden geçen doğrudur; uçları C1′ hizasına (RUNG_EXT) ve LAP_RUNGS["reach"] kadar uzatılır. Pürin, baz
+    lekesinin atom sayısından tanınır (≥ 10). Boncuklar P atomlarının yerindedir. Kendi rastgele dizisini kullanır:
+    halkanın öteki öğeleri etkilenmez."""
+    F, V = folds()[key], LAP_RUNGS
+    rng = random.Random(SEED + 13 + sum(ord(c) for c in key))
+    q = s / lap()["s"]
+    bases = [b for b in F["blobs"] if b[4] == "N"]
+    half = len(bases) // 2
+    step, sig = V["step"] / s, V["sig"] / s
+    k_rung = V["k"] * q ** 0.4
+    out = []
+    for a, b in zip(bases[:half], reversed(bases[half:])):
+        d = [b[k] - a[k] for k in range(3)]
+        ln = math.sqrt(sum(v * v for v in d))
+        if not 4.0 < ln < 7.5:                             # eşi olmayan uç ya da bozulmuş çift: basamak çizilmez
+            continue
+        u = [v / ln for v in d]
+        pur_a, pur_b = a[3] >= 10, b[3] >= 10
+        ea, eb = RUNG_EXT[0 if pur_a else 1] + V["reach"], RUNG_EXT[0 if pur_b else 1] + V["reach"]
+        p0 = _rot(R, tuple(a[k] - ea * u[k] for k in range(3)))
+        p1 = _rot(R, tuple(b[k] + eb * u[k] for k in range(3)))
+        tj = RUNG_SPLIT if pur_a else 1.0 - RUNG_SPLIT
+        m = max(1, int(round(math.dist(p0[:2], p1[:2]) / step)))
+        for j in range(m):
+            t = (j + 0.5) / m
+            col = V["base"][0 if (pur_a if t < tj else pur_b) else 1]
+            out.append((p0[0] + (p1[0] - p0[0]) * t + rng.gauss(0.0, sig), p0[1] + (p1[1] - p0[1]) * t + rng.gauss(0.0, sig),
+                        p0[2] + (p1[2] - p0[2]) * t, V["tone"] * (0.92 + 0.16 * rng.random()), col, k_rung, 1.0))
+    if V["bead"] > 0.0:
+        for (e, x, y, z, _bi) in F["atoms"]:
+            if e == "P":
+                p = _rot(R, (x, y, z))
+                out.append((p[0], p[1], p[2], -2.0, DNA_BB, V["bead"] * q ** 0.5, 1.0))
+    return out
+
+
+def set_lap_look(name):
+    """DNA'nın görünüşünü seç (LAP_LOOKS) ve R2'nin çizilmiş katmanını unut. Yerleşim ve geometri değişmez. DNA turu ve
+    katıların DNA parçaları kendi rastgele dizilerini kullandığı için halkanın öteki öğeleri aynı kalır. S2 ipliği
+    owl_threads'te çizilir: görünüşü bütün posterde değiştirmek için owl_build.set_dna kullanılır (iplikleri de unutur)."""
+    global LAP_LOOK
+    if name not in LAP_LOOKS:
+        raise ValueError(f"bilinmeyen DNA görünüşü: {name!r} ({', '.join(LAP_LOOKS)})")
+    if name != LAP_LOOK:
+        LAP_LOOK = name
+        for cache in (_BUILT, _GRADS, _GLOWS):
+            cache.clear()
 
 
 def view_point(key):
@@ -1295,7 +1571,10 @@ def _build():
     groups = []
     if LAYOUT == "LAP":                                        # DNA turu: ön planın ilk grubu; kendi rastgele dizisiyle
         cv = Canvas()
-        c = draw_fold(cv, "LAP", L["lap"]["item"], random.Random(SEED + 11), "main")
+        if LAP_LOOK == "rungs":
+            c = draw_rungs(cv, "LAP", L["lap"]["item"], random.Random(SEED + 11), *lap_rungs())
+        else:
+            c = draw_fold(cv, "LAP", L["lap"]["item"], random.Random(SEED + 11), "main")
         stats["main"] += c["cloud"] + c["bb"]
         stats["blob"] += c["blob"]
         per_item["DNA"] = c["cloud"] + c["bb"] + c["blob"]

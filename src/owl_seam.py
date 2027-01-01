@@ -10,8 +10,12 @@ Her turun bir dış halkaya geçtiği yer aşağıdadır (90° çevresi): ölçe
     S0  R0 → R1   yalnız merkez DNA'nın karbonu iken (owl_r0.CENTER = "DNA"): merkezdeki DNA parçasının 5′ ucundan
                   (sol kolun ucu; owl_r0c.thread_start) R1'deki nükleotidin 3′ oksijenine giden iz. Çemberin içinde saat
                   yönünün tersine döner, iç katın bıraktığı kapıdan (owl_r1.S0_GATE) dışarı çıkar
-    S1  R1 → R2   nükleotit zinciri: R1'deki nükleotidin fosfatından, yazıların arasındaki kapıdan geçip R2'nin 90°
-                  koyunda küçülerek turun açık ucuna (88°) bağlanır
+    S1  R1 → R2   sarmalın açılmış ucu (S1_LOOK = "ladder"; 31 Aralık 2026): turun açık ucundan (88°) çıkan iki zincir
+                  R2'nin 90° koyunda dört basamaklı bir "merdivene" açılır: iki zincirin şeker–fosfat omurgası ve
+                  aralarındaki baz çiftleri atom atom (owl_s1_ladder.json; PDB 1BNA). Merdiven R1'e doğru büyür; uçtaki
+                  nükleotidin 3′ oksijeninden çıkan iz, yazıların arasındaki kapıdan geçip R1'deki nükleotidin fosfatına
+                  varır (zincirde sıradaki nükleotit odur).
+                  İlk hâl (S1_LOOK = "chain"): tek zincir; R1'deki nükleotidin küçülen beş kopyası turun ucuna bağlanır
     R2            DNA turu 88°–100° arasında açıktır (R2_GAP): 88° ucundan başlar, 100° ucunda biter
     S2  R2 → R3   çift sarmal, turun 100° ucundan R3'ün 90° koyunu geçerek kromatin lifinin ilk nükleozomuna; yol
                   boyunca 1.83 px/Å'dan 0.36 px/Å'a küçülür (baz çifti adımı ve dönüşü aynı kalır)
@@ -41,6 +45,12 @@ S1_UNITS = 5                        # R1 → R2 zincirindeki nükleotit sayısı
 S1_PITCH_A = 7.0                    # zincirde komşu nükleotitler arası (Å; B-DNA'da komşu fosfatlar ~7 Å)
 S1_START = (346.0, -1.5)            # zincirin R1 yanındaki ucu: (yarıçap px, kapının ortasından açı farkı °)
 S1_GATE_FALLBACK = 99.0             # R1'in yazıları bulunamazsa kapının açısı
+S1_LOOKS = ("ladder", "chain")
+S1_LOOK = "ladder"                  # "ladder": çift zincir, atom atom (31 Aralık 2026) · "chain": ilk hâl (tek zincir: R1'deki nükleotidin beş kopyası)
+S1_LADDER_FILE = "owl_s1_ladder.json"       # sarmalın açılmış ucu: dört baz çifti, atom atom (owl_s1_ladder_make.py; PDB 1BNA)
+S1_LADDER_TIP = (360.0, -5.6)       # uçtaki (R1'e en yakın) basamağın merkezi: yarıçap (px), kapıya göre açı (°)
+S1_LADDER_LEAN = 12.0               # merdivenin yönü: merkeze doğru yönden bu kadar (°) yatık (ucu kapıya, başı turun ucuna yaklaşır)
+S1_LADDER_S = (2.6, 4.2)            # ilk (tura yakın) ve son basamağın ölçeği (px/Å); arası üstel büyür (yaklaşan merdiven)
 S2_TAN = (1.00, 0.85)               # Hermite teğet boyu / kiriş (R2 ucu, R3 ucu)
 S2_CHUNK = 6                        # sarmal bu kadar baz çiftlik parçalarla çizilir (her parça kendi ölçeğinde)
 S3_UNITS = 7                        # R3 → R4 kuyruğundaki nükleozom sayısı
@@ -205,17 +215,29 @@ def s2_folds():
                     names = [g[0] for g in group]
                     pair = (pos[names.index("P")], pos[names.index("C4'")])
                 out.append((st, blob, ats, pair))
-        return out
+
+        def put(h):                                          # basamaklı görünüş için: sarmal eksenindeki bir nokta (Å) → çizim
+            xh, yh = h[0] * c - h[1] * sn, h[0] * sn + h[1] * c
+            f = 1.0 / (1.0 - yh * s_a / (r2.CAM * r2.LAP_CAM_R))
+            X = x + nx * xh * s * f + tcx * h[2] * s
+            Y = y + ny * xh * s * f + tcy * h[2] * s
+            return (X - oc.CX, oc.CY - Y, yh * s)
+
+        b0 = seq[idx % n_bp]
+        e0, e1, tj, p0, p1 = r2.rung_unit(b0)
+        return out, (put(e0), put(e1), tj, b0, comp[b0]), [(put(p0), 0), (put(p1), 1)]
 
     items = [(0.0, s_a, S2["i_a"], True)] + [(sg, s, i, False) for (sg, s, i) in S2["bp"]]
     recs = [(it, one(it[0], it[1], it[2])) for it in items]
     folds = []
     for j in range(0, len(recs), S2_CHUNK):
-        blobs, atoms, tr, own_s = [], [], ([], []), []
-        for q, (it, rec) in enumerate(recs[j:j + S2_CHUNK + 1]):   # +1: sonraki parçanın ilk baz çifti (iz kopmasın)
+        blobs, atoms, tr, own_s, rungs, beads = [], [], ([], []), [], [], []
+        for q, (it, (rec, rung, bead)) in enumerate(recs[j:j + S2_CHUNK + 1]):   # +1: sonraki parçanın ilk baz çifti (iz kopmasın)
             own = q < S2_CHUNK and not it[3]
             if own:
                 own_s.append(it[1])
+                rungs.append(rung)
+                beads += bead
             for (st, blob, ats, pair) in rec:
                 if own:
                     kb = len(blobs)
@@ -228,6 +250,7 @@ def s2_folds():
         s_mean = math.exp(sum(math.log(v) for v in own_s) / len(own_s))
         trace = [[p for pair in tr[0] for p in pair], [p for pair in reversed(tr[1]) for p in pair]]
         folds.append({"s": s_mean, "n_bp": len(own_s),
+                      "rungs": rungs, "beads": beads,       # basamaklı görünüş (owl_r2.draw_rungs); ilk görünüş bunları okumaz
                       "fold": {"kind": "dna", "closed": False, "blobs": blobs, "atoms": atoms, "trace": trace, "lig": [],
                                "name": "DNA (R2 \u2192 R3)", "pdb": "1BNA"}})
     _C["s2f"] = folds
@@ -394,12 +417,14 @@ def s1():
     # iz: en büyük birimin gerisinden kapıya, kapıdan R1'deki nükleotidin fosforuna (yoksa sınırın içinde sönerek biter)
     r_b = oc.outer(1)
     G1 = oc.pol(r_b - 6.0, A["gate"])
+    lad = _s1_ladder(A, LP, ends) if S1_LOOK == "ladder" else None
+    Q_tr = lad["tip"] if lad else Q0                         # merdivende iz, uçtaki nükleotidin O3′ atomundan çıkar
     if A["P"]:
         rp, ap = oc.to_polar(*A["P"])
         G2 = oc.pol(min(r_b - 22.0, rp + 14.0), A["gate"] + 0.25 * (ap - A["gate"]))
-        knots = [Q0, G1, G2, A["P"]]
+        knots = [Q_tr, G1, G2, A["P"]]
     else:
-        knots = [Q0, G1, oc.pol(r_b - 30.0, A["gate"])]
+        knots = [Q_tr, G1, oc.pol(r_b - 30.0, A["gate"])]
     segs = []
     for i in range(len(knots) - 1):
         p, q = knots[i], knots[i + 1]
@@ -407,8 +432,65 @@ def s1():
         dq = unit2(knots[min(len(knots) - 1, i + 2)][0] - p[0], knots[min(len(knots) - 1, i + 2)][1] - p[1])
         segs.append(curve(p, dp, q, dq, 0.35, 0.35, n=60))
     _C["s1"] = {"curve": C, "len": L, "E": E, "Q0": Q0, "units": units, "grow": grow, "trail": join(segs), "anchor": A,
-                "i_b": i_b}
+                "i_b": i_b, "ladder": lad}
     return _C["s1"]
+
+
+_LAD = {}
+
+
+def ladder_mol():
+    """Sarmalın açılmış ucu: dört baz çifti, atom atom (owl_s1_ladder.json; bir kez okunur)."""
+    if "mol" not in _LAD:
+        import json
+        import os
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), S1_LADDER_FILE), encoding="utf-8") as f:
+            _LAD["mol"] = json.load(f)["ladder"]
+    return _LAD["mol"]
+
+
+def _s1_ladder(A, LP, ends):
+    """Merdiven hâlindeki S1: her atomun tuvaldeki yeri ve ölçeği.
+    Merdiven düz bir eksen boyunca uzanır ve R1'e doğru üstel büyür (yaklaşan merdiven). Baz çiftleri (bazlar ve C1′)
+    kendi basamaklarının ölçeğinde, biçimleri bozulmadan çizilir; şeker–fosfat atomlarının yeri eksen boyunca akıcı
+    büyür (zincir kopmaz). Atomların kendi nokta bulutları her zaman bozulmadan, bulundukları yerin ölçeğinde çizilir."""
+    mol = ladder_mol()
+    atoms, n, st = mol["atoms"], mol["rungs"], mol["sites"]
+    mid = lambda k, j: 0.5 * (atoms[st["a"]["C1"][k]]["p"][j] + atoms[st["b"]["C1"][k]]["p"][j])
+    Yk, Zk = [mid(k, 1) for k in range(n)], [mid(k, 2) for k in range(n)]
+    s_lo, s_hi = S1_LADDER_S
+    kap = math.log(s_hi / s_lo) / (Yk[-1] - Yk[0])
+    sc = lambda Y: s_hi * math.exp(kap * (Y - Yk[-1]))
+    th = A["gate"] + S1_LADDER_TIP[1]
+    Ct = oc.pol(S1_LADDER_TIP[0], th)
+    a = math.radians(th - S1_LADDER_LEAN)
+    d = (-math.cos(a), -math.sin(a))                         # Y: merdiven boyunca, uca (merkeze doğru)
+    e = (-d[1], d[0])                                        # X: A zincirinden B'ye (resim aynalanmaz)
+    axis = lambda Y: (Ct[0] + d[0] * (sc(Y) - s_hi) / kap, Ct[1] + d[1] * (sc(Y) - s_hi) / kap)
+    slope = (Zk[-1] - Zk[0]) / (Yk[-1] - Yk[0])
+    xy, scale, depth = [], [], []
+    for at in atoms:
+        X, Y, Z = at["p"]
+        if at["part"] == "baz" or at["name"].endswith(":C1'"):
+            k = at["k"]
+            c, s = axis(Yk[k]), sc(Yk[k])
+            xy.append((c[0] + s * (X * e[0] + (Y - Yk[k]) * d[0]), c[1] + s * (X * e[1] + (Y - Yk[k]) * d[1])))
+        else:
+            c, s = axis(Y), sc(Y)
+            xy.append((c[0] + s * X * e[0], c[1] + s * X * e[1]))
+        scale.append(s)
+        depth.append(Z - slope * Y)                          # derinlik: basamağın kendi düzeyine göre (merdivenin eğimi düşülür)
+    # turun iki zincirinin ucu merdivenin iki zincirine bağlanır: A'nın 5′ ucundaki fosfata ve B'nin 3′ ucundaki O3′'ye
+    i_b, j_b = LP["gap"][0] - 1, LP["gap"][1]
+    pa, pb = LP["at"](i_b * LP["step"]), LP["at"](j_b * LP["step"])
+    leave = unit2(pb[0] - pa[0], pb[1] - pa[1])              # turun ucundan açıklığa doğru
+    heads = (xy[st["a"]["cap"]], xy[st["b"]["O3"][0]])
+    order = min(((0, 1), (1, 0)), key=lambda o: math.dist(ends[o[0]], heads[0]) + math.dist(ends[o[1]], heads[1]))
+    links = [curve(ends[order[j]], leave, heads[j], d, 0.30, 0.45, n=80) for j in (0, 1)]
+    return {"mol": mol, "xy": xy, "scale": scale, "depth": depth, "e": e, "d": d, "centres": [axis(Y) for Y in Yk],
+            "rung_scale": [sc(Y) for Y in Yk], "tip": xy[st["a"]["O3"][n - 1]], "stub": xy[st["b"]["cap"]], "links": links,
+            "hb": [(xy[i], xy[j], sc(Yk[k])) for i, j, k in mol["hbonds"]]}
+
 
 
 # ------------------------------------------------------------------ RNA ipliği: R4'te pora giden yol
@@ -676,7 +758,17 @@ def corridor(name):
                 sig += 5.0
     elif name == "S1":
         S = s1()
-        for u in S["units"]:
+        lad = S["ladder"]
+        if lad:                                              # merdiven: her ağır atomun çevresi ve tura bağlantılar
+            for a, (x, y), sc in zip(lad["mol"]["atoms"], lad["xy"], lad["scale"]):
+                if a["el"] != "H":
+                    out.append((x, y, 2.0 * sc + 4.5))
+            for c in lad["links"]:
+                sig = 0.0
+                while sig <= c["len"]:
+                    out.append(c["at"](sig)[:2] + (4.0,))
+                    sig += 5.0
+        for u in (() if lad else S["units"]):
             for t in (-0.3, 0.0, 0.3):
                 out.append((u["x"] + t * u["len"] * u["f"][0], u["y"] + t * u["len"] * u["f"][1], 5.2 * u["s"] + 5.0))
         sig = 0.0

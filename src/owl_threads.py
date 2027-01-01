@@ -8,10 +8,15 @@ iki komşu halkanın kendi çizim diliyle kurulur ve yol boyunca büyütme süre
 
     S0  R0 → R1   yalnız merkez DNA'nın karbonu iken: merkezdeki DNA parçasının 5′ ucundan R1'deki nükleotidin 3′
                   oksijenine giden nokta izi (S1'in iziyle aynı dil; merkezin yanında ince, R1'in yanında S1'inki kadar)
-    S1  R1 → R2   küçülen nükleotitler (R1'in elektron bulutu diliyle): 8.3 px/Å'dan turun ölçeğine (1.83 px/Å).
+    S1  R1 → R2   merdiven (owl_seam.S1_LOOK = "ladder"): sarmalın açılmış ucu, iki zincir ve dört baz çifti atom atom.
+                  Bu ölçekte (2,6–4,2 px/Å) elektron bulutları birbirine karışır: bulutlar seyrek, üstünde bağ iskeleti
+                  (ince nokta sıraları) çizilir; bazların arasında hidrojen bağları. Karbona bağlı hidrojenler çizilmez.
+                  Turun iki zincirinin ucu noktalı bağlantılarla merdivenin iki zincirine bağlanır; uçtan R1'e iz gider.
+                  İlk hâl ("chain"): küçülen nükleotitler (R1'in elektron bulutu diliyle): 8.3 px/Å'dan turun ölçeğine (1.83 px/Å).
                   Her nükleotit zincirdeki gibi durur: 3' oksijeni bir öncekinin fosfatına, fosfatı tura doğru bakar;
                   bazlar sarmalın eksenine dönüktür. R1'deki nükleotide ince bir nokta izi bağlar.
-    S2  R2 → R3   incelen çift sarmal (R2'nin diliyle): 1.83 → 0.36 px/Å; baz çifti adımı ve dönüşü aynı kalır
+    S2  R2 → R3   incelen çift sarmal (R2'nin diliyle; DNA turu basamaklıysa o da basamaklı): 1.83 → 0.36 px/Å; baz çifti
+                  adımı ve dönüşü aynı kalır
     S3  R3 → R4   küçülen nükleozomlar (R3'ün lif diliyle; en küçükleri R4'ün nükleozom işaretiyle): 0.36 → 0.053 px/Å
     RNA R3 → R4   RNA polimeraz II'nin ipliği R3'te küçük bir spliceosomun içinden geçip sınıra gelir (R3 çizer); burada
                   R4'te kromatin alanlarının arasından bir pora gider, pordan geçer ve sitoplazmada üzerine ribozomlar
@@ -39,6 +44,15 @@ S1_TRAIL_STEP = 3.8                 # S1: R1'e giden izde noktalar arası (px)
 S1_TRAIL_DOT = (1.05, 1.65)         # izin nokta yarıçapı: zincirin yanında → R1'deki nükleotidin yanında (px)
 S1_TRAIL_OP = 0.90                  # iz R1'in suyunun içinden geçer: açık renkli ve altı ışıklı çizilir ki seçilsin
 S1_TRAIL_GLOW = (5.5, 8.5, 0.30)    # izin altındaki ışık: yarıçap (zincirin yanında → R1'in yanında), opaklık
+S1_HB_COL = "#D6E6FF"               # S1 (merdiven): bazlar arasındaki hidrojen bağlarının noktaları
+S1_HB_STEP, S1_HB_DOT, S1_HB_OP = 0.50, 0.15, 0.85          # aralık (Å), yarıçap (Å; en az 0,45 px), opaklık
+S1_LADDER_SPAN = 14.0               # derinlik tonlaması için merdivenin kalınlığı (Å)
+S1_LADDER_K = 0.45                  # merdivende elektron bulutlarının yoğunluğu (R1'in ön plan moleküllerine göre)
+S1_LADDER_GLOW = 0.75               # atomların altındaki ışığın çarpanı
+S1_BOND_STEP, S1_BOND_DOT, S1_BOND_OP, S1_BOND_TONE = 0.85, 0.105, 0.90, 0.92     # bağ iskeleti: nokta aralığı (px), yarıçap (Å), opaklık, ton
+S1_LINK_STEP, S1_LINK_DOT, S1_LINK_OP = 2.3, 0.95, 0.72     # tura bağlantılar ve süren uç: nokta aralığı (px), yarıçap (px), opaklık
+S1_LINK_GLOW = (4.6, 0.22)          # bağlantıların altındaki ışık: yarıçap (px), opaklık
+S1_STUB_N = 3
 S0_TRAIL_STEP = 3.6                 # S0: merkezden R1'e giden izde noktalar arası (px)
 S0_TRAIL_DOT = (0.75, 1.55)         # izin nokta yarıçapı: merkezdeki parçanın ucunda → R1'deki nükleotidin yanında (px)
 S0_TRAIL_GLOW = (3.2, 7.5, 0.16, 0.30)   # izin altındaki ışık: yarıçap (uçtan uca), opaklık (çemberin içinde → R1'in suyunda)
@@ -51,6 +65,7 @@ RNA_THIN_PX = 60.0                  # incelmenin sürdüğü yol (px)
 RNA_GLOW = (4.5, 0.18)              # ipliğin altındaki ışık: yarıçap (px), opaklık
 
 _BUILT = {}
+SKIP = set()                        # çizilmeyecek parçalar (owl_build.setup doldurur): yeni düzende RNA'nın çekirdekteki yolu owl_nuc'tadır
 
 
 def reset():
@@ -90,6 +105,64 @@ def nucleotide_frame(mol, i_p, i_o3):
     return (ex, ey, _cross(ex, ey)), mid, math.dist(P, O)
 
 
+def _s1_ladder(cv, rng, lad, n):
+    """Merdiven hâlindeki S1'in çizimi: atomlar (arkadan öne), bağ iskeleti, hidrojen bağları, tura bağlantılar, B
+    zincirinin süren ucu. Bu ölçekte elektron bulutları birbirine karışır: bulutlar seyrek çizilir, üstüne bağlar ince
+    nokta sıralarıyla gelir (yapı formülü gibi okunur). Karbona bağlı hidrojenler çizilmez (iskelet formülündeki gibi);
+    azota ve oksijene bağlı olanlar (hidrojen bağı kuranlar) çizilir."""
+    atoms, bonds = lad["mol"]["atoms"], lad["mol"]["bonds"]
+    et, er = lad["e"], lad["d"]
+    heavy_of = {}
+    for i, j, _o in bonds:
+        for h, a in ((i, j), (j, i)):
+            if atoms[h]["el"] == "H":
+                heavy_of[h] = a
+    shown = [i for i, a in enumerate(atoms) if a["el"] != "H" or atoms[heavy_of[i]]["el"] in ("N", "O")]
+    keep = set(shown)
+    for i in sorted(shown, key=lambda i: atoms[i]["p"][2]):
+        one = dict(atoms[i], p=(0.0, 0.0, lad["depth"][i]))
+        (x, y), s = lad["xy"][i], lad["scale"][i]
+        r_item = 0.5 * S1_LADDER_SPAN * s
+        cv.glow.extend(r1.atom_glows([one], x, y, et, er, s, r_item, 1.0, S1_LADDER_GLOW))
+        dots = r1.molecule_dots({"atoms": [one]}, r1._k(s, "main") * S1_LADDER_K, rng, None, glint=True)
+        n["dot"] += r1.draw_dots(cv.st, dots, x, y, et, er, s, r_item, 1.0, r1.DOT["main"], r1.OPAC["main"])
+    for i, j, _o in bonds:                                  # bağ iskeleti: iki yarısı iki atomun renginde
+        if i not in keep or j not in keep:
+            continue
+        p0, p1 = lad["xy"][i], lad["xy"][j]
+        s = 0.5 * (lad["scale"][i] + lad["scale"][j])
+        m = max(2, int(math.dist(p0, p1) / S1_BOND_STEP + 0.5))
+        thin = "H" in (atoms[i]["el"], atoms[j]["el"])
+        for q in range(m):
+            t = (q + 0.5) / m
+            cv.st.add(p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t, S1_BOND_DOT * s * (0.7 if thin else 1.0),
+                      r1.shade(atoms[i if t < 0.5 else j]["el"], S1_BOND_TONE, 1.0), S1_BOND_OP * (0.8 if thin else 1.0))
+            n["dot"] += 1
+    for (p0, p1, s) in lad["hb"]:                           # hidrojen bağları: iki bazın arasında soluk noktalar
+        m = max(3, int(math.dist(p0, p1) / (S1_HB_STEP * s)))
+        for i in range(1, m):
+            t = 0.24 + 0.52 * i / m
+            cv.st.add(p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t, max(0.45, S1_HB_DOT * s), S1_HB_COL, S1_HB_OP)
+            n["dot"] += 1
+    for c in lad["links"]:                                  # turun iki zincirinden merdivenin iki zincirine
+        m = max(2, int(c["len"] / S1_LINK_STEP))
+        for i in range(1, m):
+            x, y, _fx, _fy = c["at"](c["len"] * i / m)
+            cv.st.add(x + rng.gauss(0.0, 0.15), y + rng.gauss(0.0, 0.15), S1_LINK_DOT * (0.9 + 0.2 * rng.random()),
+                      r1.shade("P", 0.78 + 0.18 * rng.random(), 1.0), S1_LINK_OP)
+            if i % 2 == 0:
+                cv.glow.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{S1_LINK_GLOW[0]:.1f}" fill="url(#r1g-P)" opacity="{S1_LINK_GLOW[1]:.3f}"/>')
+            n["dot"] += 1
+    x0, y0 = lad["stub"]                                    # B zinciri de sürer: ucundan birkaç sönen nokta
+    for i in range(1, S1_STUB_N + 1):
+        f = 1.0 - i / (S1_STUB_N + 1.0)
+        cv.st.add(x0 + er[0] * i * S1_LINK_STEP * 1.3, y0 + er[1] * i * S1_LINK_STEP * 1.3, S1_LINK_DOT * (0.8 + 0.4 * f),
+                  r1.shade("P", 0.80, 1.0), S1_LINK_OP * f)
+        n["dot"] += 1
+    n["units"] = lad["mol"]["rungs"]
+    n["atoms"] = len(atoms)
+
+
 def _s1(cv, rng):
     S1 = seam.s1()
     A = S1["anchor"]
@@ -108,7 +181,10 @@ def _s1(cv, rng):
     mR = r1._mul(R, mid)
     atoms = [dict(a, p=r1._mul(R, a["p"])) for a in mol["atoms"]]
     span = mol["span_A"]
-    for u in S1["units"]:
+    lad = S1["ladder"]
+    if lad:                                                 # merdiven: çift zincir, dört baz çifti, atom atom
+        _s1_ladder(cv, rng, lad, n)
+    for u in (() if lad else S1["units"]):
         s = u["s"]
         et = u["f"]                                         # x: akış yönü (fosfat tura bakar)
         er = (et[1], -et[0])                                # y: iç yan; baz −y'de, yani sarmalın eksenine (dışa) dönük
@@ -178,7 +254,10 @@ def _s2(cv, rng):
                              sig_c=r2.LAP_SIG_C * s, k_bb=r2.LAP_K_BB * k ** S2_BB_POW,
                              sig_b=r2.STYLE_DEF["sig_b"] * s, glow_r=8.0 * s)
         r2.BODY[key], r2.PART[key] = r2.BODY["LAP"], r2.PART["LAP"]
-        c = r2.draw_fold(cv, key, LP["item"], rng, "main")
+        if r2.LAP_LOOK == "rungs":                           # DNA turuyla aynı görünüş: basamaklar küçülerek söner
+            c = r2.draw_rungs(cv, key, LP["item"], rng, seg["rungs"], seg["beads"], q=k)
+        else:
+            c = r2.draw_fold(cv, key, LP["item"], rng, "main")
         n["dot"] += c["cloud"] + c["bb"]
         n["blob"] += c["blob"]
         n["bp"] += seg["n_bp"]
@@ -399,6 +478,8 @@ def prepare():
         return _BUILT
     groups, stats = [], {}
     for k, (name, fn) in enumerate(PARTS):
+        if name in SKIP:                                     # (sıra numarası tohumdur: atlanan parça ötekilerin tohumunu değiştirmez)
+            continue
         if name == "RNA5" and seam.rna5() is None:           # R5 çizilmiyorsa bu parça yoktur (çıktı eskisiyle aynı kalır)
             continue
         if name == "S0" and seam.s0() is None:               # merkez DNA'nın karbonu değilse bu parça yoktur

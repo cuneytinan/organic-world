@@ -1,5 +1,6 @@
 __pycache__/
 src/owl_master*.svg
+src/owl_hucre*.svg
 src/owl_grid.svg
 src/preview/
 src/pdb/

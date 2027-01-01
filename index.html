@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Organic World: a logarithmic map of life</title>
-<meta name="description" content="A map of life by size. One carbon atom at the centre, and each ring outward is ten times larger. Work in progress by Cüneyt İnan.">
+<meta name="description" content="A map of one cell. A carbon atom at the centre, a logarithmic tunnel through DNA and chromatin, then the whole nucleus and cytoplasm. Work in progress by Cüneyt İnan.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Organic World: a logarithmic map of life">
-<meta property="og:description" content="One carbon atom at the centre, and each ring outward is ten times larger. Built from measured molecular structures.">
+<meta property="og:description" content="One cell, from a single carbon atom out to its organelles. Built from measured molecular structures.">
 <meta property="og:image" content="https://cuneytinan.github.io/organic-world/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#090f1d">
@@ -90,7 +90,7 @@ footer{color:var(--soft);font-size:1rem}
 <body>
 
 <div class="map" id="map">
-  <canvas id="view" tabindex="0" role="img" aria-label="The map: a glowing carbon atom in the middle, surrounded by rings of small molecules, a DNA double helix, a chromatin fibre, and the edge of the cell nucleus. Arrow keys move, plus and minus zoom, zero shows the whole map."></canvas>
+  <canvas id="view" tabindex="0" role="img" aria-label="The map: a glowing carbon atom in the middle, surrounded by rings of small molecules, a DNA double helix and a chromatin fibre, inside a cell nucleus; around the nucleus the cytoplasm with mitochondria, endoplasmic reticulum and a Golgi ribbon. Arrow keys move, plus and minus zoom, zero shows the whole map."></canvas>
   <noscript><img src="assets/map/0-0-0.webp" alt="The whole map"></noscript>
   <p class="reading" id="reading" aria-live="polite"></p>
   <div class="tools">
@@ -102,9 +102,9 @@ footer{color:var(--soft);font-size:1rem}
 
 <main class="text">
   <h1>Organic World</h1>
-  <p class="lead">A map of life by size. One carbon atom sits at the centre, and each ring outward is ten times larger. The finished poster will show one whole cell. The first five rings are drawn so far.</p>
-  <p class="by">By <a href="https://github.com/cuneytinan">Cüneyt İnan</a>, work in progress, December 2026</p>
-  <p class="how-to">Select a ring or an underlined word to fly there, or drag and zoom the map yourself.</p>
+  <p class="lead">A map of one cell. A single carbon atom sits at the centre, and each of the four rings around it is ten times larger, from atoms up to chromatin. Beyond them the map stops stretching: the nucleus and the cytoplasm are drawn whole, at one magnification. The cell membrane comes next.</p>
+  <p class="by">By <a href="https://github.com/cuneytinan">Cüneyt İnan</a>, work in progress, January 2027</p>
+  <p class="how-to">Select a layer or an underlined word to fly there, or drag and zoom the map yourself.</p>
 
   <ol class="ladder">
     <li data-ring="0" style="--ring:#ffb23f">
@@ -124,21 +124,26 @@ footer{color:var(--soft);font-size:1rem}
     </li>
     <li data-ring="3" style="--ring:#f2594b">
       <h2><button type="button" aria-pressed="false">Chromatin and machines</button></h2>
-      <p>The same DNA, now wrapped around nucleosomes into a fibre. The machines of the nucleus sit beside it: the <button class="go" data-at="2000,1405,110">replisome</button> copies DNA, <button class="go" data-at="1452,1856,100">RNA polymerase II</button> reads it into RNA, the <button class="go" data-at="1683,1564,120">spliceosome</button> edits that RNA, and the <button class="go" data-at="2318,1563,130">proteasome</button> breaks down proteins.</p>
+      <p>The same DNA, now wrapped around nucleosomes into a fibre. <button class="go" data-at="1530,2317,120">One nucleosome</button> is drawn close up: two turns of DNA around eight histones. The machines of the nucleus sit beside the fibre: the <button class="go" data-at="2000,1405,110">replisome</button> copies DNA, <button class="go" data-at="1452,1856,100">RNA polymerase II</button> reads it into RNA, the <button class="go" data-at="1683,1564,120">spliceosome</button> edits that RNA, and the <button class="go" data-at="2318,1563,130">proteasome</button> breaks down proteins.</p>
       <span class="to">100 nm</span>
     </li>
-    <li data-ring="4" style="--ring:#e8557a">
-      <h2><button type="button" aria-pressed="false">Parts of organelles</button></h2>
-      <p>The edge of the cell nucleus. <button class="go" data-at="1370,1700,170">Chromatin domains</button> fill the inside, and the <button class="go" data-at="2690,1530,330">nucleolus</button> begins at the upper right. <button class="go" data-at="2065,2676,150">Nuclear pores</button> are the gates through the double membrane. Outside it are <span class="nb"><button class="go" data-at="1560,2610,240">rough ER</button>,</span> free ribosomes and the tip of a <span class="nb"><button class="go" data-at="2385,2690,150">mitochondrion</button>.</span></p>
-      <span class="to">1 µm</span>
+    <li data-ring="4" style="--ring:#9c8cf5" data-say="Cell nucleus, about 9 µm across">
+      <h2><button type="button" aria-pressed="false">Cell nucleus</button></h2>
+      <p>From here on nothing is stretched: every object is drawn whole, once, at the same magnification. The fibre from the centre thickens into <button class="go" data-at="2406,1359,330">our chromosome</button>, which coils around the rings. The other chromosomes are the matte tangles behind it. The <button class="go" data-at="2671,2525,330">nucleolus</button> builds ribosomes. <button class="go" data-at="2743,1331,110">Nuclear pores</button> pierce the double envelope all the way round.</p>
+      <span class="to">4.5 µm</span>
     </li>
-    <li class="later">The rest of the cell: the whole nucleus, organelles and the cell membrane, coming next<span class="to">10 µm</span></li>
+    <li data-ring="5" style="--ring:#e8557a" data-say="Cytoplasm, out to 9.6 µm from the centre of the cell">
+      <h2><button type="button" aria-pressed="false">Cytoplasm</button></h2>
+      <p><button class="go" data-at="3185,1690,330">Mitochondria</button> with folded inner membranes. <span class="nb"><button class="go" data-at="2682,2785,200">Rough ER</button>,</span> studded with ribosomes and continuous with the nuclear envelope, and a web of <span class="nb"><button class="go" data-at="2667,3254,420">smooth ER</button>.</span> The <button class="go" data-at="972,2925,330">Golgi ribbon</button> curves around the <span class="nb"><button class="go" data-at="1105,2795,140">centrosome</button>,</span> where microtubules begin. A <span class="nb"><button class="go" data-at="1171,3212,150">multivesicular body</button>,</span> lysosomes, peroxisomes, and an <button class="go" data-at="3020,1148,190">autophagosome</button> digesting an old mitochondrion.</p>
+      <span class="to">9.6 µm</span>
+    </li>
+    <li class="later">The cell membrane and the world outside it, coming next</li>
   </ol>
 
   <section>
     <h2>Two lines to follow</h2>
-    <p>The purple line is DNA. It <button class="go" data-at="1925,2125,300">starts at the carbon atom</button>, passes a nucleotide among the small molecules, <span class="nb"><button class="go" data-at="1960,2375,150">becomes a double helix</button>,</span> <button class="go" data-at="2060,2560,190">winds into chromatin</button> and ends under the nuclear envelope.</p>
-    <p>The pink line is RNA. It <button class="go rna" data-at="1420,1865,150">leaves RNA polymerase II</button> and goes <span class="nb"><button class="go rna" data-at="1232,2110,130">out through a pore</button>,</span> where ribosomes start to read it.</p>
+    <p>The purple line is DNA. It <button class="go" data-at="1925,2125,300">starts at the carbon atom</button>, passes a nucleotide among the small molecules, <span class="nb"><button class="go" data-at="1960,2375,150">opens into a ladder of base pairs</button>,</span> runs on as a double helix, <button class="go" data-at="2060,2560,190">winds into chromatin</button> and <button class="go" data-at="2243,2621,260">thickens into a chromosome</button> that coils around the nucleus.</p>
+    <p>The pink line is RNA. It <button class="go rna" data-at="1420,1865,150">leaves RNA polymerase II</button>, crosses the nucleus, goes <span class="nb"><button class="go rna" data-at="1086,1595,110">out through a pore</button></span> and <button class="go rna" data-at="1132,1453,150">settles on the rough ER</button>, where a row of ribosomes reads it.</p>
   </section>
 
   <section>
@@ -154,14 +159,14 @@ footer{color:var(--soft);font-size:1rem}
 
   <section>
     <h2>How it is made</h2>
-    <p>Python code places every dot, about 240,000 of them. No image generator is involved.</p>
-    <p>The shapes start from measured data: 23 structures from the Protein Data Bank and small molecules from ChEBI. Sizes in the outermost ring come from published measurements.</p>
-    <p>Some things are simplified. Within a ring, small objects are drawn larger than they should be so they stay visible. Angles are not to scale. Positions and colours are design choices.</p>
+    <p>Python code places every dot, about 445,000 of them. No image generator is involved.</p>
+    <p>The shapes start from measured data: structures from the Protein Data Bank and small molecules from ChEBI. The sizes of membranes and organelles come from published measurements.</p>
+    <p>Some things are simplified. Within a ring, small objects are drawn larger than they should be so they stay visible. The nucleus is drawn wider than in life so that the rings fit inside it; the cytoplasm has its true thickness. A few molecules in the cytoplasm, such as ATP, are drawn far larger than life so that they can be seen. Positions, numbers and colours are design choices.</p>
     <p>Concept, scientific choices and art direction by Cüneyt İnan.</p>
   </section>
 
   <section>
-    <p class="links"><a href="https://github.com/cuneytinan/organic-world">Source code</a> <a href="organic-world.svg" download>Download the drawing (SVG, 13 MB)</a></p>
+    <p class="links"><a href="https://github.com/cuneytinan/organic-world">Source code</a> <a href="organic-world.svg" download>Download the drawing (SVG, 22 MB)</a></p>
   </section>
 
   <footer>
@@ -172,10 +177,12 @@ footer{color:var(--soft);font-size:1rem}
 <script>
 (() => {
   "use strict";
-  // Poster units, measured from the carbon atom. Each ring is BAND units wide and covers one power of ten.
-  const HALF = 900, CENTRE = 2000, BAND = 1780 / 11, DRAWN = 5, BG = "#090f1d";
+  // Poster units, measured from the carbon atom. The four inner rings are BAND units wide and each covers one power of ten.
+  // Outside them the nucleus and the cytoplasm are drawn at one magnification.
+  const HALF = 1800, INNER = 900, CENTRE = 2000, BAND = 1780 / 11, BG = "#090f1d";
+  const EDGE = [0, BAND, 2 * BAND, 3 * BAND, 4 * BAND, 1003, 1740];   // where each layer of the list ends
   const LEVELS = [1, 2, 4];                       // tiles per side; every tile is 2048 px
-  const NAMES = ["inside the carbon atom", "small molecules", "proteins and DNA", "chromatin and machines", "parts of organelles"];
+  const NAMES = ["inside the carbon atom", "small molecules", "proteins and DNA", "chromatin and machines"];
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const box = document.getElementById("map"), cv = document.getElementById("view"), ctx = cv.getContext("2d");
   const reading = document.getElementById("reading");
@@ -183,20 +190,19 @@ footer{color:var(--soft);font-size:1rem}
   const tiles = new Map();
   let w = 1, h = 1, dpr = 1, view = { x: 0, y: 0, z: 1 }, focus = { ring: -1, t: 0 }, anim = 0, queued = false, home = true;
 
-  const fit = () => Math.min(w, h) / (2 * 890);
+  const fit = () => Math.min(w, h) / (2 * 1790);
   const zMax = () => Math.max(4, 10 / dpr);
   const clampZ = z => Math.min(zMax(), Math.max(fit() * 0.85, z));
-  const clampC = v => Math.max(-860, Math.min(860, v));
+  const clampC = v => Math.max(-1760, Math.min(1760, v));
 
-  function tile(l, i, j) {
-    const id = l + "-" + i + "-" + j;
+  function tile(id) {
     let t = tiles.get(id);
     if (!t) {
       t = { img: new Image(), ok: false };
       tiles.set(id, t);
       t.img.src = "assets/map/" + id + ".webp";
       t.img.decode().then(() => { t.ok = true; redraw(); }, () => {
-        if (l === 0) reading.textContent = "The map image did not load. Reload the page to try again.";
+        if (id === "0-0-0") reading.textContent = "The map image did not load. Reload the page to try again.";
       });
     }
     return t;
@@ -207,20 +213,22 @@ footer{color:var(--soft);font-size:1rem}
     const s = view.z * dpr, ox = w * dpr / 2 - view.x * s, oy = h * dpr / 2 - view.y * s;
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, cv.width, cv.height);
-    const need = s * 2 * HALF / 2048;              // screen pixels per overview pixel
-    const top = need > 2.3 ? 2 : need > 1.15 ? 1 : 0;
-    for (let l = 0; l <= top; l++) {
-      const n = LEVELS[l], u = 2 * HALF / n;
+    const grid = (half, n, name) => {                // one level of one layer: n by n tiles across 2 * half units
+      const u = 2 * half / n;
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-        const x0 = Math.round(ox + (i * u - HALF) * s), x1 = Math.round(ox + ((i + 1) * u - HALF) * s);
-        const y0 = Math.round(oy + (j * u - HALF) * s), y1 = Math.round(oy + ((j + 1) * u - HALF) * s);
+        const x0 = Math.round(ox + (i * u - half) * s), x1 = Math.round(ox + ((i + 1) * u - half) * s);
+        const y0 = Math.round(oy + (j * u - half) * s), y1 = Math.round(oy + ((j + 1) * u - half) * s);
         if (x1 < 0 || y1 < 0 || x0 > cv.width || y0 > cv.height) continue;
-        const t = tile(l, i, j);
+        const t = tile(name(i, j));
         if (t.ok) ctx.drawImage(t.img, x0, y0, x1 - x0, y1 - y0);
       }
-    }
+    };
+    const need = s * 2 * HALF / 2048;              // screen pixels per overview pixel
+    const top = need > 2.3 ? 2 : need > 1.15 ? 1 : 0;
+    for (let l = 0; l <= top; l++) grid(HALF, LEVELS[l], (i, j) => l + "-" + i + "-" + j);
+    if (need > 4.6) grid(INNER, 4, (i, j) => "c-" + i + "-" + j);   // the centre is stored at twice the detail
     if (focus.t > 0 && focus.ring >= 0) {          // the chosen ring stays lit, the rest steps back
-      const a = focus.ring * BAND * s, b = (focus.ring + 1) * BAND * s, R = b + 1200 * s, soft = 14 * s;
+      const a = EDGE[focus.ring] * s, b = EDGE[focus.ring + 1] * s, R = b + 2600 * s, soft = 14 * s;
       const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, R), dim = "rgba(9,15,29," + 0.74 * focus.t + ")", off = "rgba(9,15,29,0)";
       if (focus.ring) { g.addColorStop(0, dim); g.addColorStop(Math.max(0, a - soft) / R, dim); g.addColorStop((a + soft * 0.4) / R, off); }
       else g.addColorStop(0, off);
@@ -270,9 +278,9 @@ footer{color:var(--soft);font-size:1rem}
 
   rings.forEach(li => li.querySelector("h2 button").addEventListener("click", () => {
     if (li.hasAttribute("data-on")) return whole();
-    const k = +li.dataset.ring, out = (k + 1) * BAND;
+    const k = +li.dataset.ring, out = EDGE[k + 1];
     home = false; mark(li);
-    reading.textContent = li.querySelector("h2").textContent + (k ? ", " + rings[k - 1].querySelector(".to").textContent + " to " : ", up to ") + li.querySelector(".to").textContent;
+    reading.textContent = li.dataset.say || li.querySelector("h2").textContent + (k ? ", " + rings[k - 1].querySelector(".to").textContent + " to " : ", up to ") + li.querySelector(".to").textContent;
     fly(0, 0, Math.min(w, h) / (2 * out * 1.08), k);
   }));
   spots.forEach(b => {
@@ -294,7 +302,7 @@ footer{color:var(--soft);font-size:1rem}
   function say(p) {
     const r = Math.hypot(p.x, p.y), k = Math.floor(r / BAND);
     if (k === 0) { reading.textContent = "Inside the carbon atom"; return; }
-    if (k >= DRAWN) { reading.textContent = "Beyond 1 µm, not drawn yet"; return; }
+    if (k >= 4) { reading.textContent = r < EDGE[5] ? "Cell nucleus, drawn at one magnification" : r < EDGE[6] ? "Cytoplasm, drawn at one magnification" : "Outside the cell, not drawn yet"; return; }
     const nm = 0.1 * Math.pow(10, r / BAND - 1);
     reading.textContent = "Scale here: " + (nm < 1 ? nm.toFixed(2) : nm < 10 ? nm.toFixed(1) : Math.round(nm)) + " nm, " + NAMES[k];
   }
